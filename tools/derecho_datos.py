@@ -95,7 +95,7 @@ CURSOS.append(dict(
         S(8, 'Examen parcial', 'Examen parcial', unidad=1, diap='sesion-07-08.pdf', ori='orientacion-08'),
         S(9, 'Derechos de autor y personalísimos', unidad=2, diap='sesion-09-10.pdf', ori='orientacion-09', lec=['fernandez-2']),
         S(10, 'Atributos de la personalidad', unidad=2, diap='sesion-09-10.pdf', ori='orientacion-10'),
-        S(11, 'La capacidad de la persona humana', unidad=2, diap='sesion-11-12.pdf', ori='orientacion-11', lec=['fernandez-3']),
+        S(11, 'La capacidad de la persona humana', unidad=2, diap='sesion-11-12.pdf', ori='orientacion-11', lec=['fernandez-2']),
         S(12, 'Fin de la persona humana', 'Prueba de salida', unidad=2, diap='sesion-11-12.pdf', ori='orientacion-12'),
         S(13, 'Personas jurídicas', unidad=2, diap='sesion-13-14.pdf', ori='orientacion-13'),
         S(14, 'Agrupaciones de personas no inscritas', 'Informe académico', unidad=2, diap='sesion-13-14.pdf', ori='orientacion-14'),
@@ -114,8 +114,7 @@ CURSOS.append(dict(
         ('fernandez-1', 'Derecho de las personas (extracto para las sesiones 5 y 6)', 'Carlos Fernández Sessarego', 'lectura-fernandez-sessarego-sesiones-5-6.pdf'),
         ('tc-00814-2013', 'Resolución del Tribunal Constitucional, Exp. 00814-2013-PA/TC', 'Tribunal Constitucional', 'lectura-tc-00814-2013-pa.pdf'),
         ('tc-00882-2023', 'Sentencia del Tribunal Constitucional, Exp. 00882-2023-PA/TC', 'Tribunal Constitucional · Pleno, sentencia 423/2023 (caso del examen parcial)', 'lectura-tc-00882-2023-pa.pdf'),
-        ('fernandez-2', 'Derecho de las personas (lectura de las sesiones 9 y 10)', 'Carlos Fernández Sessarego', 'lectura-fernandez-sessarego-sesiones-9-10.pdf'),
-        ('fernandez-3', 'Derecho de las personas (lectura de las sesiones 11 y 12)', 'Carlos Fernández Sessarego', 'lectura-fernandez-sessarego-sesiones-11-12.pdf'),
+        ('fernandez-2', 'Derecho de las personas (págs. 573 a 620, lectura de las sesiones 9 a 12)', 'Carlos Fernández Sessarego', 'lectura-fernandez-sessarego-sesiones-9-12.pdf'),
     ],
     documentos=[
         ('Sílabo', 'Datos del curso, resultados de aprendizaje, las dos unidades sesión por sesión, evaluación y bibliografía.', [['PDF', 'silabo.pdf']]),
@@ -129,6 +128,8 @@ CURSOS.append(dict(
         ('Evaluación de entrada', 'Mi prueba de nivel de logro de entrada, resuelta. 01/11/2026.', [['PDF', 'entrega-pnl-entrada.pdf']]),
         ('Práctica calificada 1: Casación 14146-2015-Lima y Exp. 00008-2008-PI/TC', 'Análisis, calidad jurisdiccional y efectos de las dos resoluciones (sesiones 3 y 4).', [['PDF', 'entrega-practica-calificada-1.pdf'], ['Word', 'entrega-practica-calificada-1.docx']]),
         ('Práctica calificada: Casación 3470-2015 Lima Norte', 'Mi presentación del caso y la sentencia. También está en Ponencias, lista para exponer.', [['Presentación', 'entrega-casacion-3470-2015-v1.pdf'], ['Sentencia', 'lectura-casacion-3470-2015-lima-norte.pdf']]),
+        ('Informe académico en equipo: actos de disposición del propio cuerpo', 'Trabajo en equipo de 5 integrantes (sesiones 5 y 6). Se publica sin los nombres del equipo.', [['PDF', 'entrega-equipo-actos-de-disposicion-del-cuerpo.pdf']]),
+        ('Informe académico en equipo: agrupaciones de personas no inscritas', 'Régimen legal, representación y responsabilidad (sesiones 13 y 14). Trabajo en equipo de 5 integrantes, sin los nombres del equipo.', [['Informe', 'entrega-equipo-agrupaciones-no-inscritas.pdf'], ['Presentación', 'entrega-equipo-agrupaciones-presentacion.pdf']]),
         ('Examen parcial', 'Mis respuestas del examen parcial. 08/11/2026.', [['PDF', 'entrega-examen-parcial.pdf'], ['Word', 'entrega-examen-parcial.docx']]),
         ('Prueba de salida', 'Mi prueba de nivel de logro de salida, resuelta. 17/11/2026.', [['PDF', 'entrega-pnl-salida-v2.pdf']]),
     ],
@@ -197,7 +198,7 @@ CURSOS.append(dict(
     resumen='Bases de datos académicas (EBSCO, Gale, Scopus, Web of Science, ProQuest) y estrategias de búsqueda: guías, lecturas y manuales.',
     etiqueta='M',
     sesiones=[
-        S(1, 'Información para la academia y la investigación', unidad=1, lec=['m1'], extra=[['Guía del módulo', 'guia-modulo-1.pdf'], ['Guía de actividades', 'guia-actividades-modulo-1.pdf'], ['Infografía: tu constancia con Yachay', 'infografia-constancia-yachay.pdf']]),
+        S(1, 'Información para la academia y la investigación', unidad=1, lec=['m1'], extra=[['Guía del módulo', 'guia-modulo-1.pdf'], ['Guía de actividades', 'guia-actividades-modulo-1.pdf'], ['Infografía: tu constancia con Yachay', 'infografia-constancia-yachay.jpeg']]),
         S(2, 'Acceso a las bases de datos de la universidad', unidad=1, lec=['m2'], extra=[['Guía del módulo', 'guia-modulo-2.pdf'], ['Guía de actividades', 'guia-actividades-modulo-2.pdf'], ['Manual EBSCOhost', 'manual-ebscohost.pdf'], ['Manual Gale', 'manual-gale.pdf'], ['Manual MyLOFT', 'manual-myloft.pdf']]),
         S(3, 'Estrategias de búsqueda de información', unidad=1, lec=['m3'], extra=[['Guía del módulo', 'guia-modulo-3.pdf'], ['Guía de actividades', 'guia-actividades-modulo-3.pdf'], ['Manual Scopus', 'manual-scopus.pdf'], ['Manual Web of Science', 'manual-web-of-science.pdf'], ['Manual ProQuest', 'manual-proquest.pdf']]),
     ],
@@ -269,20 +270,5 @@ with open(os.path.join(RAIZ, 'assets', 'derecho-datos.js'), 'w', encoding='utf-8
     f.write('/* derecho-datos.js — generado por tools/derecho_datos.py (no editar a mano) */\nwindow.DERECHO = ')
     f.write(json.dumps({'cursos': salida}, ensure_ascii=False, separators=(',', ':')))
     f.write(';\n')
-# Índice simple para otras webs (p. ej. Marginalia): cada PDF con su curso, sesión y título. URL relativa a politon.pe/joseguzman/
-idx = []
-for c in salida:
-    base = 'derecho/' + c['ruta'] + 'materiales/'
-    for s in c['sesiones']:
-        if s['diapositivas']: idx.append({'curso': c['curso'], 'tipo': 'diapositivas', 'sesion': s['etiqueta'], 'titulo': s['titulo'], 'url': base + s['diapositivas']})
-        if s['orientacion'] and s['orientacion']['pdf']: idx.append({'curso': c['curso'], 'tipo': 'orientacion', 'sesion': s['etiqueta'], 'titulo': 'Orientación · ' + s['titulo'], 'url': base + s['orientacion']['pdf']})
-        for e, f in s['extra']:
-            if f.endswith('.pdf'): idx.append({'curso': c['curso'], 'tipo': 'material', 'sesion': s['etiqueta'], 'titulo': e + ' · ' + s['titulo'], 'url': base + f})
-    for l in c['lecturas']: idx.append({'curso': c['curso'], 'tipo': 'lectura', 'sesion': ','.join(str(n) for n in l['sesiones']), 'titulo': l['titulo'], 'autor': l['autor'], 'url': base + l['archivo']})
-    for g, tipo in ((c['documentos'], 'documento'), (c['entregas'], 'entrega')):
-        for d in g:
-            for e, f in d['archivos']:
-                if f.endswith('.pdf'): idx.append({'curso': c['curso'], 'tipo': tipo, 'titulo': d['titulo'] + ('' if e in ('PDF',) else ' · ' + e), 'url': base + f})
-with open(os.path.join(RAIZ, 'derecho', 'materiales.json'), 'w', encoding='utf-8') as f:
-    json.dump({'generado': 'tools/derecho_datos.py', 'base': 'https://politon.pe/joseguzman/', 'documentos': idx}, f, ensure_ascii=False, indent=1)
+# El índice de todos los documentos de la web (para Marginalia) lo arma tools/indice_documentos.py en cada publicación.
 print('OK:', ' · '.join('%s: %d sesiones, %d lecturas' % (c['id'], len(c['sesiones']), len(c['lecturas'])) for c in salida))

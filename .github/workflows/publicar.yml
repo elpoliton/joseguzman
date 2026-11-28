@@ -40,6 +40,9 @@ jobs:
       - name: Actualizar el mapa del sitio
         run: python3 tools/sitemap.py
 
+      - name: Índice de documentos (lo lee Marginalia)
+        run: python3 tools/indice_documentos.py
+
       - name: Guardar el resultado en el repositorio
         run: |
           git config user.name "Publicador automático"
