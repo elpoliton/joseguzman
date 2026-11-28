@@ -8,21 +8,27 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ico = function (n) { return '<i data-icon="' + n + '"></i>'; };
-  var mb = function (b) { return b ? (b / 1048576).toFixed(b > 10485760 ? 0 : 1).replace('.', ',') + ' MB' : ''; };
+  
+  var PON = {}; (window.PONENCIAS || []).forEach(function (p) { PON[p.id] = p; });
+  function tarjetaPonencia(p) {
+    return '<a class="ccard" href="' + esc(ROOT + 'ponencias/' + p.ruta) + '"><div class="crumb">' + esc(p.subcategoria) + ' · ' + esc(p.fechaTexto) + '</div><h3>' + esc(p.titulo) + '</h3><p>' + esc(p.subtitulo || p.resumen) + '</p>' +
+      '<div class="meta"><span class="tag">' + p.diapositivas + ' diapositivas</span></div><span class="ir">Presentar ' + ico('FaPlay') + '</span></a>';
+  }
 
   // ---------------------------------------------------------------- ESPACIO /derecho/
   var hub = $('#hub');
   if (hub) {
+    var grupos = [];
+    D.cursos.forEach(function (c) { if (grupos.indexOf(c.grupo) < 0) grupos.push(c.grupo); });
     var pon = (window.PONENCIAS || []).filter(function (p) { return p.categoria === 'Derecho' && !p.oculto; });
-    hub.innerHTML = '<h2 class="h-sec">Cursos</h2><div class="cursos">' + D.cursos.map(function (c) {
-      return '<a class="ccard" href="' + esc(c.ruta) + '"><div class="crumb">' + esc(c.institucion) + ' · ciclo ' + esc(c.ciclo) + '</div><h3>' + esc(c.curso) + '</h3><p>' + esc(c.resumen) + '</p>' +
-        '<div class="meta"><span class="tag">' + c.sesionesDetalle.length + ' sesiones</span><span class="tag">' + c.lecturas.length + ' lecturas</span><span class="tag gold">' + esc(c.semestre) + '</span></div>' +
-        '<span class="ir">Entrar al curso ' + ico('FaChevronRight') + '</span></a>';
-    }).join('') + '</div>' +
-      (pon.length ? '<h2 class="h-sec">Mis ponencias de Derecho</h2><div class="cursos">' + pon.map(function (p) {
-        return '<a class="ccard" href="' + esc(ROOT + 'ponencias/' + p.ruta) + '"><div class="crumb">' + esc(p.subcategoria) + ' · ' + esc(p.fechaTexto) + '</div><h3>' + esc(p.titulo) + '</h3><p>' + esc(p.subtitulo || p.resumen) + '</p>' +
-          '<div class="meta"><span class="tag">' + p.diapositivas + ' diapositivas</span></div><span class="ir">Presentar ' + ico('FaPlay') + '</span></a>';
-      }).join('') + '</div>' : '');
+    hub.innerHTML = grupos.map(function (g) {
+      return '<h2 class="h-sec">' + (g === 'Derecho' ? 'Cursos de Derecho' : esc(g)) + '</h2><div class="cursos">' + D.cursos.filter(function (c) { return c.grupo === g; }).map(function (c) {
+        return '<a class="ccard" href="' + esc(c.ruta) + '"><div class="crumb">' + esc(c.institucion) + ' · ciclo ' + esc(c.ciclo) + '</div><h3>' + esc(c.curso) + '</h3><p>' + esc(c.resumen) + '</p>' +
+          '<div class="meta"><span class="tag">' + c.sesiones.length + (c.sesiones[0] && c.sesiones[0].etiqueta[0] === 'M' ? ' módulos' : ' sesiones') + '</span>' + (c.lecturas.length ? '<span class="tag">' + c.lecturas.length + ' lecturas</span>' : '') +
+          (c.entregas.length ? '<span class="tag gold">' + c.entregas.length + (c.entregas.length === 1 ? ' entrega mía' : ' entregas mías') + '</span>' : '') + '</div>' +
+          '<span class="ir">Entrar al curso ' + ico('FaChevronRight') + '</span></a>';
+      }).join('') + '</div>';
+    }).join('') + (pon.length ? '<h2 class="h-sec">Mis ponencias de Derecho</h2><p class="intro">Siguen en <a href="' + esc(ROOT) + 'ponencias/">Ponencias</a>, listas para exponer; aquí tienes el acceso directo.</p><div class="cursos">' + pon.map(tarjetaPonencia).join('') + '</div>' : '');
     if (window.pintarIconos) pintarIconos();
     return;
   }
@@ -33,71 +39,79 @@
   if (!C) return;
   var LEC = {}; C.lecturas.forEach(function (l) { LEC[l.id] = l; });
   var titulos = {}; // archivo → título para el visor
+  var MOD = C.sesiones[0] && C.sesiones[0].etiqueta[0] === 'M', NOMBRE = MOD ? 'Módulo' : 'Sesión';
 
-  // botón que abre un archivo en el visor (PDF o imagen) o lo descarga (Word, PowerPoint)
+  // botón que abre un archivo en el visor (PDF o imagen) o lo descarga (Word)
   function chipVer(pdf, tit, etiqueta, icono) { titulos[pdf] = tit; return '<button class="chip" data-abrir="' + esc(pdf) + '" data-tit="' + esc(tit) + '">' + ico(icono || 'FaFilePdf') + ' ' + esc(etiqueta) + '</button>'; }
-  function chipBajar(arch, etiqueta, extra) { return '<a class="chip" href="materiales/' + esc(arch) + '" download>' + ico('FaDownload') + ' ' + esc(etiqueta) + (extra ? ' <small>' + esc(extra) + '</small>' : '') + '</a>'; }
+  function chipBajar(arch, etiqueta) { return '<a class="chip" href="materiales/' + esc(arch) + '" download>' + ico('FaDownload') + ' ' + esc(etiqueta) + '</a>'; }
+  function chip(arch, tit, etiqueta, icono) { return /\.(pdf|png|jpe?g)$/i.test(arch) ? chipVer(arch, tit, etiqueta, /\.(png|jpe?g)$/i.test(arch) ? 'FaImages' : icono) : chipBajar(arch, etiqueta); }
 
   var VISTAS = ['sesiones', 'lecturas', 'documentos', 'entregas'], hechas = {};
+  // pestañas vacías fuera
+  if (!C.lecturas.length) { $('#tabs [data-v=lecturas]').remove(); VISTAS.splice(VISTAS.indexOf('lecturas'), 1); }
+  if (!C.entregas.length && !(C.ponencias || []).length) { $('#tabs [data-v=entregas]').remove(); VISTAS.splice(VISTAS.indexOf('entregas'), 1); }
+  if (MOD) $('#tabs [data-v=sesiones]').lastChild.textContent = ' Módulos';
   var PINTA = { sesiones: pintarSesiones, lecturas: pintarLecturas, documentos: pintarDocs, entregas: pintarEntregas };
   function vista(v) {
     if (VISTAS.indexOf(v) < 0) v = 'sesiones';
     $$('#tabs [data-v]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === v)); });
-    VISTAS.forEach(function (x) { $('#v-' + x).hidden = x !== v; });
+    ['sesiones', 'lecturas', 'documentos', 'entregas'].forEach(function (x) { $('#v-' + x).hidden = x !== v; });
     if (!hechas[v]) { PINTA[v](); hechas[v] = 1; if (window.pintarIconos) pintarIconos($('#v-' + v)); }
     try { history.replaceState(null, '', '#' + v); } catch (e) { }
   }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) { vista(b.getAttribute('data-v')); window.scrollTo({ top: 0 }); } });
 
   function pintarSesiones() {
-    var html = '', u = 0;
-    C.sesionesDetalle.forEach(function (s) {
-      if (s.unidad !== u) { u = s.unidad; html += '<h2 class="uni">Unidad ' + u + '<small>' + esc(C.unidades[u - 1]) + '</small></h2>'; }
+    var html = '', u = 0, varias = C.unidades.length > 1, diapAnt = null;
+    C.sesiones.forEach(function (s) {
+      if (varias && s.unidad !== u) { u = s.unidad; html += '<h2 class="uni">Unidad ' + u + '<small>' + esc(C.unidades[u - 1]) + '</small></h2>'; }
       var f = [];
-      if (s.diapositivas) {
-        if (s.diapositivas.pdf) f.push(chipVer(s.diapositivas.pdf, 'Sesión ' + s.n + ' · ' + s.titulo, 'Diapositivas', 'FaDesktop'));
-        f.push(chipBajar(s.diapositivas.archivo, 'PowerPoint', mb(s.diapositivas.bytes)));
-      }
+      if (s.diapositivas) f.push(chipVer(s.diapositivas, NOMBRE + ' ' + s.n + ' · ' + s.titulo, s.diapositivas === diapAnt ? 'Diapositivas (las mismas de la anterior)' : 'Diapositivas', 'FaDesktop'));
+      diapAnt = s.diapositivas;
       if (s.orientacion) {
-        if (s.orientacion.pdf) f.push(chipVer(s.orientacion.pdf, 'Orientación al estudiante · sesión ' + s.n, s.n === 14 ? 'Diseño de la sesión' : 'Orientación', 'FaFileAlt'));
-        f.push(chipBajar(s.orientacion.archivo, 'Word'));
+        var et = /diseno/.test(s.orientacion.pdf || s.orientacion.doc || '') ? 'Diseño de la sesión' : 'Orientación';
+        if (s.orientacion.pdf) f.push(chipVer(s.orientacion.pdf, 'Orientación al estudiante · sesión ' + s.n, et, 'FaFileAlt'));
+        if (s.orientacion.doc) f.push(chipBajar(s.orientacion.doc, 'Word'));
       }
-      var lec = s.lecturas.map(function (k) { var l = LEC[k]; titulos[l.archivo] = l.titulo; return '<li><button data-abrir="' + esc(l.archivo) + '" data-tit="' + esc(l.titulo) + '">' + esc(l.titulo) + '</button> <span>· ' + esc(l.autor.split(' · ')[0]) + '</span></li>'; }).join('');
-      html += '<article class="ses" id="s' + s.n + '"><div class="ses-n">S' + s.n + '</div><div>' +
-        '<h3>' + esc(s.titulo) + '</h3><div class="meta"><span class="tag">' + esc(s.fecha) + '</span><span class="tag gold">' + esc(s.evidencia) + '</span></div>' +
-        (s.logro ? '<p class="logro"><b>Logro:</b> ' + esc(s.logro) + '</p>' : '') +
+      s.extra.forEach(function (x) { f.push(chip(x[1], x[0], x[0], 'FaFileAlt')); });
+      var lec = s.lecturas.filter(function (k) { return LEC[k]; }).map(function (k) { var l = LEC[k]; titulos[l.archivo] = l.titulo; return '<li><button data-abrir="' + esc(l.archivo) + '" data-tit="' + esc(l.titulo) + '">' + esc(l.titulo) + '</button> <span>· ' + esc(l.autor.split(' · ')[0]) + '</span></li>'; }).join('');
+      var meta = (s.fecha ? '<span class="tag">' + esc(s.fecha) + '</span>' : '') + (s.evidencia ? '<span class="tag gold">' + esc(s.evidencia) + '</span>' : '');
+      html += '<article class="ses" id="s' + s.n + '"><div class="ses-n">' + esc(s.etiqueta) + '</div><div>' +
+        '<h3>' + esc(s.titulo) + '</h3>' + (meta ? '<div class="meta">' + meta + '</div>' : '') +
+        (s.logro ? '<p class="logro"><b>Logro:</b> ' + esc(s.logro) + '</p>' : s.detalle ? '<p class="logro"><b>Temas:</b> ' + esc(s.detalle) + '</p>' : '') +
         '<div class="ses-f">' + f.join('') + '</div>' +
         (lec ? '<ul class="ses-l">' + lec + '</ul>' : '') + '</div></article>';
     });
+    var dat = '<dt>Institución</dt><dd>' + esc(C.institucion) + '</dd><dt>Programa</dt><dd>' + esc(C.programa) + '</dd>' +
+      '<dt>Semestre</dt><dd>' + esc(C.semestre) + ' · ciclo ' + esc(C.ciclo) + '</dd><dt>Modalidad</dt><dd>' + esc(C.modalidad) + (C.creditos ? ' · ' + String(C.creditos).replace('.', ',') + ' créditos' : '') + (C.horas ? ' · ' + C.horas + ' h' : '') + '</dd>' +
+      (varias ? '<dt>Unidades</dt><dd>' + C.unidades.map(function (x, i) { return (i + 1) + '. ' + esc(x); }).join('<br>') + '</dd>' : '');
     $('#v-sesiones').innerHTML = '<div class="ruta-grid"><div>' + html + '</div><aside class="side">' +
-      '<div class="box"><h3>' + ico('FaUniversity') + ' Datos del curso</h3><dl class="dl">' +
-      '<dt>Institución</dt><dd>' + esc(C.institucion) + '</dd><dt>Programa</dt><dd>' + esc(C.programa) + '</dd>' +
-      '<dt>Semestre</dt><dd>' + esc(C.semestre) + ' · ciclo ' + esc(C.ciclo) + '</dd><dt>Modalidad</dt><dd>' + esc(C.modalidad) + ' · ' + C.creditos + ' créditos · ' + C.horas + ' h</dd>' +
-      '<dt>Unidades</dt><dd>' + C.unidades.map(function (x, i) { return (i + 1) + '. ' + esc(x); }).join('<br>') + '</dd></dl></div>' +
-      '<div class="box"><h3>' + ico('FaBalanceScale') + ' De qué trata</h3><p class="tiny" style="font-size:14.5px;line-height:1.5;margin:0 0 8px">' + esc(C.sumilla) + '</p><p class="tiny" style="margin:0">' + esc(C.ods) + '</p></div>' +
+      '<div class="box"><h3>' + ico('FaUniversity') + ' Datos del curso</h3><dl class="dl">' + dat + '</dl></div>' +
+      '<div class="box"><h3>' + ico('FaBalanceScale') + ' De qué trata</h3><p class="tiny" style="font-size:14.5px;line-height:1.5;margin:0">' + esc(C.sumilla) + '</p></div>' +
       '</aside></div>';
   }
 
   function pintarLecturas() {
-    $('#v-lecturas').innerHTML = '<p class="intro">Las ' + C.lecturas.length + ' lecturas del curso, en el orden de las sesiones. Toca una para leerla aquí mismo; dentro del visor puedes descargarla.</p>' +
+    $('#v-lecturas').innerHTML = '<p class="intro">Las ' + C.lecturas.length + ' lecturas del curso, en el orden de las ' + (MOD ? 'módulos' : 'sesiones') + '. Toca una para leerla aquí mismo; dentro del visor puedes descargarla.</p>' +
       C.lecturas.map(function (l) {
         titulos[l.archivo] = l.titulo;
         return '<div class="lec"><div><b>' + esc(l.titulo) + '</b><span class="au">' + esc(l.autor) + '</span><div class="meta">' +
-          l.sesiones.map(function (n) { return '<a class="tag" href="#s' + n + '" data-ses="' + n + '">Sesión ' + n + '</a>'; }).join('') + '<span class="tag">' + l.paginas + ' págs.</span></div></div>' +
+          l.sesiones.map(function (n) { return '<a class="tag" href="#s' + n + '" data-ses="' + n + '">' + NOMBRE + ' ' + n + '</a>'; }).join('') + (l.paginas ? '<span class="tag">' + l.paginas + ' págs.</span>' : '') + '</div></div>' +
           '<div class="lec-a">' + chipVer(l.archivo, l.titulo, 'Leer', 'FaBookOpen') + chipBajar(l.archivo, 'PDF') + '</div></div>';
       }).join('');
   }
 
   function tarjetas(lista) {
     return '<div class="mats">' + lista.map(function (d) {
-      return '<div class="mat"><b>' + esc(d.titulo) + '</b><p>' + esc(d.desc) + '</p><div class="mat-f">' + d.archivos.map(function (a) {
-        if (a[2]) return chipVer(a[2], d.titulo, a[0], /\.png$/i.test(a[2]) ? 'FaImages' : 'FaFilePdf');
-        return chipBajar(a[1], a[0]);
-      }).join('') + '</div></div>';
+      return '<div class="mat"><b>' + esc(d.titulo) + '</b><p>' + esc(d.desc) + '</p><div class="mat-f">' + d.archivos.map(function (a) { return chip(a[1], d.titulo, a[0], 'FaFilePdf'); }).join('') + '</div></div>';
     }).join('') + '</div>';
   }
   function pintarDocs() { $('#v-documentos').innerHTML = tarjetas(C.documentos); }
-  function pintarEntregas() { $('#v-entregas').innerHTML = C.entregas.length ? tarjetas(C.entregas) : '<p class="intro">Aún no hay entregas.</p>'; }
+  function pintarEntregas() {
+    var pon = (C.ponencias || []).map(function (k) { return PON[k]; }).filter(Boolean);
+    $('#v-entregas').innerHTML = (C.entregas.length ? tarjetas(C.entregas) : '') +
+      (pon.length ? '<h2 class="h-sec" style="margin-top:22px">Mis exposiciones de este curso</h2><p class="intro">Están en Ponencias, listas para presentar en pantalla completa.</p><div class="cursos">' + pon.map(tarjetaPonencia).join('') + '</div>' : '');
+  }
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-ses]'); if (!t) return;
