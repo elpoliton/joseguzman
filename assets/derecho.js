@@ -202,4 +202,6 @@
   // pinta todo una vez para conocer los títulos de los archivos
   desdeHash();
   if (window.pintarIconos) pintarIconos();
+  
 })();
+(function () { var c = document.querySelector('.top nav [aria-current]'); if (c && c.parentNode.scrollWidth > c.parentNode.clientWidth) c.parentNode.scrollLeft = c.offsetLeft; })(); // celular: que se vea la opción del menú en la que estamos

@@ -10,6 +10,7 @@ window.PAGINAS = [
       { nombre: 'Ponencias', url: 'https://politon.pe/joseguzman/ponencias/', desc: 'Biblioteca de presentaciones para exponer en pantalla completa.', editar: 'ponencias' },
       { nombre: 'Contabilidad · práctica de asientos', url: 'https://politon.pe/joseguzman/contabilidad/', desc: 'Ejercicios con el PCGE, «Mi libro diario» y descarga en Formato 5.1.', editar: 'contabilidad' },
       { nombre: 'Curso Dinámica del Plan Contable', url: 'https://politon.pe/joseguzman/contabilidad/curso/', desc: 'Ruta del curso, evaluaciones, casos, cuestionarios y materiales de CERTUS.', privada: true, editar: 'contabilidad/curso' },
+      { nombre: 'Actividades y certificados', url: 'https://politon.pe/joseguzman/actividades/', desc: 'Calendario de talleres, ponencias, congresos y logros, con fotos, videos y certificados.', editar: 'actividades' },
       { nombre: 'Derecho', url: 'https://politon.pe/joseguzman/derecho/', desc: 'Mi espacio de Derecho: cursos de la carrera y ponencias de jurisprudencia.', editar: 'derecho' },
       { nombre: 'Curso Mecanismos Alternativos de Resolución de Conflictos', url: 'https://politon.pe/joseguzman/derecho/mecanismos-alternativos/', desc: '16 sesiones de la UCV con diapositivas, orientaciones, lecturas y mis entregas.', editar: 'derecho/mecanismos-alternativos' },
       { nombre: 'Cuentas Claras FDCP', url: 'https://politon.pe/joseguzman/cuentas-claras/', desc: 'Prototipo de portal de rendición de cuentas.', privada: true, editar: 'cuentas-claras' },
