@@ -548,5 +548,37 @@ window.EJERCICIOS = [
         explicacion: 'Margen comercial del ejercicio 2025: S/ 39,200.00. Con este asiento la 80 queda en cero y su saldo sigue la cascada del elemento 8 en la 82.'
       }
     ]
+  },
+  {
+    id: 'impuesto-renta-88-89', fecha: '31/12/25', libroF51: true, tema: 'Cierre: impuesto a la renta (88 y 89)', subido: '01/12/26',
+    empresa: 'Caso: impuesto a la renta', periodo: 'Ejercicio 2025',
+    enunciado: 'Datos del caso: utilidad antes de impuestos S/ 450,000; tasa del impuesto a la renta 29.5 %. Se solicita: (1) determinar el monto exacto del impuesto a la renta a pagar; (2) elaborar el asiento contable con el PCGE en el libro diario (Formato 5.1), empleando las cuentas 88 (Impuesto a la renta) y 89 (Determinación del resultado del ejercicio); (3) redactar una breve nota (3 líneas) explicando por qué la cuenta 88 se debita al momento de calcular el impuesto.',
+    explicacion: 'Impuesto a la renta de tercera categoría = 450,000 × 29.5 % = S/ 132,750. Utilidad neta del ejercicio = 450,000 − 132,750 = S/ 317,250 (saldo acreedor de la 891). Nota: la 88 se debita porque el impuesto a la renta es un gasto del ejercicio que reduce la utilidad; los gastos aumentan por el debe. Al mismo tiempo nace una deuda con la SUNAT (40171), que es pasivo y aumenta por el haber.',
+    asientos: [
+      {
+        titulo: 'Determinación del impuesto', doc: 'Declaración jurada anual', fecha: '31/12/25', glosa: 'Por la determinación del impuesto a la renta de tercera categoría del ejercicio',
+        solucion: [
+          { lado: 'debe', cuentas: ['881', '88'], monto: 132750, nota: '450,000 × 29.5 % = 132,750. El impuesto es un gasto del ejercicio: reduce la utilidad, por eso se debita la 88.' },
+          { lado: 'haber', cuentas: ['40171', '4017', '401', '40'], monto: 132750, nota: 'Nace la deuda con la SUNAT por el impuesto a la renta de tercera categoría: el pasivo aumenta por el haber.' }
+        ],
+        explicacion: 'La 88 se debita porque el impuesto a la renta es un gasto que disminuye la utilidad del ejercicio; su contrapartida es la deuda con la SUNAT en la 40171.'
+      },
+      {
+        titulo: 'Resultado antes de impuestos a la 89', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del resultado antes del impuesto a la determinación del resultado',
+        solucion: [
+          { lado: 'debe', cuentas: ['851', '85'], monto: 450000, nota: 'La 85 tiene saldo acreedor (utilidad antes de impuestos): se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['891', '89'], monto: 450000, nota: 'La utilidad antes de impuestos pasa a la 891 Utilidad.' }
+        ],
+        explicacion: 'La 89 reúne el resultado antes de impuestos y el impuesto a la renta para dar el resultado del ejercicio.'
+      },
+      {
+        titulo: 'Cierre de la 88 a la 89', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre del impuesto a la renta contra la determinación del resultado',
+        solucion: [
+          { lado: 'debe', cuentas: ['891', '89'], monto: 132750, nota: 'El impuesto se resta de la utilidad: va al debe de la 891.' },
+          { lado: 'haber', cuentas: ['881', '88'], monto: 132750, nota: 'La 88 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Saldo de la 891: 450,000 − 132,750 = S/ 317,250, la utilidad neta del ejercicio.'
+      }
+    ]
   }
 ];
