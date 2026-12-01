@@ -470,7 +470,7 @@ window.EJERCICIOS = [
     ]
   },
   {
-    id: 'cierre-80-san-martin', fecha: '31/12/25', tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
+    id: 'cierre-80-san-martin', fecha: '31/12/25', libroF51: true, tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
     empresa: 'Comercial San Martín S.A.C.', periodo: 'Ejercicio 2025',
     enunciado: 'La empresa Comercial San Martín S.A.C., al 31 de diciembre de 2025, presenta los siguientes saldos: 70 Ventas S/ 125,000.00; 60 Compras S/ 72,000.00; 61 Variación de existencias S/ 8,500.00. La cuenta 61 presenta un saldo acreedor, correspondiente a una variación favorable de existencias. Se solicita: (1) elaborar los asientos de cierre de las cuentas 70, 60 y 61 en el libro diario (Formato 5.1); (2) determinar el saldo de la cuenta 80 Margen comercial; (3) elaborar el asiento de transferencia del saldo de la 80 Margen comercial a la 82 Valor agregado; (4) determinar el margen comercial del ejercicio 2025.',
     explicacion: 'Margen comercial = ventas − compras + variación de existencias = 125,000 − 72,000 + 8,500 = S/ 61,500.00 (saldo acreedor de la 80). Las cuentas 70, 60 y 61 se cierran contra la 80 y su saldo pasa a la 82 Valor agregado.',
@@ -510,7 +510,7 @@ window.EJERCICIOS = [
     ]
   },
   {
-    id: 'cierre-80-los-andes', fecha: '31/12/25', tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
+    id: 'cierre-80-los-andes', fecha: '31/12/25', libroF51: true, tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
     empresa: 'Comercial Los Andes S.A.C.', periodo: 'Ejercicio 2025',
     enunciado: 'La empresa Comercial Los Andes S.A.C., al 31 de diciembre de 2025, presenta los siguientes saldos: 70 Ventas S/ 148,000.00; 60 Compras S/ 96,500.00; 61 Variación de existencias S/ 12,300.00. La cuenta 61 presenta un saldo deudor, debido a una disminución de existencias durante el ejercicio. Se solicita: (1) elaborar los asientos de cierre de las cuentas 70, 60 y 61 en el libro diario (Formato 5.1); (2) determinar el saldo de la cuenta 80 Margen comercial; (3) elaborar el asiento de transferencia del saldo de la 80 Margen comercial a la 82 Valor agregado.',
     explicacion: 'Margen comercial = ventas − compras − variación de existencias = 148,000 − 96,500 − 12,300 = S/ 39,200.00 (saldo acreedor de la 80). Las cuentas 70, 60 y 61 se cierran contra la 80 y su saldo pasa a la 82 Valor agregado.',

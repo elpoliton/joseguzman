@@ -333,6 +333,21 @@
   };
 
   $('#f5Comp').onclick = function () { abrirComparar(); };
+  // ejercicios con libroF51: true aparecen solos en «Mis libros» (id fijo f51-ej-<id>, así no se duplican entre equipos;
+  // si José borra el libro, queda en f51borrados y no vuelve)
+  function sembrar() {
+    var S0 = S(), nuevos = 0;
+    (window.EJERCICIOS || []).filter(function (e) { return e.libroF51; }).forEach(function (e) {
+      var id = 'f51-ej-' + e.id; if (S0.f51borrados[id] || libros().some(function (l) { return l.id === id; })) return;
+      var d = CX.libroDe(e.id); if (!d || !d.asientos.length) return;
+      libros().push({ id: id, nombre: d.nombre, empresa: d.empresa, ruc: d.ruc, periodo: d.periodo, enunciado: d.enunciado, creado: Date.now() + nuevos, t: 1,
+        asientos: d.asientos.map(function (a) { return { fecha: aISO(a.fecha) || a.fecha, glosa: a.glosa, libro: '', corr: '', doc: a.doc, expl: a.expl || '', lineas: a.lineas.map(function (x) { return { cuenta: x.cuenta, detalle: x.detalle, auto: false, debe: x.debe, haber: x.haber, nota: x.nota || '' }; }) }; }) });
+      nuevos++;
+    });
+    if (nuevos) CX.guardar();
+  }
+  sembrar();
+  var aplicar0 = CX.aplicar; CX.aplicar = function (n) { aplicar0(n); sembrar(); if (!$('#v-formato').hidden) pintar(); }; // tras traer la nube
   window.F51 = {
     pintar: pintar, libros: libros, actual: actual, comparar: comparar, textoComparacion: textoComparacion, abrirComparar: abrirComparar,
     abrir: function (id) { actualId = id; try { localStorage.setItem(SELK, id); } catch (e) { } pintar(); },
