@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-01",
- "total": 210,
+ "total": 211,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -2628,6 +2628,19 @@
    "url": "contabilidad/curso/materiales/libro-diario-cierre-margen-comercial-v1.pdf",
    "huella": "a73e8f68db8b",
    "bytes": 44725
+  },
+  {
+   "id": "bbac5ba22de1",
+   "espacio": "Contabilidad",
+   "curso": "Dinámica del Plan Contable",
+   "tipo": "material",
+   "sesion": null,
+   "titulo": "Impuesto a la renta: cuentas 88 y 89",
+   "autor": null,
+   "paginas": null,
+   "url": "contabilidad/curso/materiales/libro-diario-impuesto-renta-v1.pdf",
+   "huella": "8caedc65631e",
+   "bytes": 39024
   },
   {
    "id": "56abc3dba048",
