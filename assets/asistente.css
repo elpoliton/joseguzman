@@ -1,0 +1,59 @@
+/* asistente.css — panel del asistente contable (assets/asistente.js) */
+.as-fab { position: fixed; right: 18px; bottom: 86px; z-index: 91; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: var(--gold); color: var(--navy); font-size: 25px; box-shadow: 0 6px 20px rgba(15,30,61,.35); display: grid; place-items: center; }
+.as-fab:hover { filter: brightness(1.05); }
+.as-fab:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.as-fab[aria-expanded="true"] { background: var(--navy); color: #fff; }
+.as-panel { position: fixed; right: 86px; bottom: 18px; z-index: 95; width: min(440px, calc(100vw - 110px)); height: min(700px, calc(100dvh - 36px)); background: #fff; border-radius: 18px; box-shadow: 0 24px 70px rgba(8,14,30,.35); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); }
+.as-panel[hidden] { display: none; }
+.as-panel.as-drop { outline: 3px dashed var(--gold); outline-offset: -8px; }
+.as-h { display: flex; align-items: center; gap: 4px; padding: 12px 10px 12px 16px; background: var(--navy); color: #fff; }
+.as-h > div { flex: 1; display: grid; line-height: 1.2; } .as-h b { font-size: 15.5px; } .as-h small { font-size: 12px; color: #c9d1e0; }
+.as-ib { all: unset; cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; font-size: 17px; }
+.as-h .as-ib:hover { background: rgba(255,255,255,.14); } .as-ib:focus-visible { outline: 3px solid var(--gold); }
+.as-h #asX { font-size: 24px; }
+.as-cfg { padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--soft); display: grid; gap: 10px; font-size: 13.5px; overflow: auto; max-height: 70%; }
+.as-cfg h3 { margin: 0; color: var(--navy); font-size: 15px; } .as-cfg p { margin: 0; line-height: 1.45; color: var(--ink); }
+.as-cfg label { display: grid; gap: 4px; font-weight: 700; color: var(--muted); font-size: 12px; }
+.as-cfg .as-t { font-size: 12.5px; color: var(--muted); }
+.as-acts { display: flex; justify-content: flex-end; gap: 8px; }
+.as-log { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; background: #f7f8fb; overscroll-behavior: contain; }
+.as-bien { display: grid; gap: 8px; } .as-bien p { margin: 0 0 4px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.as-sug { all: unset; cursor: pointer; padding: 9px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; color: var(--navy); font-weight: 600; }
+.as-sug:hover, .as-sug:focus-visible { border-color: var(--gold); background: #fffbef; }
+.as-m { display: flex; flex-direction: column; max-width: 92%; gap: 4px; }
+.as-m.yo { align-self: flex-end; align-items: flex-end; } .as-m.bot { align-self: flex-start; }
+.as-b { padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.as-m.yo .as-b { background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+.as-m.bot .as-b { background: #fff; border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+.as-b p { margin: 0 0 6px; } .as-b p:last-child { margin-bottom: 0; }
+.as-b ul, .as-b ol { margin: 4px 0 6px; padding-left: 20px; } .as-b li { margin: 2px 0; }
+.as-b h4 { margin: 8px 0 4px; font-size: 14px; color: var(--navy); }
+.as-b code { background: #eef1f6; padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+.as-tw { overflow-x: auto; margin: 6px 0; } .as-b table { border-collapse: collapse; font-size: 12.5px; }
+.as-b th, .as-b td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; } .as-b th { background: var(--soft); }
+.as-th { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.as-th img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.as-doc { font-size: 12.5px; padding: 6px 9px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.as-acc { align-self: center; font-size: 12.5px; color: #145c3a; background: #e2f5ea; padding: 5px 10px; border-radius: 999px; text-align: center; }
+.as-undo { all: unset; cursor: pointer; font-weight: 800; text-decoration: underline; margin-left: 4px; color: var(--navy); }
+.as-err { align-self: stretch; font-size: 13px; color: #8a1c22; background: #fdecec; padding: 8px 11px; border-radius: 10px; }
+.as-pens { display: flex; gap: 4px; padding: 12px 14px; }
+.as-pens span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: as-p 1s infinite ease-in-out; }
+.as-pens span:nth-child(2) { animation-delay: .15s; } .as-pens span:nth-child(3) { animation-delay: .3s; }
+@keyframes as-p { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.as-adj { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px 0; border-top: 1px solid var(--line); }
+.as-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--soft); border: 1px solid var(--line); border-radius: 9px; padding: 3px 4px 3px 3px; font-size: 12px; }
+.as-chip img { width: 30px; height: 30px; object-fit: cover; border-radius: 6px; }
+.as-chip button { all: unset; cursor: pointer; padding: 0 5px; font-size: 16px; color: var(--muted); }
+.as-in { display: flex; align-items: flex-end; gap: 6px; padding: 10px; border-top: 1px solid var(--line); background: #fff; }
+.as-adj:not([hidden]) + .as-in { border-top: 0; }
+.as-in textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font: inherit; font-size: 14.5px; line-height: 1.4; max-height: 160px; min-height: 40px; box-sizing: border-box; }
+.as-in textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.as-clip { color: var(--navy); width: 40px; height: 40px; } .as-clip:hover { background: var(--soft); }
+.as-send { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--navy); color: #fff; font-size: 16px; cursor: pointer; flex: none; }
+.as-send:disabled { opacity: .45; cursor: default; }
+@media (max-width: 600px) {
+  .as-fab { right: 12px; bottom: 76px; }
+  .as-panel { right: 8px; left: 8px; bottom: 8px; top: 8px; width: auto; height: auto; border-radius: 14px; z-index: 120; }
+}
+@media print { .as-fab, .as-panel { display: none !important; } }

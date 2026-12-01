@@ -48,7 +48,7 @@
     if (l) actualId = l.id;
     $('#f5Sel').innerHTML = L.length ? L.map(function (x) { return '<option value="' + esc(x.id) + '"' + (l && x.id === l.id ? ' selected' : '') + '>' + esc(x.nombre || 'Sin nombre') + '</option>'; }).join('') : '<option value="">Aún no tienes libros</option>';
     $('#f5Ej').innerHTML = '<option value="">Copiar un ejercicio de la práctica…</option>' + CX.ejercicios().map(function (e) { return '<option value="' + esc(e.id) + '">' + e.n + '. ' + esc(e.titulo) + (e.subido ? ' · subido ' + esc(e.subido) : '') + (e.nAs > 1 ? ' · ' + e.nAs + ' asientos' : '') + '</option>'; }).join('');
-    ['#f5Dup', '#f5Del', '#f5Xls', '#f5Pdf', '#f5Ren'].forEach(function (s) { $(s).disabled = !l; });
+    ['#f5Dup', '#f5Del', '#f5Xls', '#f5Pdf', '#f5Ren', '#f5Comp'].forEach(function (s) { $(s).disabled = !l; });
     if (!l) { box.innerHTML = '<div class="empty">Crea tu primer libro con <b>+ Nuevo libro</b> o copia un ejercicio de la práctica para editarlo.</div>'; return; }
     var filas = '', n = 0;
     l.asientos.forEach(function (a, j) {
@@ -197,6 +197,101 @@
     pintar(); CX.toast('Copiado: ahora puedes editarlo');
   };
 
+
+  // ---------- comparar libros: dos de «Mis libros» o un libro con la solución de un ejercicio de la práctica
+  function fuente(ref) { // 'f:<id>' libro propio · 'e:<id>' ejercicio de la práctica
+    if (!ref) return null;
+    if (ref.slice(0, 2) === 'e:') { var d = CX.libroDe(ref.slice(2)); return d ? { nombre: 'Ejercicio: ' + d.nombre, asientos: d.asientos } : null; }
+    var l = libros().find(function (x) { return x.id === ref.slice(2); }); return l ? { nombre: l.nombre || 'Sin nombre', asientos: l.asientos } : null;
+  }
+  function r2(n) { return Math.round((+n || 0) * 100) / 100; }
+  function limpias(a) { return (a.lineas || []).filter(function (x) { return x.cuenta || x.debe || x.haber; }).map(function (x) { return { cuenta: String(x.cuenta || '').trim(), detalle: x.detalle || CX.nombre(x.cuenta) || '', lado: x.haber && !x.debe ? 'H' : 'D', monto: r2(x.debe || x.haber) }; }); }
+  function difAsiento(A, B) {
+    var a = limpias(A), b = limpias(B), usadoB = b.map(function () { return false; }), soloA = [], iguales = [];
+    a.forEach(function (x) { var k = b.findIndex(function (y, i) { return !usadoB[i] && y.cuenta === x.cuenta && y.lado === x.lado && Math.abs(y.monto - x.monto) < 0.005; }); if (k >= 0) { usadoB[k] = true; iguales.push(x); } else soloA.push(x); });
+    var soloB = b.filter(function (y, i) { return !usadoB[i]; }), cambios = [];
+    // misma cuenta y lado con otro monto · mismo lado y monto con otra cuenta
+    [function (x, y) { return x.cuenta === y.cuenta && x.lado === y.lado; }, function (x, y) { return x.lado === y.lado && Math.abs(x.monto - y.monto) < 0.005; }].forEach(function (f, t) {
+      soloA = soloA.filter(function (x) { var k = soloB.findIndex(function (y) { return f(x, y); }); if (k < 0) return true; cambios.push({ tipo: t ? 'cuenta' : 'monto', a: x, b: soloB.splice(k, 1)[0] }); return false; });
+    });
+    return { iguales: iguales, cambios: cambios, soloA: soloA, soloB: soloB, ok: !cambios.length && !soloA.length && !soloB.length };
+  }
+  function comparar(refA, refB) {
+    var A = fuente(refA), B = fuente(refB); if (!A || !B) return null;
+    var n = Math.max(A.asientos.length, B.asientos.length), filas = [], dif = 0;
+    for (var k = 0; k < n; k++) {
+      var a = A.asientos[k], b = B.asientos[k];
+      if (!a || !b) { dif++; filas.push({ n: k + 1, solo: a ? 'A' : 'B', a: a, b: b }); continue; }
+      var d = difAsiento(a, b); if (!d.ok) dif++;
+      filas.push({ n: k + 1, a: a, b: b, d: d });
+    }
+    var sal = {};
+    [[A, 'a'], [B, 'b']].forEach(function (p) { p[0].asientos.forEach(function (as) { limpias(as).forEach(function (x) { var c = sal[x.cuenta] = sal[x.cuenta] || { cuenta: x.cuenta, a: 0, b: 0 }; c[p[1]] = r2(c[p[1]] + (x.lado === 'D' ? x.monto : -x.monto)); }); }); });
+    var saldos = Object.keys(sal).sort().map(function (c) { return sal[c]; });
+    var tot = function (L) { var D = 0, H = 0; L.asientos.forEach(function (as) { limpias(as).forEach(function (x) { if (x.lado === 'D') D += x.monto; else H += x.monto; }); }); return { debe: r2(D), haber: r2(H) }; };
+    return { A: A, B: B, filas: filas, dif: dif, saldos: saldos, totA: tot(A), totB: tot(B) };
+  }
+  function textoComparacion(c) { // resumen en texto (lo usa el asistente)
+    if (!c) return 'No encontré uno de los libros.';
+    var t = ['A: «' + c.A.nombre + '» (' + c.A.asientos.length + ' asientos, debe ' + fmt(c.totA.debe) + ', haber ' + fmt(c.totA.haber) + ')', 'B: «' + c.B.nombre + '» (' + c.B.asientos.length + ' asientos, debe ' + fmt(c.totB.debe) + ', haber ' + fmt(c.totB.haber) + ')', c.dif ? c.dif + ' asiento(s) con diferencias:' : 'Los asientos coinciden.'];
+    var L = function (x) { return x.cuenta + ' ' + (x.lado === 'D' ? 'debe' : 'haber') + ' ' + fmt(x.monto); };
+    c.filas.forEach(function (f) {
+      if (f.solo) { t.push('Asiento ' + f.n + ': solo está en ' + f.solo + '.'); return; }
+      if (f.d.ok) return;
+      var p = ['Asiento ' + f.n + ':'];
+      f.d.cambios.forEach(function (x) { p.push((x.tipo === 'monto' ? 'monto distinto' : 'cuenta distinta') + ' (A ' + L(x.a) + ' / B ' + L(x.b) + ')'); });
+      f.d.soloA.forEach(function (x) { p.push('solo en A: ' + L(x)); }); f.d.soloB.forEach(function (x) { p.push('solo en B: ' + L(x)); });
+      t.push(p.join(' '));
+    });
+    var ds = c.saldos.filter(function (s) { return Math.abs(s.a - s.b) >= 0.005; });
+    if (ds.length) t.push('Saldos distintos (debe − haber): ' + ds.map(function (s) { return s.cuenta + ' A ' + fmt(s.a) + ' / B ' + fmt(s.b); }).join('; '));
+    return t.join('\n');
+  }
+  var dlgC = null;
+  function opcionesFuente(sel) {
+    return '<optgroup label="Mis libros">' + libros().map(function (x) { return '<option value="f:' + esc(x.id) + '"' + (sel === 'f:' + x.id ? ' selected' : '') + '>' + esc(x.nombre || 'Sin nombre') + '</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="Ejercicios de la práctica (lo resuelto o la solución)">' + CX.ejercicios().filter(function (e) { return e.nAs; }).map(function (e) { return '<option value="e:' + esc(e.id) + '"' + (sel === 'e:' + e.id ? ' selected' : '') + '>' + e.n + '. ' + esc(e.titulo) + '</option>'; }).join('') + '</optgroup>';
+  }
+  function abrirComparar(refA, refB) {
+    if (!dlgC) {
+      dlgC = document.createElement('dialog'); dlgC.id = 'dlgComp'; dlgC.className = 'f5-comp-dlg';
+      dlgC.innerHTML = '<div class="box-d"><div class="cmp-h"><h2>Comparar libros</h2><button class="f5-x" id="cmpX" aria-label="Cerrar">×</button></div>' +
+        '<div class="cmp-sel"><label><span class="cmp-tag a">A</span><select class="in" id="cmpA" aria-label="Libro A"></select></label><button class="btn line sm" id="cmpInv" title="Intercambiar A y B">⇄</button><label><span class="cmp-tag b">B</span><select class="in" id="cmpB" aria-label="Libro B"></select></label></div>' +
+        '<div id="cmpOut"></div></div>';
+      document.body.appendChild(dlgC);
+      dlgC.querySelector('#cmpX').onclick = function () { dlgC.close(); };
+      dlgC.addEventListener('click', function (e) { if (e.target === dlgC) dlgC.close(); });
+      dlgC.querySelector('#cmpA').onchange = dlgC.querySelector('#cmpB').onchange = pintarComp;
+      dlgC.querySelector('#cmpInv').onclick = function () { var a = dlgC.querySelector('#cmpA'), b = dlgC.querySelector('#cmpB'), v = a.value; a.value = b.value; b.value = v; pintarComp(); };
+    }
+    var l = actual(), otros = libros().filter(function (x) { return !l || x.id !== l.id; });
+    refA = refA || (l ? 'f:' + l.id : ''); refB = refB || (otros[0] ? 'f:' + otros[0].id : (CX.ejercicios()[0] ? 'e:' + CX.ejercicios()[0].id : ''));
+    dlgC.querySelector('#cmpA').innerHTML = opcionesFuente(refA); dlgC.querySelector('#cmpB').innerHTML = opcionesFuente(refB);
+    pintarComp(); if (!dlgC.open) dlgC.showModal();
+  }
+  function pintarComp() {
+    var c = comparar(dlgC.querySelector('#cmpA').value, dlgC.querySelector('#cmpB').value), o = dlgC.querySelector('#cmpOut');
+    if (!c) { o.innerHTML = '<p class="tiny">Elige dos libros.</p>'; return; }
+    var L = function (x, cl) { return '<div class="cmp-l ' + (cl || '') + '"><b>' + esc(x.cuenta) + '</b> <span>' + esc(x.detalle) + '</span><em class="' + (x.lado === 'D' ? 'd' : 'h') + '">' + (x.lado === 'D' ? 'Debe ' : 'Haber ') + fmt(x.monto) + '</em></div>'; };
+    var ds = c.saldos.filter(function (s) { return Math.abs(s.a - s.b) >= 0.005; });
+    var h = '<div class="cmp-res ' + (c.dif || ds.length ? 'no' : 'si') + '">' + (c.dif || ds.length ? '<b>' + c.dif + '</b> de ' + c.filas.length + ' asientos con diferencias · <b>' + ds.length + '</b> cuentas con saldo distinto' : '✓ Los dos libros tienen los mismos asientos y saldos') + '</div>' +
+      '<div class="cmp-tot"><div><span class="cmp-tag a">A</span> ' + c.A.asientos.length + ' asientos · Debe ' + fmt(c.totA.debe) + ' · Haber ' + fmt(c.totA.haber) + '</div><div><span class="cmp-tag b">B</span> ' + c.B.asientos.length + ' asientos · Debe ' + fmt(c.totB.debe) + ' · Haber ' + fmt(c.totB.haber) + '</div></div>' +
+      '<h3>Asiento por asiento</h3><div class="cmp-as">';
+    c.filas.forEach(function (f) {
+      var gl = function (x) { return x ? esc((x.glosa || '').slice(0, 90)) : ''; };
+      if (f.solo) { h += '<details class="cmp-a falta" open><summary><b>Asiento ' + f.n + '</b> <span class="est">Solo en ' + f.solo + '</span> <small>' + gl(f.a || f.b) + '</small></summary>' + limpias(f.a || f.b).map(function (x) { return L(x, f.solo === 'A' ? 'ea' : 'eb'); }).join('') + '</details>'; return; }
+      var d = f.d;
+      h += '<details class="cmp-a ' + (d.ok ? 'ok' : 'dif') + '"' + (d.ok ? '' : ' open') + '><summary><b>Asiento ' + f.n + '</b> <span class="est">' + (d.ok ? '✓ Igual' : 'Diferente') + '</span> <small>' + gl(f.a) + '</small></summary>' +
+        (d.cambios.length ? '<div class="cmp-g"><h4>Cambia</h4>' + d.cambios.map(function (x) { return '<div class="cmp-par">' + L(x.a, 'ea') + '<span class="fl">→</span>' + L(x.b, 'eb') + '<small>' + (x.tipo === 'monto' ? 'otro monto' : 'otra cuenta') + '</small></div>'; }).join('') + '</div>' : '') +
+        (d.soloA.length ? '<div class="cmp-g"><h4>Solo en A</h4>' + d.soloA.map(function (x) { return L(x, 'ea'); }).join('') + '</div>' : '') +
+        (d.soloB.length ? '<div class="cmp-g"><h4>Solo en B</h4>' + d.soloB.map(function (x) { return L(x, 'eb'); }).join('') + '</div>' : '') +
+        (d.iguales.length ? '<div class="cmp-g"><h4>Iguales</h4>' + d.iguales.map(function (x) { return L(x, 'eq'); }).join('') + '</div>' : '') + '</details>';
+    });
+    h += '</div><h3>Saldos por cuenta <small>(debe − haber)</small></h3><div class="tbl-wrap"><table class="cmp-sal"><thead><tr><th>Cuenta</th><th>Denominación</th><th class="n">A</th><th class="n">B</th><th class="n">Diferencia</th></tr></thead><tbody>' +
+      c.saldos.map(function (s) { var df = r2(s.a - s.b), x = Math.abs(df) >= 0.005; return '<tr class="' + (x ? 'x' : '') + '"><td><b>' + esc(s.cuenta) + '</b></td><td>' + esc(CX.nombre(s.cuenta)) + '</td><td class="n">' + fmt(s.a) + '</td><td class="n">' + fmt(s.b) + '</td><td class="n">' + (x ? fmt(df) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    o.innerHTML = h;
+  }
+
   // ---------- descargas
   function paraXLSX(l) {
     return {
@@ -237,6 +332,11 @@
     setTimeout(function () { window.print(); }, 60);
   };
 
-  window.F51 = { pintar: pintar };
+  $('#f5Comp').onclick = function () { abrirComparar(); };
+  window.F51 = {
+    pintar: pintar, libros: libros, actual: actual, comparar: comparar, textoComparacion: textoComparacion, abrirComparar: abrirComparar,
+    abrir: function (id) { actualId = id; try { localStorage.setItem(SELK, id); } catch (e) { } pintar(); },
+    nuevo: function (datos) { return nuevoLibro(datos); }, guardar: function () { guardar(true); }, lineaVacia: lineaVacia, asientoVacio: asientoVacio
+  };
   if (!$('#v-formato').hidden) pintar(); // se abrió directo en #formato
 })();

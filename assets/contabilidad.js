@@ -786,6 +786,7 @@
       abrir(id); if (!$('#v-diario').hidden) pintarDiario(); if (!$('#v-formato').hidden && window.F51) window.F51.pintar(); if (!$('#v-plan').hidden) pintarPlan();
     },
     toast: function (m) { toast(m); },
+    vista: function (v) { vista(v); },
     // para el editor del Formato 5.1 (assets/formato51.js)
     guardar: function () { guardar(); },
     nombre: function (c) { return MAP[c] ? nomDet(c) : ''; },
