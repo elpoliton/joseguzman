@@ -64,6 +64,7 @@ Marginalia es otra web de José (otro chat y otra vía de subida; **no** está e
 - Las reglas se editan en la consola de Firebase, no en este repo. La regla de `salas-ponencias` tiene que estar **en el nivel de `documents`**, no dentro de otro `match`.
 
 ## Registro de cambios
+- 01/12/2026: impuesto a la renta con un 4.º asiento 891/5911 por 317,250 (como lo desarrolló el profesor); libro resuelto en v2. `sembrar()` ahora también actualiza un libro sembrado que José no editó (`t === 1`) cuando el ejercicio cambia.
 - 01/12/2026: ejercicio «Caso: impuesto a la renta» (`impuesto-renta-88-89`, `libroF51: true`): 881/40171 por 132,750; 851/891 por 450,000; cierre 891/881; utilidad neta 317,250. Libro resuelto `libro-diario-impuesto-renta-v1` (PDF + Excel) en Materiales.
 - 01/12/2026: un ejercicio con `libroF51: true` (en `assets/ejercicios.js`) aparece solo en «Mis libros» de «Mi Formato 5.1» (`sembrar()` en `formato51.js`; id fijo `f51-ej-<id>` y `t: 1`, así no se duplica entre equipos y una edición de José siempre gana; si lo borra queda en `f51borrados` y no vuelve). Activado para los dos casos de cierre al margen comercial.
 - 01/12/2026: ejercicios «Comercial San Martín S.A.C.» (`cierre-80-san-martin`, 61 acreedora, margen 61,500) y «Comercial Los Andes S.A.C.» (`cierre-80-los-andes`, 61 deudora, margen 39,200): cierre de 70, 60 y 61 contra la 801 y transferencia a la 821. Libro resuelto en Materiales (`libro-diario-cierre-margen-comercial-v1`, PDF + Excel con explicación).

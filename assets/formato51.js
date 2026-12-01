@@ -338,11 +338,18 @@
   function sembrar() {
     var S0 = S(), nuevos = 0;
     (window.EJERCICIOS || []).filter(function (e) { return e.libroF51; }).forEach(function (e) {
-      var id = 'f51-ej-' + e.id; if (S0.f51borrados[id] || libros().some(function (l) { return l.id === id; })) return;
+      var id = 'f51-ej-' + e.id; if (S0.f51borrados[id]) return;
+      var ya = libros().find(function (l) { return l.id === id; });
+      if (ya && ya.t !== 1) return; // José ya lo editó: no se toca
       var d = CX.libroDe(e.id); if (!d || !d.asientos.length) return;
-      libros().push({ id: id, nombre: d.nombre, empresa: d.empresa, ruc: d.ruc, periodo: d.periodo, enunciado: d.enunciado, creado: Date.now() + nuevos, t: 1,
-        asientos: d.asientos.map(function (a) { return { fecha: aISO(a.fecha) || a.fecha, glosa: a.glosa, libro: '', corr: '', doc: a.doc, expl: a.expl || '', lineas: a.lineas.map(function (x) { return { cuenta: x.cuenta, detalle: x.detalle, auto: false, debe: x.debe, haber: x.haber, nota: x.nota || '' }; }) }; }) });
-      nuevos++;
+      var nl = { id: id, nombre: d.nombre, empresa: d.empresa, ruc: d.ruc, periodo: d.periodo, enunciado: d.enunciado, creado: Date.now() + nuevos, t: 1,
+        asientos: d.asientos.map(function (a) { return { fecha: aISO(a.fecha) || a.fecha, glosa: a.glosa, libro: '', corr: '', doc: a.doc, expl: a.expl || '', lineas: a.lineas.map(function (x) { return { cuenta: x.cuenta, detalle: x.detalle, auto: false, debe: x.debe, haber: x.haber, nota: x.nota || '' }; }) }; }) };
+      if (ya) { // sin editar: se actualiza si el ejercicio cambió
+        var sin = function (l) { return JSON.stringify([l.nombre, l.enunciado, l.asientos]); };
+        if (sin(ya) !== sin(nl)) { nl.creado = ya.creado; libros()[libros().indexOf(ya)] = nl; nuevos++; }
+        return;
+      }
+      libros().push(nl); nuevos++;
     });
     if (nuevos) CX.guardar();
   }
