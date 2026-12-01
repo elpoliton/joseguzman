@@ -64,6 +64,7 @@ Marginalia es otra web de José (otro chat y otra vía de subida; **no** está e
 - Las reglas se editan en la consola de Firebase, no en este repo. La regla de `salas-ponencias` tiene que estar **en el nivel de `documents`**, no dentro de otro `match`.
 
 ## Registro de cambios
+- 01/12/2026: libros sembrados con versión: `libroF51: <n>` (número) pone `t = n` en el libro; al cambiar un ejercicio ya sembrado, súbele el número para que la versión nueva gane al unir con la nube. Un libro con `t > 1e6` (editado por José) no se toca. Impuesto a la renta en `libroF51: 2`.
 - 01/12/2026: impuesto a la renta con un 4.º asiento 891/5911 por 317,250 (como lo desarrolló el profesor); libro resuelto en v2. `sembrar()` ahora también actualiza un libro sembrado que José no editó (`t === 1`) cuando el ejercicio cambia.
 - 01/12/2026: ejercicio «Caso: impuesto a la renta» (`impuesto-renta-88-89`, `libroF51: true`): 881/40171 por 132,750; 851/891 por 450,000; cierre 891/881; utilidad neta 317,250. Libro resuelto `libro-diario-impuesto-renta-v1` (PDF + Excel) en Materiales.
 - 01/12/2026: un ejercicio con `libroF51: true` (en `assets/ejercicios.js`) aparece solo en «Mis libros» de «Mi Formato 5.1» (`sembrar()` en `formato51.js`; id fijo `f51-ej-<id>` y `t: 1`, así no se duplica entre equipos y una edición de José siempre gana; si lo borra queda en `f51borrados` y no vuelve). Activado para los dos casos de cierre al margen comercial.

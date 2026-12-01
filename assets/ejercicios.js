@@ -550,7 +550,7 @@ window.EJERCICIOS = [
     ]
   },
   {
-    id: 'impuesto-renta-88-89', fecha: '31/12/25', libroF51: true, tema: 'Cierre: impuesto a la renta (88 y 89)', subido: '01/12/26',
+    id: 'impuesto-renta-88-89', fecha: '31/12/25', libroF51: 2, tema: 'Cierre: impuesto a la renta (88 y 89)', subido: '01/12/26',
     empresa: 'Caso: impuesto a la renta', periodo: 'Ejercicio 2025',
     enunciado: 'Datos del caso: utilidad antes de impuestos S/ 450,000; tasa del impuesto a la renta 29.5 %. Se solicita: (1) determinar el monto exacto del impuesto a la renta a pagar; (2) elaborar el asiento contable con el PCGE en el libro diario (Formato 5.1), empleando las cuentas 88 (Impuesto a la renta) y 89 (Determinación del resultado del ejercicio); (3) redactar una breve nota (3 líneas) explicando por qué la cuenta 88 se debita al momento de calcular el impuesto.',
     explicacion: 'Impuesto a la renta de tercera categoría = 450,000 × 29.5 % = S/ 132,750. Utilidad neta del ejercicio = 450,000 − 132,750 = S/ 317,250 (saldo acreedor de la 891), que se traslada a la 5911 Utilidades acumuladas. Nota: la 88 se debita porque el impuesto a la renta es un gasto del ejercicio que reduce la utilidad; los gastos aumentan por el debe. Al mismo tiempo nace una deuda con la SUNAT (40171), que es pasivo y aumenta por el haber.',
