@@ -468,5 +468,85 @@ window.EJERCICIOS = [
         explicacion: 'Pago: 4212 contra 1041.'
       }
     ]
+  },
+  {
+    id: 'cierre-80-san-martin', fecha: '31/12/25', tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
+    empresa: 'Comercial San Martín S.A.C.', periodo: 'Ejercicio 2025',
+    enunciado: 'La empresa Comercial San Martín S.A.C., al 31 de diciembre de 2025, presenta los siguientes saldos: 70 Ventas S/ 125,000.00; 60 Compras S/ 72,000.00; 61 Variación de existencias S/ 8,500.00. La cuenta 61 presenta un saldo acreedor, correspondiente a una variación favorable de existencias. Se solicita: (1) elaborar los asientos de cierre de las cuentas 70, 60 y 61 en el libro diario (Formato 5.1); (2) determinar el saldo de la cuenta 80 Margen comercial; (3) elaborar el asiento de transferencia del saldo de la 80 Margen comercial a la 82 Valor agregado; (4) determinar el margen comercial del ejercicio 2025.',
+    explicacion: 'Margen comercial = ventas − compras + variación de existencias = 125,000 − 72,000 + 8,500 = S/ 61,500.00 (saldo acreedor de la 80). Las cuentas 70, 60 y 61 se cierran contra la 80 y su saldo pasa a la 82 Valor agregado.',
+    asientos: [
+      {
+        titulo: 'Cierre de la 70', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 70 Ventas al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['7012', '701', '70'], monto: 125000, nota: 'La 70 tiene saldo acreedor: para dejarla en cero se carga (debe).' },
+          { lado: 'haber', cuentas: ['801', '80'], monto: 125000, nota: 'Las ventas son el ingreso del margen comercial: van al haber de la 80.' }
+        ],
+        explicacion: 'Las cuentas de resultados se cierran al final del ejercicio: su saldo pasa a la 80 Margen comercial.'
+      },
+      {
+        titulo: 'Cierre de la 60', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 60 Compras al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 72000, nota: 'Las compras son el costo del margen comercial: van al debe de la 80.' },
+          { lado: 'haber', cuentas: ['6011', '601', '60'], monto: 72000, nota: 'La 60 tiene saldo deudor: se cierra abonándola (haber).' }
+        ],
+        explicacion: 'La 60 se cierra contra la 80: lo comprado se compara con lo vendido.'
+      },
+      {
+        titulo: 'Cierre de la 61', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 61 Variación de existencias (saldo acreedor)',
+        solucion: [
+          { lado: 'debe', cuentas: ['6111', '611', '61'], monto: 8500, nota: 'La 61 tiene saldo acreedor (las existencias aumentaron): se cierra cargándola.' },
+          { lado: 'haber', cuentas: ['801', '80'], monto: 8500, nota: 'Una variación favorable suma al margen comercial: va al haber de la 80.' }
+        ],
+        explicacion: 'Saldo acreedor de la 61 = el inventario final es mayor que el inicial: parte de lo comprado no se consumió y no es costo. Por eso aumenta el margen.'
+      },
+      {
+        titulo: 'Transferencia a la 82', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del margen comercial al valor agregado',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 61500, nota: 'Saldo de la 80: 125,000 − 72,000 + 8,500 = 61,500 (acreedor). Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['821', '82'], monto: 61500, nota: 'El margen comercial pasa a la 82 Valor agregado.' }
+        ],
+        explicacion: 'Margen comercial del ejercicio 2025: S/ 61,500.00. Con este asiento la 80 queda en cero y su saldo sigue la cascada del elemento 8 en la 82.'
+      }
+    ]
+  },
+  {
+    id: 'cierre-80-los-andes', fecha: '31/12/25', tema: 'Cierre: margen comercial (elemento 8)', subido: '01/12/26',
+    empresa: 'Comercial Los Andes S.A.C.', periodo: 'Ejercicio 2025',
+    enunciado: 'La empresa Comercial Los Andes S.A.C., al 31 de diciembre de 2025, presenta los siguientes saldos: 70 Ventas S/ 148,000.00; 60 Compras S/ 96,500.00; 61 Variación de existencias S/ 12,300.00. La cuenta 61 presenta un saldo deudor, debido a una disminución de existencias durante el ejercicio. Se solicita: (1) elaborar los asientos de cierre de las cuentas 70, 60 y 61 en el libro diario (Formato 5.1); (2) determinar el saldo de la cuenta 80 Margen comercial; (3) elaborar el asiento de transferencia del saldo de la 80 Margen comercial a la 82 Valor agregado.',
+    explicacion: 'Margen comercial = ventas − compras − variación de existencias = 148,000 − 96,500 − 12,300 = S/ 39,200.00 (saldo acreedor de la 80). Las cuentas 70, 60 y 61 se cierran contra la 80 y su saldo pasa a la 82 Valor agregado.',
+    asientos: [
+      {
+        titulo: 'Cierre de la 70', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 70 Ventas al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['7012', '701', '70'], monto: 148000, nota: 'La 70 tiene saldo acreedor: para dejarla en cero se carga (debe).' },
+          { lado: 'haber', cuentas: ['801', '80'], monto: 148000, nota: 'Las ventas son el ingreso del margen comercial: van al haber de la 80.' }
+        ],
+        explicacion: 'Las cuentas de resultados se cierran al final del ejercicio: su saldo pasa a la 80 Margen comercial.'
+      },
+      {
+        titulo: 'Cierre de la 60', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 60 Compras al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 96500, nota: 'Las compras son el costo del margen comercial: van al debe de la 80.' },
+          { lado: 'haber', cuentas: ['6011', '601', '60'], monto: 96500, nota: 'La 60 tiene saldo deudor: se cierra abonándola (haber).' }
+        ],
+        explicacion: 'La 60 se cierra contra la 80: lo comprado se compara con lo vendido.'
+      },
+      {
+        titulo: 'Cierre de la 61', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la cuenta 61 Variación de existencias (saldo deudor)',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 12300, nota: 'Una variación desfavorable es más costo de lo vendido: va al debe de la 80.' },
+          { lado: 'haber', cuentas: ['6111', '611', '61'], monto: 12300, nota: 'La 61 tiene saldo deudor (las existencias disminuyeron): se cierra abonándola.' }
+        ],
+        explicacion: 'Saldo deudor de la 61 = el inventario final es menor que el inicial: se vendió también mercadería que ya estaba en el almacén. Ese consumo es costo y reduce el margen.'
+      },
+      {
+        titulo: 'Transferencia a la 82', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del margen comercial al valor agregado',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 39200, nota: 'Saldo de la 80: 148,000 − 96,500 − 12,300 = 39,200 (acreedor). Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['821', '82'], monto: 39200, nota: 'El margen comercial pasa a la 82 Valor agregado.' }
+        ],
+        explicacion: 'Margen comercial del ejercicio 2025: S/ 39,200.00. Con este asiento la 80 queda en cero y su saldo sigue la cascada del elemento 8 en la 82.'
+      }
+    ]
   }
 ];
