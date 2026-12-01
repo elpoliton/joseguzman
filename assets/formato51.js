@@ -66,17 +66,18 @@
           '<td><input class="in n" data-c="debe" value="' + (x.debe ? fmt(x.debe) : '') + '" inputmode="decimal" aria-label="Debe"></td>' +
           '<td><input class="in n" data-c="haber" value="' + (x.haber ? fmt(x.haber) : '') + '" inputmode="decimal" aria-label="Haber"></td>' +
           '<td><textarea class="in f5-nota" data-c="nota" rows="' + Math.max(1, Math.ceil((x.nota || '').length / 34)) + '" placeholder="¿Por qué va aquí?" aria-label="¿Por qué va aquí?">' + esc(x.nota || '') + '</textarea></td>' +
-          '<td class="acc"><button class="f5-x" data-del-l="' + j + ':' + i + '" title="Quitar línea" aria-label="Quitar línea">×</button></td></tr>';
+          '<td class="acc"><div class="f5-ctl"><span class="f5-ud"><button class="f5-mv" data-sube="' + j + ':' + i + '" title="Subir línea" aria-label="Subir línea">▲</button><button class="f5-mv" data-baja="' + j + ':' + i + '" title="Bajar línea" aria-label="Bajar línea">▼</button></span><button class="f5-mv f5-pasa" data-pasa="' + j + ':' + i + '" title="Pasar esta línea a otro asiento" aria-label="Pasar esta línea a otro asiento">⇄</button><button class="f5-x" data-del-l="' + j + ':' + i + '" title="Quitar línea" aria-label="Quitar línea">×</button></div></td></tr>';
       });
       filas += '<tr class="f5-pie" data-a="' + j + '"><td colspan="2"><button class="lnk" data-add-l="' + j + '">+ línea</button></td><td colspan="2" class="cuad" id="f5c' + j + '"></td><td colspan="2"></td></tr>';
       n++;
     });
-    box.innerHTML = '<div class="tbl-wrap"><table class="f5t"><colgroup>' + [40, 126, 180, 64, 64, 116, 76, 236, 104, 104, 230, 28].map(function (w) { return '<col style="width:' + w + 'px">'; }).join('') + '</colgroup><thead>' +
+    box.innerHTML = '<div class="tbl-wrap"><table class="f5t"><colgroup>' + [40, 126, 180, 64, 64, 116, 76, 236, 104, 104, 230, 84].map(function (w) { return '<col style="width:' + w + 'px">'; }).join('') + '</colgroup><thead>' +
       '<tr><th rowspan="2" class="c">N.°</th><th rowspan="2">Fecha</th><th rowspan="2">Glosa o descripción de la operación</th><th colspan="3">Referencia de la operación</th><th colspan="2">Cuenta contable asociada</th><th colspan="2">Movimiento</th><th rowspan="2">¿Por qué va aquí?<br><small>(sale en la pestaña «Explicación» del Excel)</small></th><th rowspan="2"></th></tr>' +
       '<tr><th>Cód. libro (Tabla 8)</th><th>N.° correlativo</th><th>Doc. sustentatorio</th><th>Código</th><th>Denominación</th><th class="n">Debe</th><th class="n">Haber</th></tr></thead>' +
       '<tbody>' + filas + '</tbody><tfoot><tr class="tt"><td colspan="8" class="r">Totales <span id="f5Cuadre"></span></td><td class="n" id="f5D"></td><td class="n" id="f5H"></td><td colspan="2"></td></tr></tfoot></table></div>' +
       '<div class="f5-bot"><button class="btn navy sm" id="f5AddA">+ Agregar asiento</button><span class="tiny">Escribe el código y elige la cuenta: la denominación se completa sola (puedes cambiarla). Se guarda solo.</span></div>';
     ['nombre', 'periodo', 'ruc', 'empresa'].forEach(function (k) { $('#f5' + k).value = l[k] || ''; });
+    $('#f5desc').value = l.enunciado || ''; altoDesc();
     totales();
   }
   function totales() {
@@ -111,8 +112,48 @@
     e.preventDefault(); if (i === l.asientos[j].lineas.length - 1) { l.asientos[j].lineas.push(lineaVacia()); guardar(); pintar(); }
     var sig = box.querySelector('tr[data-a="' + j + '"][data-l="' + (i + 1) + '"] .cta'); if (sig) sig.focus();
   });
+  // ---------- mover líneas (como en «Practicar»): ▲ ▼ dentro del asiento (o al asiento vecino) y ⇄ a cualquier asiento
+  function foco(j, i, sel) { var f = box.querySelector('tr[data-a="' + j + '"][data-l="' + i + '"] ' + (sel || '.cta')); if (f) f.focus(); }
+  function moverA(j, i, dest) {
+    var l = actual(), x = l.asientos[j].lineas.splice(i, 1)[0];
+    if (dest === 'nuevo') { l.asientos.push(asientoVacio(l.asientos[j].fecha)); l.asientos[l.asientos.length - 1].lineas = []; dest = l.asientos.length - 1; }
+    l.asientos[dest].lineas = l.asientos[dest].lineas.filter(function (y) { return y.cuenta || y.debe || y.haber || y.nota || y.detalle; }).concat([x]);
+    if (!l.asientos[j].lineas.length) l.asientos[j].lineas.push(lineaVacia());
+    guardar(); pintar(); foco(dest, l.asientos[dest].lineas.length - 1, '.f5-pasa');
+    CX.toast('Línea' + (x.cuenta ? ' ' + x.cuenta : '') + ' pasada al asiento ' + (dest + 1));
+  }
+  var mv = document.createElement('div'); mv.className = 'mv-menu'; mv.id = 'f5Mv'; mv.setAttribute('role', 'menu'); mv.hidden = true; document.body.appendChild(mv);
+  var mvDe = null;
+  function cerrarMv() { mv.hidden = true; mvDe = null; }
+  function abrirMv(btn) {
+    var l = actual(), p = btn.getAttribute('data-pasa').split(':'), j = +p[0]; mvDe = [j, +p[1], btn];
+    mv.innerHTML = '<div class="mv-h">Pasar esta línea al…</div>' + l.asientos.map(function (a, k) {
+      return k === j ? '' : '<button role="menuitem" data-dest="' + k + '">Asiento ' + (k + 1) + (a.glosa ? ' · ' + esc(a.glosa.slice(0, 38)) + (a.glosa.length > 38 ? '…' : '') : '') + '</button>';
+    }).join('') + '<button role="menuitem" data-dest="nuevo">＋ Asiento nuevo (' + (l.asientos.length + 1) + ')</button>';
+    var b = btn.getBoundingClientRect();
+    mv.hidden = false; mv.style.top = (b.bottom + scrollY + 4) + 'px'; mv.style.left = Math.max(12, Math.min(b.right + scrollX - mv.offsetWidth, scrollX + innerWidth - mv.offsetWidth - 12)) + 'px';
+    var f = mv.querySelector('button'); if (f) f.focus();
+  }
+  mv.addEventListener('click', function (e) { var b = e.target.closest('[data-dest]'); if (!b || !mvDe) return; var d = b.getAttribute('data-dest'), o = mvDe; cerrarMv(); moverA(o[0], o[1], d === 'nuevo' ? d : +d); });
+  mv.addEventListener('keydown', function (e) {
+    var bs = [].slice.call(mv.querySelectorAll('button')), k = bs.indexOf(document.activeElement);
+    if (e.key === 'Escape') { var o = mvDe; cerrarMv(); if (o) o[2].focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bs[(k + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!mv.hidden && !e.target.closest('#f5Mv, .f5-pasa')) cerrarMv(); });
+  window.addEventListener('resize', cerrarMv);
+
   box.addEventListener('click', function (e) {
     var l = actual(), b;
+    if ((b = e.target.closest('[data-pasa]'))) { if (!mv.hidden && mvDe && mvDe[2] === b) cerrarMv(); else abrirMv(b); return; }
+    if ((b = e.target.closest('[data-sube], [data-baja]'))) {
+      var sube = b.hasAttribute('data-sube'), q = b.getAttribute(sube ? 'data-sube' : 'data-baja').split(':'), j0 = +q[0], i0 = +q[1], A0 = l.asientos[j0], x0;
+      if (sube && i0 > 0) { x0 = A0.lineas.splice(i0, 1)[0]; A0.lineas.splice(i0 - 1, 0, x0); guardar(); pintar(); foco(j0, i0 - 1, '[data-sube]'); }
+      else if (!sube && i0 < A0.lineas.length - 1) { x0 = A0.lineas.splice(i0, 1)[0]; A0.lineas.splice(i0 + 1, 0, x0); guardar(); pintar(); foco(j0, i0 + 1, '[data-baja]'); }
+      else if (sube && j0 > 0) { x0 = A0.lineas.splice(i0, 1)[0]; if (!A0.lineas.length) A0.lineas.push(lineaVacia()); l.asientos[j0 - 1].lineas.push(x0); guardar(); pintar(); foco(j0 - 1, l.asientos[j0 - 1].lineas.length - 1, '[data-sube]'); CX.toast('Línea pasada al asiento ' + j0); }
+      else if (!sube && j0 < l.asientos.length - 1) { x0 = A0.lineas.splice(i0, 1)[0]; if (!A0.lineas.length) A0.lineas.push(lineaVacia()); l.asientos[j0 + 1].lineas.unshift(x0); guardar(); pintar(); foco(j0 + 1, 0, '[data-baja]'); CX.toast('Línea pasada al asiento ' + (j0 + 2)); }
+      return;
+    }
     if ((b = e.target.closest('[data-add-l]'))) { var j = +b.getAttribute('data-add-l'); l.asientos[j].lineas.push(lineaVacia()); guardar(); pintar(); var f = box.querySelector('tr[data-a="' + j + '"][data-l="' + (l.asientos[j].lineas.length - 1) + '"] .cta'); if (f) f.focus(); return; }
     if ((b = e.target.closest('[data-del-l]'))) {
       var p = b.getAttribute('data-del-l').split(':'), A = l.asientos[+p[0]];
@@ -129,6 +170,9 @@
       var g = box.querySelector('tr[data-a="' + (l.asientos.length - 1) + '"] textarea'); if (g) { g.focus(); g.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     }
   });
+  // descripción del libro: el enunciado o caso (sale arriba del libro en el Excel y en el PDF)
+  function altoDesc() { var t = $('#f5desc'); t.style.height = 'auto'; t.style.height = Math.max(64, t.scrollHeight + 2) + 'px'; }
+  $('#f5desc').addEventListener('input', function () { var l = actual(); if (!l) return; l.enunciado = this.value; altoDesc(); guardar(); });
   ['nombre', 'periodo', 'ruc', 'empresa'].forEach(function (k) {
     $('#f5' + k).addEventListener('input', function () { var l = actual(); if (!l) return; l[k] = this.value; guardar(); if (k === 'nombre') { var o = $('#f5Sel').selectedOptions[0]; if (o) o.textContent = this.value || 'Sin nombre'; } });
   });
@@ -182,6 +226,7 @@
     });
     var cab = [['Período', l.periodo], ['RUC', l.ruc], ['Razón social', l.empresa]].filter(function (x) { return x[1]; });
     $('#f5Print').innerHTML = '<section class="libro"><div class="lb-cab"><h3>Libro diario <small>Formato 5.1</small></h3>' + (cab.length ? '<dl>' + cab.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>' +
+      (l.enunciado ? '<p class="lb-enun" style="white-space:pre-line">' + esc(l.enunciado) + '</p>' : '') +
       '<table class="diario f5p"><thead><tr><th class="c">N.°</th><th class="c">Fecha</th><th>Glosa</th><th class="c">Cód. libro</th><th class="c">Correl.</th><th>Doc. sustentatorio</th><th>Cuenta</th><th>Denominación</th><th class="n">Debe</th><th class="n">Haber</th></tr></thead><tbody>' + rows +
       '</tbody><tfoot><tr class="tt"><td colspan="8" class="r">Totales</td><td class="n">' + fmt(D) + '</td><td class="n">' + fmt(H) + '</td></tr></tfoot></table></section>';
     var t0 = document.title; document.title = nombreArchivo(l, 'pdf').replace(/\.pdf$/, '');

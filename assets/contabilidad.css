@@ -430,3 +430,13 @@ button.e-tema:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .quiz .why { margin: 12px 0 0; padding: 12px 14px; background: #eef2fa; border-radius: 10px; color: var(--navy); }
 .quiz .next { margin-top: 12px; }
 .qz-res { font-size: 22px; color: var(--navy); margin: 10px 0 4px; }
+
+/* Mi Formato 5.1: descripción del libro y mover líneas */
+.f5-desc-in { resize: vertical; min-height: 64px; font: inherit; font-size: 14px; font-weight: 400; color: var(--ink, #1a2233); line-height: 1.45; }
+.f5-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 1px; }
+.f5-ud { display: inline-flex; flex-direction: column; }
+.f5-mv { all: unset; cursor: pointer; color: var(--navy); font-size: 10px; line-height: 1; padding: 2px 4px; border-radius: 5px; }
+.f5-pasa { font-size: 15px; font-weight: 900; padding: 4px 6px; }
+.f5-mv:hover { background: #eaf0fb; }
+.f5-mv:focus-visible { outline: 3px solid var(--gold); }
+@media (max-width: 640px) { .f5-mv { font-size: 13px; padding: 4px 6px; } .f5-pasa { font-size: 18px; } }
