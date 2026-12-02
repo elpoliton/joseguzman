@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-02",
- "total": 213,
+ "total": 215,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -2745,6 +2745,32 @@
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa2-politon/media/dpc-aa2-politon.pdf",
    "huella": "89a6d142fc2b",
    "bytes": 10866267
+  },
+  {
+   "id": "cba75b2847fc",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Mis propuestas normativas",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Proyecto de ordenanza · Calendario Metropolitano Único de Participación Ciudadana y Plataforma «Lima Participa» (v2: vía institucional y vía ciudadana)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/proyecto-ordenanza-calendario-unico-participacion-v2.pdf",
+   "huella": "dace458e6b23",
+   "bytes": 201544
+  },
+  {
+   "id": "1c647d0642f4",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Mis propuestas normativas",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Iniciativa ciudadana (Ley N.° 26300) · Hoja de ruta para presentar la ordenanza con firmas (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/iniciativa-ciudadana-calendario-unico-hoja-de-ruta-v1.pdf",
+   "huella": "fa78028765de",
+   "bytes": 148718
   },
   {
    "id": "a1236a8df9e0",
