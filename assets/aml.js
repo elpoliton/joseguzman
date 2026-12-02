@@ -60,6 +60,29 @@
       }).join('') + '</div><div class="am-ley"><span class="activo">Activo</span><span class="ordenanza">Creado por ordenanza</span><span class="sin">Sin información todavía</span></div></div>';
   }
 
+  // ---------------------------------------------------------------- propuestas normativas
+  var P = A.propuestas || [];
+  if (P.length) {
+    h = '<h2 class="am-h">Propuestas normativas</h2><p class="intro">Proyectos de ordenanza que preparo para llevar a la Asamblea y al Concejo Metropolitano. Los publico como borrador para que cualquier persona los lea y opine antes de presentarlos.</p>' +
+      P.map(function (p) {
+        return '<article class="am-prop" id="' + esc(p.id) + '"><div class="am-prop-h"><span class="tag">' + esc(p.tipo) + '</span><span class="tag gold">' + esc(p.estado) + '</span><span class="am-mut">' + esc(p.version) + ' · ' + fecha(p.fecha) + '</span></div>' +
+          '<h3>' + esc(p.titulo) + '</h3><p>' + esc(p.resumen) + '</p>' +
+          ((p.calendario || []).length ? '<h4 class="am-g">' + ico('FaCalendarAlt') + ' Las fechas únicas que propongo</h4><div class="am-tab am-cal"><table><thead><tr><th>Espacio</th><th>Fecha única, todos los años</th></tr></thead><tbody>' +
+            p.calendario.map(function (c) { return '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
+          ((p.puntos || []).length ? '<h4 class="am-g">Qué más propone</h4><ul>' + p.puntos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+          '<div class="am-a">' + (p.archivos || []).map(function (a) { return enlace(a[0], a[1]); }).join('') +
+          '<a class="chip am-opina" href="#participa" data-tema="Calendario único de participación">' + ico('FaCommentDots') + ' Opina sobre esta propuesta</a></div></article>';
+      }).join('');
+    $('#propuestas').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('.am-opina'), function (b) {
+      b.addEventListener('click', function () {
+        var f = document.getElementById('fBuzon'); if (!f) return;
+        f.tema.value = b.getAttribute('data-tema'); f.tipo.value = 'Propuesta';
+        setTimeout(function () { f.mensaje.focus({ preventScroll: true }); }, 400);
+      });
+    });
+  }
+
   // ---------------------------------------------------------------- rendición de cuentas
   var R = A.rendicion || [];
   h = '<h2 class="am-h">Rendición de cuentas</h2><p class="intro">Como representante debo informar por escrito, tras cada periodo de sesiones, lo que hice con el mandato (art. 27 del reglamento). Lo publico aquí para cualquier persona, no solo para las organizaciones que votaron.</p>';

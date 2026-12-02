@@ -8,6 +8,7 @@
    sesiones        sesiones de la AML (lo más reciente primero):
                    {id, fecha 'AAAA-MM-DD' o 'AAAA-MM' o 'AAAA', fechaTexto (opcional), tipo 'Ordinaria'|'Extraordinaria'|'Instalación',
                     titulo, lugar, temas [..], participacion (lo que hice o dije), archivos [[texto, ruta]], enlaces [[texto, url]]}
+   propuestas      mis propuestas normativas: {id, fecha, tipo, version, estado, titulo, resumen, puntos [..], calendario [[hito, fecha]], archivos [[texto, ruta]]}
    documentos      grupos de documentos: {grupo, items: [{titulo, detalle, fecha, archivo (ruta dentro de aml/) o url}]}
    eleccion        resultados de la elección de OSC 2026-2028 (Comunicado N.° 002-2026-CE)
    cronologia      hitos: [fecha, texto]
@@ -93,6 +94,17 @@ window.AML = {
   }
  ],
  "documentos": [
+  {
+   "grupo": "Mis propuestas normativas",
+   "items": [
+    {
+     "titulo": "Proyecto de ordenanza · Calendario Metropolitano Único de Participación Ciudadana y Plataforma «Lima Participa» (v1)",
+     "detalle": "Borrador para consulta ciudadana · 16 páginas",
+     "fecha": "2026-12-02",
+     "archivo": "documentos/proyecto-ordenanza-calendario-unico-participacion-v1.pdf"
+    }
+   ]
+  },
   {
    "grupo": "Elección de representantes 2026 – 2028",
    "items": [
@@ -340,6 +352,10 @@ window.AML = {
   [
    "2026-11-30",
    "Empieza el periodo 2026 – 2028."
+  ],
+  [
+   "2026-12-02",
+   "Publico para consulta ciudadana el proyecto de ordenanza del Calendario Metropolitano Único de Participación Ciudadana y la plataforma «Lima Participa»."
   ]
  ],
  "agenda": {
@@ -460,6 +476,13 @@ window.AML = {
       "herramienta": "Convocatoria a delegados-electores",
       "base": "Ordenanza N.° 2497-2022, art. 28",
       "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Calendario único de participación ciudadana",
+      "detalle": "Proponer una ordenanza metropolitana con fechas únicas para las audiencias de rendición de cuentas, el presupuesto participativo, los CCL, los consejos de la juventud y la elección de representantes, con una plataforma única «Lima Participa» y una sola campaña de difusión.",
+      "herramienta": "Proyecto de ordenanza en consulta ciudadana y propuesta concertada ante la Asamblea",
+      "base": "Constitución, art. 197; Ley N.° 27972, art. 119-A",
+      "estado": "En curso"
      }
     ]
    }
@@ -707,5 +730,83 @@ window.AML = {
    "",
    ""
   ]
+ ],
+ "propuestas": [
+  {
+   "id": "calendario-unico-participacion",
+   "fecha": "2026-12-02",
+   "tipo": "Proyecto de ordenanza metropolitana",
+   "version": "v1",
+   "estado": "Borrador para consulta ciudadana",
+   "titulo": "Calendario Metropolitano Único de Participación Ciudadana y Plataforma Única «Lima Participa»",
+   "resumen": "Hoy cada una de las 43 municipalidades de Lima convoca en sus propias fechas y por sus propios canales a las audiencias de rendición de cuentas, el presupuesto participativo, los Consejos de Coordinación Local, los consejos de la juventud y las demás instancias de participación. Nadie sabe cuándo participar. Propongo fechas únicas para toda Lima, una sola campaña de difusión y una sola plataforma con el calendario, las normas, los documentos y sus actualizaciones, con la ciudadanía en el seguimiento.",
+   "puntos": [
+    "Fechas fijas y fáciles de recordar, dentro de los plazos que ya exige la ley (por ejemplo, la rendición de cuentas en mayo y setiembre, art. 119-A de la Ley Orgánica de Municipalidades).",
+    "Plataforma «Lima Participa»: calendario de las 43 municipalidades, convocatorias, repositorio de normas con historial de cambios, actas, informes, grabaciones, alertas y respuesta a cada aporte.",
+    "Una campaña metropolitana única, con al menos 30 días de anticipación, que los distritos replican con sus datos.",
+    "Mesa de Seguimiento con mayoría y presidencia de la sociedad civil, consulta pública anual del calendario e informe de cumplimiento por municipalidad.",
+    "Obligatoria para la Municipalidad de Lima; los distritos se suman por acuerdo de su concejo, respetando su autonomía."
+   ],
+   "calendario": [
+    [
+     "Agenda Anual de Participación (todas las fechas del año siguiente)",
+     "15 de diciembre"
+    ],
+    [
+     "Convocatoria única al Presupuesto Participativo",
+     "Primer lunes de febrero"
+    ],
+    [
+     "Primera sesión de los Consejos de Coordinación Local",
+     "Primer jueves de marzo"
+    ],
+    [
+     "Consultas públicas de seguridad ciudadana",
+     "Tercer jueves de marzo, junio, setiembre y diciembre"
+    ],
+    [
+     "Día Metropolitano de Rendición de Cuentas I",
+     "Tercer sábado de mayo (la MML, el jueves anterior)"
+    ],
+    [
+     "Día Metropolitano del Presupuesto Participativo",
+     "Primer sábado de junio"
+    ],
+    [
+     "Primera sesión ordinaria de la Asamblea Metropolitana",
+     "Segunda quincena de junio"
+    ],
+    [
+     "Semana Metropolitana de la Juventud (CDPJ y Consejo Metropolitano)",
+     "Semana del 12 de agosto"
+    ],
+    [
+     "Día Metropolitano de Rendición de Cuentas II",
+     "Tercer sábado de setiembre (la MML, el jueves anterior)"
+    ],
+    [
+     "Segunda sesión de los Consejos de Coordinación Local",
+     "Primer jueves de octubre"
+    ],
+    [
+     "Consulta pública anual del calendario",
+     "Del 1 al 31 de octubre"
+    ],
+    [
+     "Segunda sesión ordinaria de la Asamblea Metropolitana",
+     "Segunda quincena de octubre"
+    ],
+    [
+     "Jornada Metropolitana de Elección de Representantes",
+     "Segundo sábado de noviembre"
+    ]
+   ],
+   "archivos": [
+    [
+     "Proyecto de ordenanza v1 (PDF, 16 páginas)",
+     "documentos/proyecto-ordenanza-calendario-unico-participacion-v1.pdf"
+    ]
+   ]
+  }
  ]
 }
