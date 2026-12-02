@@ -6,6 +6,7 @@ siempre lee la versión al día. No necesita poppler ni LibreOffice: lee los cat
   · assets/derecho-datos.js  (cursos de Derecho: diapositivas, orientaciones, lecturas, documentos y entregas)
   · assets/curso-datos.js    (curso de contabilidad: materiales)
   · assets/ponencias.js      (PDF de respaldo de cada ponencia)
+  · assets/aml-datos.js      (Asamblea Metropolitana de Lima: documentos, informes y archivos de sesiones)
 Formato de cada documento: id (estable, sale de la ruta), espacio, curso, tipo, sesion, titulo, autor, paginas, url (relativa a la web),
 huella (cambia si cambia el contenido) y bytes.
 """
@@ -71,6 +72,24 @@ for p in cargar('ponencias.js', 'window.PONENCIAS'):
     if p.get('oculto') or not p.get('pdf'):
         continue
     add('Ponencias', p.get('categoria'), 'ponencia', p['titulo'], 'ponencias/' + p['pdf'], paginas=p.get('diapositivas'))
+
+# Asamblea Metropolitana de Lima
+try:
+    A = cargar('aml-datos.js', 'window.AML')
+    for g in A['documentos']:
+        for d in g['items']:
+            if d.get('archivo', '').endswith('.pdf'):
+                add('Asamblea Metropolitana', g['grupo'], 'documento', d['titulo'], 'aml/' + d['archivo'])
+    for r in A['rendicion']:
+        for e, f in r.get('archivos', []):
+            if f.endswith('.pdf'):
+                add('Asamblea Metropolitana', 'Rendición de cuentas', 'informe', r['titulo'] + ' · ' + e, 'aml/' + f, r.get('periodo'))
+    for se in A['sesiones']:
+        for e, f in se.get('archivos', []):
+            if f.endswith('.pdf'):
+                add('Asamblea Metropolitana', 'Sesiones', 'documento', se['titulo'] + ' · ' + e, 'aml/' + f, se.get('fecha'))
+except Exception as e:
+    print('! aml:', e)
 
 out = {'web': BASE, 'generado': datetime.date.today().isoformat(), 'total': len(docs), 'documentos': docs}
 with open(os.path.join(R, 'documentos.json'), 'w', encoding='utf-8') as f:

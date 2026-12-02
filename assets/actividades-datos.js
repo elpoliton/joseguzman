@@ -46,8 +46,16 @@ window.ACTIVIDADES = [
     certificados: ['fiiu11-tallerista'], instagram: ['Devuj1PkdNB']
   },
   {
-    id: 'asamblea-metropolitana-lima', inicio: '2024', fin: '2026', tipo: 'Representación', rol: 'Representante acreditado de la sociedad civil',
-    titulo: 'Asamblea Metropolitana de Lima', lugar: 'Municipalidad Metropolitana de Lima'
+    id: 'asamblea-metropolitana-lima', inicio: '2024-11-30', fin: '2026-11-29', tipo: 'Representación', rol: 'Representante acreditado de la sociedad civil',
+    titulo: 'Asamblea Metropolitana de Lima (2024 – 2026)', lugar: 'Municipalidad Metropolitana de Lima',
+    resumen: 'Primer periodo como representante de la sociedad civil ante el órgano consultivo y de concertación de Lima Metropolitana.',
+    enlaces: [['Mi espacio de la Asamblea Metropolitana', 'https://politon.pe/joseguzman/aml/']]
+  },
+  {
+    id: 'eleccion-aml-2026', inicio: '2026-11-18', tipo: 'Representación', rol: 'Organización elegida · segmento de organizaciones de jóvenes',
+    titulo: 'POLITON, elegida ante la Asamblea Metropolitana de Lima 2026 – 2028', lugar: 'Auditorio Taulichusco, Museo Metropolitano de Lima', organiza: 'Comité Electoral · Gobierno Regional Metropolitano de Lima',
+    resumen: 'En la elección de representantes de las organizaciones de la sociedad civil, POLITON – Fortaleciendo la Democracia fue elegida en el segmento 16 (organizaciones de jóvenes) para el periodo del 30 de noviembre de 2026 al 29 de noviembre de 2028.',
+    enlaces: [['Rendición de cuentas y documentos', 'https://politon.pe/joseguzman/aml/'], ['Comunicado N.° 002-2026-CE (PDF)', 'https://politon.pe/joseguzman/aml/documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf']]
   },
   {
     id: 'presupuesto-participativo-lima', inicio: '2022-11-28', fin: '2024', tipo: 'Representación', rol: 'Representante de la sociedad civil',

@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
- "generado": "2026-12-01",
- "total": 211,
+ "generado": "2026-12-02",
+ "total": 212,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -2745,6 +2745,19 @@
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa2-politon/media/dpc-aa2-politon.pdf",
    "huella": "89a6d142fc2b",
    "bytes": 10866267
+  },
+  {
+   "id": "8cba49267c44",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Elección de representantes 2026 – 2028",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Comunicado N.° 002-2026-CE · Resultados del proceso electoral de las organizaciones de la sociedad civil 2026-2028",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf",
+   "huella": "513a65844645",
+   "bytes": 150205
   }
  ]
 }

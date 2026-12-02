@@ -1,0 +1,78 @@
+/* aml.css — /aml/ Asamblea Metropolitana de Lima (usa base.css, site.css, contabilidad.css y curso.css) */
+.aml .ico svg { width: 15px; height: 15px; }
+.am-hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--navy); color: #fff; border-radius: 18px; padding: 22px 26px; margin: 0 0 16px; }
+.am-hero h2 { margin: 8px 0 6px; font-size: 25px; line-height: 1.2; }
+.am-hero p { margin: 0 0 4px; }
+.am-hero .am-mut { color: #c9d3e8; font-size: 15px; }
+.am-pill { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 900; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+.am-per { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.am-per li { border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 8px 14px; min-width: 150px; }
+.am-per li b { display: block; font-size: 18px; }
+.am-per li span { font-size: 13px; color: #c9d3e8; }
+.am-per li.vigente { border-color: var(--gold); background: rgba(201,162,39,.12); }
+.am-idx { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; position: sticky; top: 64px; z-index: 5; background: rgba(244,246,250,.96); padding: 8px 0; }
+.am-idx a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; }
+.am-idx a:hover { border-color: var(--navy); }
+.am-idx .ico svg { width: 13px; height: 13px; }
+.am-sec { padding: 22px 0 6px; scroll-margin-top: 120px; }
+.am-h { margin: 0 0 8px; color: var(--navy); font-size: 24px; }
+.am-mut { color: var(--muted); margin: 0 0 8px; font-size: 15px; }
+.am-vacio { display: flex; gap: 14px; align-items: flex-start; border: 1px dashed var(--gold); background: #fffaf0; border-radius: 16px; padding: 16px 18px; }
+.am-vacio > .ico svg { width: 26px; height: 26px; color: var(--gold); }
+.am-vacio p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.am-inf, .am-ses { display: grid; grid-template-columns: 170px 1fr; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; }
+.am-inf-f, .am-ses-f { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; color: var(--navy); font-weight: 800; font-size: 15px; }
+.am-inf h3, .am-ses h3 { margin: 0 0 4px; color: var(--navy); font-size: 19px; }
+.am-inf p { margin: 0 0 8px; }
+.am-temas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
+.am-temas span { font-size: 13.5px; background: var(--soft); border-radius: 8px; padding: 3px 10px; }
+.am-part { margin: 0 0 8px; }
+.am-a { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.am-a .chip { align-items: center; gap: 6px; }
+.am-a .chip .ico svg { width: 12px; height: 12px; }
+.am-cifras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; }
+.am-c { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.am-c b { display: block; font-size: 26px; color: var(--navy); line-height: 1.1; }
+.am-c span { font-size: 13px; color: var(--muted); line-height: 1.3; display: block; }
+.am-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.am-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.am-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; display: flex; gap: 8px; align-items: center; }
+.am-card h3 .ico svg { color: var(--mag); }
+.am-card ul { margin: 0 0 8px; padding-left: 20px; }
+.am-card li { margin-bottom: 4px; font-size: 15.5px; }
+.am-nota { margin: 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+.am-tab { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.am-tab table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.am-tab th { background: var(--navy); color: #fff; text-align: left; padding: 9px 12px; font-size: 13.5px; }
+.am-tab td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.am-tab td:first-child { color: var(--muted); font-weight: 700; width: 40px; }
+.am-tab td:nth-child(2) { font-weight: 700; color: var(--navy); width: 34%; }
+.am-tab tr.mio td { background: #fffaf0; }
+.am-tab tr.mio td:first-child { box-shadow: inset 4px 0 0 var(--gold); }
+.am-g { margin: 14px 0 8px; color: var(--navy); font-size: 17px; }
+.am-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.am-doc { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+.am-doc:hover { border-color: var(--navy); }
+.am-doc b { display: block; font-size: 15px; line-height: 1.35; color: var(--navy); }
+.am-doc small { color: var(--muted); font-size: 13px; }
+.am-doc-i .ico svg { width: 20px; height: 20px; color: var(--mag); margin-top: 2px; }
+.am-cro { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--line); }
+.am-cro li { position: relative; padding: 0 0 14px 12px; }
+.am-cro li::before { content: ''; position: absolute; left: -26px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--navy); border: 3px solid #fff; }
+.am-cro li.prox::before { background: var(--gold); }
+.am-cro span { font-weight: 800; color: var(--navy); font-size: 14.5px; }
+.am-cro p { margin: 2px 0 0; }
+.am-rev { color: var(--muted); font-size: 13.5px; margin: 18px 0 0; }
+@media (max-width: 900px) { .am-cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .am-hero { grid-template-columns: 1fr; padding: 18px; }
+  .am-hero h2 { font-size: 21px; }
+  .am-per { flex-direction: row; flex-wrap: wrap; }
+  .am-grid, .am-docs { grid-template-columns: 1fr; }
+  .am-inf, .am-ses { grid-template-columns: 1fr; gap: 6px; }
+  .am-inf-f, .am-ses-f { flex-direction: row; align-items: center; }
+  .am-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: 64px; }
+  .am-idx a { white-space: nowrap; }
+  .am-tab td:nth-child(2) { width: auto; }
+}
+@media print { .am-idx { display: none; } .am-hero { color: #000; background: #fff; border: 1px solid #000; } }
