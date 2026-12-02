@@ -8,7 +8,7 @@
    sesiones        sesiones de la AML (lo más reciente primero):
                    {id, fecha 'AAAA-MM-DD' o 'AAAA-MM' o 'AAAA', fechaTexto (opcional), tipo 'Ordinaria'|'Extraordinaria'|'Instalación',
                     titulo, lugar, temas [..], participacion (lo que hice o dije), archivos [[texto, ruta]], enlaces [[texto, url]]}
-   propuestas      mis propuestas normativas: {id, fecha, tipo, version, estado, titulo, resumen, puntos [..], calendario [[hito, fecha]], archivos [[texto, ruta]]}
+   propuestas      mis propuestas normativas: {id, fecha, tipo, version, estado, titulo, resumen, puntos [..], calendario [[hito, fecha]], vias [{titulo, icono, estado, texto, pasos}], archivos [[texto, ruta]]}
    documentos      grupos de documentos: {grupo, items: [{titulo, detalle, fecha, archivo (ruta dentro de aml/) o url}]}
    eleccion        resultados de la elección de OSC 2026-2028 (Comunicado N.° 002-2026-CE)
    cronologia      hitos: [fecha, texto]
@@ -97,6 +97,18 @@ window.AML = {
   {
    "grupo": "Mis propuestas normativas",
    "items": [
+    {
+     "titulo": "Proyecto de ordenanza · Calendario Metropolitano Único de Participación Ciudadana y Plataforma «Lima Participa» (v2: vía institucional y vía ciudadana)",
+     "detalle": "Borrador para consulta ciudadana · 16 páginas",
+     "fecha": "2026-12-02",
+     "archivo": "documentos/proyecto-ordenanza-calendario-unico-participacion-v2.pdf"
+    },
+    {
+     "titulo": "Iniciativa ciudadana (Ley N.° 26300) · Hoja de ruta para presentar la ordenanza con firmas (v1)",
+     "detalle": "Firmas necesarias, pasos, cronograma 2027, memorial, hoja para quien firma y guion de voluntarios · 10 páginas",
+     "fecha": "2026-12-02",
+     "archivo": "documentos/iniciativa-ciudadana-calendario-unico-hoja-de-ruta-v1.pdf"
+    },
     {
      "titulo": "Proyecto de ordenanza · Calendario Metropolitano Único de Participación Ciudadana y Plataforma «Lima Participa» (v1)",
      "detalle": "Borrador para consulta ciudadana · 16 páginas",
@@ -356,6 +368,10 @@ window.AML = {
   [
    "2026-12-02",
    "Publico para consulta ciudadana el proyecto de ordenanza del Calendario Metropolitano Único de Participación Ciudadana y la plataforma «Lima Participa»."
+  ],
+  [
+   "2026-12-02",
+   "Publico la versión 2 del proyecto y la hoja de ruta para presentarlo también por iniciativa ciudadana, con firmas de más del 1 % de los electores de Lima (Ley N.° 26300)."
   ]
  ],
  "agenda": {
@@ -480,8 +496,8 @@ window.AML = {
      {
       "titulo": "Calendario único de participación ciudadana",
       "detalle": "Proponer una ordenanza metropolitana con fechas únicas para las audiencias de rendición de cuentas, el presupuesto participativo, los CCL, los consejos de la juventud y la elección de representantes, con una plataforma única «Lima Participa» y una sola campaña de difusión.",
-      "herramienta": "Proyecto de ordenanza en consulta ciudadana y propuesta concertada ante la Asamblea",
-      "base": "Constitución, art. 197; Ley N.° 27972, art. 119-A",
+      "herramienta": "Proyecto de ordenanza en consulta ciudadana, propuesta concertada ante la Asamblea e iniciativa ciudadana con firmas (Ley N.° 26300)",
+      "base": "Constitución, art. 197; Ley N.° 27972, arts. 114 y 119-A; Ley N.° 26300, art. 2",
       "estado": "En curso"
      }
     ]
@@ -736,7 +752,7 @@ window.AML = {
    "id": "calendario-unico-participacion",
    "fecha": "2026-12-02",
    "tipo": "Proyecto de ordenanza metropolitana",
-   "version": "v1",
+   "version": "v2",
    "estado": "Borrador para consulta ciudadana",
    "titulo": "Calendario Metropolitano Único de Participación Ciudadana y Plataforma Única «Lima Participa»",
    "resumen": "Hoy cada una de las 43 municipalidades de Lima convoca en sus propias fechas y por sus propios canales a las audiencias de rendición de cuentas, el presupuesto participativo, los Consejos de Coordinación Local, los consejos de la juventud y las demás instancias de participación. Nadie sabe cuándo participar. Propongo fechas únicas para toda Lima, una sola campaña de difusión y una sola plataforma con el calendario, las normas, los documentos y sus actualizaciones, con la ciudadanía en el seguimiento.",
@@ -803,9 +819,38 @@ window.AML = {
    ],
    "archivos": [
     [
-     "Proyecto de ordenanza v1 (PDF, 16 páginas)",
-     "documentos/proyecto-ordenanza-calendario-unico-participacion-v1.pdf"
+     "Proyecto de ordenanza v2 (PDF, 16 páginas)",
+     "documentos/proyecto-ordenanza-calendario-unico-participacion-v2.pdf"
+    ],
+    [
+     "Hoja de ruta de la iniciativa ciudadana (PDF, 10 páginas)",
+     "documentos/iniciativa-ciudadana-calendario-unico-hoja-de-ruta-v1.pdf"
     ]
+   ],
+   "vias": [
+    {
+     "titulo": "Vía institucional",
+     "icono": "FaLandmark",
+     "estado": "En preparación",
+     "texto": "La sociedad civil en la Asamblea Metropolitana de Lima propone el proyecto como acuerdo concertado y lo recomienda al Concejo Metropolitano, que lo tramita por iniciativa de cualquiera de sus integrantes.",
+     "pasos": [
+      "Presentarlo y concertarlo en la Asamblea Metropolitana",
+      "Recomendarlo al Concejo Metropolitano",
+      "Dictamen de comisión y votación en el pleno"
+     ]
+    },
+    {
+     "titulo": "Vía ciudadana: con tus firmas",
+     "icono": "FaVoteYea",
+     "estado": "Recolección desde febrero de 2027",
+     "texto": "La Ley N.° 26300 y la Ley Orgánica de Municipalidades (art. 114) permiten que la ciudadanía presente una ordenanza si la respalda más del 1 % de los electores de la provincia de Lima, con firmas verificadas por el RENIEC: unas 79 000 firmas válidas. Nuestra meta es reunir 105 000.",
+     "pasos": [
+      "Comité promotor y kit electoral de la ONPE (diciembre 2026 – enero 2027)",
+      "Recolección de firmas en los 43 distritos (febrero – junio 2027)",
+      "Verificación del RENIEC (julio – agosto 2027)",
+      "Presentación al Concejo Metropolitano (setiembre 2027)"
+     ]
+    }
    ]
   }
  ]

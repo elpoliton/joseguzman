@@ -150,3 +150,11 @@
 .am-cal td:nth-child(2) { font-weight: 700; color: var(--navy); width: 42%; }
 .am-cal td:first-child { color: var(--ink); font-weight: 400; width: auto; }
 .am-opina { background: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; }
+
+.am-vias { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 6px; }
+.am-via { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fafbfd; }
+.am-via-h { display: flex; gap: 8px; align-items: center; color: var(--navy); font-size: 16.5px; margin-bottom: 6px; }
+.am-via-h .ico svg { width: 17px; height: 17px; color: var(--mag); }
+.am-via p { margin: 8px 0 6px; font-size: 15px; }
+.am-via ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+.am-via li { margin-bottom: 3px; }

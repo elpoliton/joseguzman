@@ -69,6 +69,9 @@
           '<h3>' + esc(p.titulo) + '</h3><p>' + esc(p.resumen) + '</p>' +
           ((p.calendario || []).length ? '<h4 class="am-g">' + ico('FaCalendarAlt') + ' Las fechas únicas que propongo</h4><div class="am-tab am-cal"><table><thead><tr><th>Espacio</th><th>Fecha única, todos los años</th></tr></thead><tbody>' +
             p.calendario.map(function (c) { return '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
+          ((p.vias || []).length ? '<h4 class="am-g">' + ico('FaBalanceScale') + ' Dos vías para que se apruebe</h4><div class="am-vias">' + p.vias.map(function (v) {
+            return '<div class="am-via"><div class="am-via-h">' + ico(v.icono || 'FaLandmark') + '<b>' + esc(v.titulo) + '</b></div><span class="tag gold">' + esc(v.estado) + '</span><p>' + esc(v.texto) + '</p><ol>' + (v.pasos || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+          }).join('') + '</div>' : '') +
           ((p.puntos || []).length ? '<h4 class="am-g">Qué más propone</h4><ul>' + p.puntos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
           '<div class="am-a">' + (p.archivos || []).map(function (a) { return enlace(a[0], a[1]); }).join('') +
           '<a class="chip am-opina" href="#participa" data-tema="Calendario único de participación">' + ico('FaCommentDots') + ' Opina sobre esta propuesta</a></div></article>';
