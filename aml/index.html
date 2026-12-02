@@ -41,6 +41,8 @@
   <section id="mandato" class="am-mandato"></section>
 
   <nav class="am-idx noprint" aria-label="Secciones">
+    <a href="#agenda"><i data-icon="FaFlag"></i> Mi agenda</a>
+    <a href="#participa"><i data-icon="FaCommentDots"></i> Participa</a>
     <a href="#rendicion"><i data-icon="FaFileContract"></i> Rendición de cuentas</a>
     <a href="#sesiones"><i data-icon="FaCalendarAlt"></i> Sesiones</a>
     <a href="#que-es"><i data-icon="FaLandmark"></i> ¿Qué es la AML?</a>
@@ -49,6 +51,30 @@
     <a href="#cronologia"><i data-icon="FaHourglassHalf"></i> Cronología</a>
   </nav>
 
+  <section id="agenda" class="am-sec"></section>
+  <section id="participa" class="am-sec">
+    <h2 class="am-h">Participa: tu voz en la Asamblea</h2>
+    <p class="intro">Déjame tus comentarios, sugerencias, propuestas, preguntas o alertas sobre Lima Metropolitana, las juventudes y la inclusión de las personas con discapacidad. Leo todo, llevo lo que pueda a la Asamblea y publico aquí los aportes con mi respuesta.</p>
+    <div class="am-buzon">
+      <form id="fBuzon" class="am-form" novalidate>
+        <div class="am-f2">
+          <label>Tipo de aporte<select name="tipo" required><option>Propuesta</option><option>Sugerencia</option><option>Comentario</option><option>Pregunta</option><option>Alerta</option></select></label>
+          <label>Tema<select name="tema" required><option>Juventudes</option><option>Personas con discapacidad</option><option>Asamblea Metropolitana</option><option>Mi distrito</option><option>Otro</option></select></label>
+        </div>
+        <div class="am-f2">
+          <label>Distrito<select name="distrito" id="selDistrito"></select></label>
+          <label>Tu nombre u organización <small>(opcional, se publica)</small><input name="nombre" maxlength="80" autocomplete="name"></label>
+        </div>
+        <label>Tu aporte<textarea name="mensaje" rows="5" maxlength="2000" required placeholder="Cuéntame tu propuesta, problema o pregunta…"></textarea><small class="am-cont" id="cuenta">0 / 2000</small></label>
+        <label>Cómo contactarte <small>(opcional, no se publica: solo lo veo yo)</small><input name="contacto" maxlength="200" placeholder="Correo, teléfono o red social"></label>
+        <label class="am-hp" aria-hidden="true">No llenes este campo<input name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="am-chk"><input type="checkbox" name="publicar" checked> Acepto que mi aporte se publique en esta página (sin mis datos de contacto).</label>
+        <button class="btn navy" type="submit"><i data-icon="FaCheck"></i> Enviar mi aporte</button>
+        <p class="am-msg" id="msgBuzon" role="status"></p>
+      </form>
+      <div class="am-aportes"><h3 class="am-g">Aportes publicados</h3><div id="listaAportes"><p class="am-mut">Cargando aportes…</p></div></div>
+    </div>
+  </section>
   <section id="rendicion" class="am-sec"></section>
   <section id="sesiones" class="am-sec"></section>
 
@@ -106,5 +132,7 @@
 <script src="../assets/icons.js"></script>
 <script src="../assets/aml-datos.js"></script>
 <script src="../assets/aml.js"></script>
+<script src="../assets/nube.js"></script>
+<script src="../assets/aml-buzon.js"></script>
 </body>
 </html>

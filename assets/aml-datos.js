@@ -11,114 +11,701 @@
    documentos      grupos de documentos: {grupo, items: [{titulo, detalle, fecha, archivo (ruta dentro de aml/) o url}]}
    eleccion        resultados de la elección de OSC 2026-2028 (Comunicado N.° 002-2026-CE)
    cronologia      hitos: [fecha, texto]
+   agenda          mi plan de gestión: objetivos, ejes [{id, titulo, icono, objetivo, acciones [{titulo, detalle, herramienta, base, estado}]}],
+                   herramientas [[titulo, detalle]]. estado: «Por iniciar» · «En curso» · «Logrado» (tablero de compromisos)
+   distritos       los 43 distritos y su Consejo Distrital de Participación de la Juventud:
+                   [distrito, estado, fuente]. estado: «ordenanza» (creado por ordenanza) · «activo» (verificado en funciones) · «" (sin información)
+   El buzón ciudadano guarda en Firestore (aml-aportes y aml-contactos); se modera en /aml/moderar/. Reglas: ver CLAUDE.md.
    Los PDF van en aml/documentos/ con nombre limpio y no se renombran después (Marginalia guarda notas por ruta). */
 window.AML = {
-  "revisado": "2026-12-02",
-  "representacion": [
-    {
-      "periodo": "2026 – 2028",
-      "desde": "2026-11-30",
-      "hasta": "2028-11-29",
-      "organizacion": "POLITON – Fortaleciendo la Democracia",
-      "segmento": "Segmento 16 · Organizaciones de jóvenes",
-      "estado": "vigente",
-      "nota": "Elegida en el proceso electoral del 18 de noviembre de 2026 (Comunicado N.° 002-2026-CE)."
-    },
-    {
-      "periodo": "2024 – 2026",
-      "desde": "2024-11-30",
-      "hasta": "2026-11-29",
-      "organizacion": "Representante acreditado de la sociedad civil",
-      "segmento": "",
-      "estado": "concluido",
-      "nota": "Primer periodo como representante de la sociedad civil ante la Asamblea."
-    }
-  ],
-  "rendicion": [],
-  "sesiones": [
-    {
-      "id": "2026-ordinaria-2",
-      "fecha": "2026-09",
-      "fechaTexto": "Setiembre de 2026",
-      "tipo": "Ordinaria",
-      "titulo": "Segunda sesión ordinaria 2026",
-      "lugar": "Municipalidad Metropolitana de Lima",
-      "temas": ["Planificación urbana", "Prevención ante el Fenómeno El Niño", "Seguridad ciudadana"],
-      "participacion": "",
-      "archivos": [],
-      "enlaces": [["Nota de prensa de la Municipalidad de Lima", "https://www.gob.pe/institucion/munilima/noticias/1447693-alcalde-reggiardo-articula-acciones-de-planificacion-urbana-prevencion-ante-el-nino-y-seguridad-ciudadana-en-asamblea-metropolitana"]]
-    },
-    {
-      "id": "2026-ordinaria-1",
-      "fecha": "2026-06",
-      "fechaTexto": "Primer semestre de 2026",
-      "tipo": "Ordinaria",
-      "titulo": "Primera sesión ordinaria 2026",
-      "lugar": "Municipalidad Metropolitana de Lima",
-      "temas": ["Informe del alcalde metropolitano sobre las acciones legales de la Municipalidad", "Coordinación con los alcaldes distritales"],
-      "participacion": "",
-      "archivos": [],
-      "enlaces": [["Nota de Canal B", "https://www.canalb.pe/noticias/politica/renzo-reggiardo-afirma-que-acciones-legales-por-elecciones-avanzan-favorablemente-en-el-poder-judicial-y-el-tc"]]
-    }
-  ],
-  "documentos": [
-    {
-      "grupo": "Elección de representantes 2026 – 2028",
-      "items": [
-        {"titulo": "Comunicado N.° 002-2026-CE · Resultados del proceso electoral de las organizaciones de la sociedad civil 2026-2028", "detalle": "Comité Electoral · 2 páginas", "fecha": "2026-11-20", "archivo": "documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf"},
-        {"titulo": "Decreto de Alcaldía N.° 009 · Designa el Comité Electoral de la elección de representantes de la sociedad civil", "detalle": "El Peruano", "fecha": "2026-09-23", "url": "https://busquedas.elperuano.pe/dispositivo/NL/2556835-1"}
-      ]
-    },
-    {
-      "grupo": "Normas",
-      "items": [
-        {"titulo": "Ordenanza N.° 2497-2022 · Reglamento de conformación, instalación y funcionamiento de la Asamblea Metropolitana de Lima", "detalle": "El Peruano · norma vigente", "fecha": "2022-09-03", "url": "https://busquedas.elperuano.pe/dispositivo/NL/2101410-5"},
-        {"titulo": "Ley N.° 27972 · Ley Orgánica de Municipalidades (Título XIII, régimen especial de Lima: la Asamblea Metropolitana)", "detalle": "Congreso de la República", "fecha": "2003-05-27", "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/27972.pdf"},
-        {"titulo": "Ley N.° 27867 · Ley Orgánica de Gobiernos Regionales (rige en lo no previsto por el reglamento)", "detalle": "Congreso de la República", "fecha": "2002-11-18", "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/27867.pdf"},
-        {"titulo": "Ordenanza N.° 1622 · Reglamento anterior de la Asamblea (derogado en 2022)", "detalle": "Referencia histórica", "fecha": "2012-08-11", "url": "https://vlex.com.pe/vid/municipalidad-metropolitana-lima-ordenanza-592366634"}
-      ]
-    },
-    {
-      "grupo": "Sitios oficiales",
-      "items": [
-        {"titulo": "Asamblea Metropolitana de Lima · página de la Municipalidad de Lima", "detalle": "munlima.gob.pe", "fecha": "", "url": "https://www.munlima.gob.pe/asamblea-metropolitana-de-lima/"},
-        {"titulo": "Gerencia Regional · Programa de Gobierno Regional de Lima Metropolitana (Secretaría Técnica de la Asamblea)", "detalle": "grml.gob.pe", "fecha": "", "url": "https://grml.gob.pe/"}
-      ]
-    }
-  ],
-  "eleccion": {
-    "periodo": "2026 – 2028",
-    "fecha": "2026-11-18",
-    "lugar": "Auditorio Taulichusco del Museo Metropolitano de Lima, Cercado de Lima",
-    "horario": "10:00 a 13:00 h",
-    "fuente": "documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf",
-    "segmentos": [
-      ["Organizaciones empresariales", ["Cámara de Comercio de Lima", "Coalición Coordinadora de Redes para el Desarrollo Integral Sostenible"]],
-      ["Pequeños empresarios y asociaciones de comerciantes", ["Asociación de Promotores Empresariales PYMES Perú", "Corporación de Pequeños y Microempresarios del Cono Norte de Lima"]],
-      ["Organizaciones empresariales de transporte urbano", ["Empresa de Transporte y Turismo Cinco Estrellas S.A."]],
-      ["Sociedad civil · Lima Norte", ["Asociación Red de Líderes de Lima Metropolitana", "Red de Líderes de Lima Norte"]],
-      ["Sociedad civil · Lima Centro", ["Frente Unitario de los Pueblos del Perú", "Esperantra, Pacientes como Tú"]],
-      ["Sociedad civil · Lima Este", ["Central de Organizaciones Sociales de Lima Este – COS", "Asociación de Pueblos Unidos del Cono Este Lima"]],
-      ["Sociedad civil · Lima Sur", ["Colectivo Lima Sur", "Frente Nacional de Defensa y Desarrollo de los Pueblos del Perú"]],
-      ["Instituciones de investigación social y apoyo al desarrollo", ["Alternativa Centro de Investigación Social y Educación Popular", "SUMBI – Servicios Educativos y Propuesta Social"]],
-      ["Universidades y asociaciones educativas", ["Asociación Educativa Oxford", "Red Universitaria Ambiental – Perú, Nodo UNFV", "Institución Educativa José Carlos Mariátegui La Chira"]],
-      ["Colegios profesionales", ["Colegio Regional de Obstetras III Lima Callao", "Colegio de Ingenieros del Perú – Consejo Departamental de Lima", "Colegio de Nutricionistas del Perú"]],
-      ["Asociaciones culturales, artísticas y deportivas", ["Movimiento Negro Francisco Congo"]],
-      ["Organizaciones sociales de base de comedores populares", ["Central Distrital de Mujeres Organizadas en Comedores Populares Autogestionarios y Afines del distrito de Santa Anita"]],
-      ["Organizaciones sociales de base de Vaso de Leche", ["Organización de los Comités del Vaso de Leche de Lima y Callao"]],
-      ["Organizaciones laborales", ["Asociación Nacional de Periodistas del Perú"]],
-      ["Organizaciones de mujeres", ["Colectivo de Mujeres Trabajando frente al Cambio Climático de San Juan de Miraflores", "Red de Mujeres Autoridades de los Gobiernos Locales y Regionales de Lima Metropolitana y Callao"]],
-      ["Organizaciones de jóvenes", ["POLITON – Fortaleciendo la Democracia", "VALCRUZ"]]
-    ]
+ "revisado": "2026-12-02",
+ "representacion": [
+  {
+   "periodo": "2026 – 2028",
+   "desde": "2026-11-30",
+   "hasta": "2028-11-29",
+   "organizacion": "POLITON – Fortaleciendo la Democracia",
+   "segmento": "Segmento 16 · Organizaciones de jóvenes",
+   "estado": "vigente",
+   "nota": "Elegida en el proceso electoral del 18 de noviembre de 2026 (Comunicado N.° 002-2026-CE)."
   },
-  "cronologia": [
-    ["2003-05-27", "La Ley Orgánica de Municipalidades (Ley N.° 27972) crea la Asamblea Metropolitana de Lima dentro del régimen especial de la capital."],
-    ["2012-08-11", "La Ordenanza N.° 1622 aprueba el primer reglamento de conformación, instalación y funcionamiento de la Asamblea."],
-    ["2022-09-03", "Se publica la Ordenanza N.° 2497-2022, el reglamento vigente: 72 miembros, 29 de la sociedad civil, mandato de dos años."],
-    ["2024-11-30", "Empieza mi primer periodo como representante de la sociedad civil (2024 – 2026)."],
-    ["2026-09-23", "El Decreto de Alcaldía N.° 009 designa el Comité Electoral para elegir a los representantes 2026 – 2028."],
-    ["2026-11-18", "Elección de las organizaciones de la sociedad civil en el Museo Metropolitano de Lima. POLITON es elegida en el segmento de organizaciones de jóvenes."],
-    ["2026-11-20", "El Comité Electoral publica los resultados (Comunicado N.° 002-2026-CE)."],
-    ["2026-11-30", "Empieza el periodo 2026 – 2028."]
+  {
+   "periodo": "2024 – 2026",
+   "desde": "2024-11-30",
+   "hasta": "2026-11-29",
+   "organizacion": "Representante acreditado de la sociedad civil",
+   "segmento": "",
+   "estado": "concluido",
+   "nota": "Segundo periodo como representante de la sociedad civil ante la Asamblea."
+  },
+  {
+   "periodo": "2022 – 2024",
+   "desde": "2022-11-30",
+   "hasta": "2024-11-29",
+   "organizacion": "Representante de la sociedad civil",
+   "segmento": "",
+   "estado": "concluido",
+   "nota": "Mi primer periodo ante la Asamblea Metropolitana de Lima."
+  }
+ ],
+ "rendicion": [],
+ "sesiones": [
+  {
+   "id": "2026-ordinaria-2",
+   "fecha": "2026-09",
+   "fechaTexto": "Setiembre de 2026",
+   "tipo": "Ordinaria",
+   "titulo": "Segunda sesión ordinaria 2026",
+   "lugar": "Municipalidad Metropolitana de Lima",
+   "temas": [
+    "Planificación urbana",
+    "Prevención ante el Fenómeno El Niño",
+    "Seguridad ciudadana"
+   ],
+   "participacion": "",
+   "archivos": [],
+   "enlaces": [
+    [
+     "Nota de prensa de la Municipalidad de Lima",
+     "https://www.gob.pe/institucion/munilima/noticias/1447693-alcalde-reggiardo-articula-acciones-de-planificacion-urbana-prevencion-ante-el-nino-y-seguridad-ciudadana-en-asamblea-metropolitana"
+    ]
+   ]
+  },
+  {
+   "id": "2026-ordinaria-1",
+   "fecha": "2026-06",
+   "fechaTexto": "Primer semestre de 2026",
+   "tipo": "Ordinaria",
+   "titulo": "Primera sesión ordinaria 2026",
+   "lugar": "Municipalidad Metropolitana de Lima",
+   "temas": [
+    "Informe del alcalde metropolitano sobre las acciones legales de la Municipalidad",
+    "Coordinación con los alcaldes distritales"
+   ],
+   "participacion": "",
+   "archivos": [],
+   "enlaces": [
+    [
+     "Nota de Canal B",
+     "https://www.canalb.pe/noticias/politica/renzo-reggiardo-afirma-que-acciones-legales-por-elecciones-avanzan-favorablemente-en-el-poder-judicial-y-el-tc"
+    ]
+   ]
+  }
+ ],
+ "documentos": [
+  {
+   "grupo": "Elección de representantes 2026 – 2028",
+   "items": [
+    {
+     "titulo": "Comunicado N.° 002-2026-CE · Resultados del proceso electoral de las organizaciones de la sociedad civil 2026-2028",
+     "detalle": "Comité Electoral · 2 páginas",
+     "fecha": "2026-11-20",
+     "archivo": "documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf"
+    },
+    {
+     "titulo": "Decreto de Alcaldía N.° 009 · Designa el Comité Electoral de la elección de representantes de la sociedad civil",
+     "detalle": "El Peruano",
+     "fecha": "2026-09-23",
+     "url": "https://busquedas.elperuano.pe/dispositivo/NL/2556835-1"
+    }
+   ]
+  },
+  {
+   "grupo": "Normas",
+   "items": [
+    {
+     "titulo": "Ordenanza N.° 2497-2022 · Reglamento de conformación, instalación y funcionamiento de la Asamblea Metropolitana de Lima",
+     "detalle": "El Peruano · norma vigente",
+     "fecha": "2022-09-03",
+     "url": "https://busquedas.elperuano.pe/dispositivo/NL/2101410-5"
+    },
+    {
+     "titulo": "Ley N.° 29973 · Ley General de la Persona con Discapacidad",
+     "detalle": "Congreso de la República",
+     "fecha": "2012-12-24",
+     "url": "https://www3.congreso.gob.pe/Docs/DefensoriaMujer/files/normas-legales/ley_29973_-ley_gral_de_la_persona_con_discapacidad.pdf"
+    },
+    {
+     "titulo": "Ley N.° 27972 · Ley Orgánica de Municipalidades (Título XIII, régimen especial de Lima: la Asamblea Metropolitana)",
+     "detalle": "Congreso de la República",
+     "fecha": "2003-05-27",
+     "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/27972.pdf"
+    },
+    {
+     "titulo": "Ley N.° 27867 · Ley Orgánica de Gobiernos Regionales (rige en lo no previsto por el reglamento)",
+     "detalle": "Congreso de la República",
+     "fecha": "2002-11-18",
+     "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/27867.pdf"
+    },
+    {
+     "titulo": "Ordenanza N.° 1622 · Reglamento anterior de la Asamblea (derogado en 2022)",
+     "detalle": "Referencia histórica",
+     "fecha": "2012-08-11",
+     "url": "https://vlex.com.pe/vid/municipalidad-metropolitana-lima-ordenanza-592366634"
+    }
+   ]
+  },
+  {
+   "grupo": "Juventudes",
+   "items": [
+    {
+     "titulo": "Ordenanza N.° 561-MDCH · Crea el Consejo Distrital de Participación de la Juventud de Chorrillos (cita la Ordenanza N.° 462-MML)",
+     "detalle": "El Peruano",
+     "fecha": "2026-11-04",
+     "url": "https://busquedas.elperuano.pe/dispositivo/NL/2571417-1"
+    },
+    {
+     "titulo": "Ordenanza N.° 642-MSI · Crea el Consejo Distrital de Participación de la Juventud de San Isidro",
+     "detalle": "El Peruano",
+     "fecha": "",
+     "url": "https://busquedas.elperuano.pe/dispositivo/NL/2565512-1"
+    },
+    {
+     "titulo": "Sistema Metropolitano de Promoción y Gestión de Políticas de Juventud (experiencia de Lima)",
+     "detalle": "OIDP",
+     "fecha": "",
+     "url": "https://www.oidp.net/docs/repo/doc921.pdf"
+    }
+   ]
+  },
+  {
+   "grupo": "Sitios oficiales",
+   "items": [
+    {
+     "titulo": "Asamblea Metropolitana de Lima · página de la Municipalidad de Lima",
+     "detalle": "munlima.gob.pe",
+     "fecha": "",
+     "url": "https://www.munlima.gob.pe/asamblea-metropolitana-de-lima/"
+    },
+    {
+     "titulo": "Gerencia Regional · Programa de Gobierno Regional de Lima Metropolitana (Secretaría Técnica de la Asamblea)",
+     "detalle": "grml.gob.pe",
+     "fecha": "",
+     "url": "https://grml.gob.pe/"
+    }
+   ]
+  }
+ ],
+ "eleccion": {
+  "periodo": "2026 – 2028",
+  "fecha": "2026-11-18",
+  "lugar": "Auditorio Taulichusco del Museo Metropolitano de Lima, Cercado de Lima",
+  "horario": "10:00 a 13:00 h",
+  "fuente": "documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf",
+  "segmentos": [
+   [
+    "Organizaciones empresariales",
+    [
+     "Cámara de Comercio de Lima",
+     "Coalición Coordinadora de Redes para el Desarrollo Integral Sostenible"
+    ]
+   ],
+   [
+    "Pequeños empresarios y asociaciones de comerciantes",
+    [
+     "Asociación de Promotores Empresariales PYMES Perú",
+     "Corporación de Pequeños y Microempresarios del Cono Norte de Lima"
+    ]
+   ],
+   [
+    "Organizaciones empresariales de transporte urbano",
+    [
+     "Empresa de Transporte y Turismo Cinco Estrellas S.A."
+    ]
+   ],
+   [
+    "Sociedad civil · Lima Norte",
+    [
+     "Asociación Red de Líderes de Lima Metropolitana",
+     "Red de Líderes de Lima Norte"
+    ]
+   ],
+   [
+    "Sociedad civil · Lima Centro",
+    [
+     "Frente Unitario de los Pueblos del Perú",
+     "Esperantra, Pacientes como Tú"
+    ]
+   ],
+   [
+    "Sociedad civil · Lima Este",
+    [
+     "Central de Organizaciones Sociales de Lima Este – COS",
+     "Asociación de Pueblos Unidos del Cono Este Lima"
+    ]
+   ],
+   [
+    "Sociedad civil · Lima Sur",
+    [
+     "Colectivo Lima Sur",
+     "Frente Nacional de Defensa y Desarrollo de los Pueblos del Perú"
+    ]
+   ],
+   [
+    "Instituciones de investigación social y apoyo al desarrollo",
+    [
+     "Alternativa Centro de Investigación Social y Educación Popular",
+     "SUMBI – Servicios Educativos y Propuesta Social"
+    ]
+   ],
+   [
+    "Universidades y asociaciones educativas",
+    [
+     "Asociación Educativa Oxford",
+     "Red Universitaria Ambiental – Perú, Nodo UNFV",
+     "Institución Educativa José Carlos Mariátegui La Chira"
+    ]
+   ],
+   [
+    "Colegios profesionales",
+    [
+     "Colegio Regional de Obstetras III Lima Callao",
+     "Colegio de Ingenieros del Perú – Consejo Departamental de Lima",
+     "Colegio de Nutricionistas del Perú"
+    ]
+   ],
+   [
+    "Asociaciones culturales, artísticas y deportivas",
+    [
+     "Movimiento Negro Francisco Congo"
+    ]
+   ],
+   [
+    "Organizaciones sociales de base de comedores populares",
+    [
+     "Central Distrital de Mujeres Organizadas en Comedores Populares Autogestionarios y Afines del distrito de Santa Anita"
+    ]
+   ],
+   [
+    "Organizaciones sociales de base de Vaso de Leche",
+    [
+     "Organización de los Comités del Vaso de Leche de Lima y Callao"
+    ]
+   ],
+   [
+    "Organizaciones laborales",
+    [
+     "Asociación Nacional de Periodistas del Perú"
+    ]
+   ],
+   [
+    "Organizaciones de mujeres",
+    [
+     "Colectivo de Mujeres Trabajando frente al Cambio Climático de San Juan de Miraflores",
+     "Red de Mujeres Autoridades de los Gobiernos Locales y Regionales de Lima Metropolitana y Callao"
+    ]
+   ],
+   [
+    "Organizaciones de jóvenes",
+    [
+     "POLITON – Fortaleciendo la Democracia",
+     "VALCRUZ"
+    ]
+   ]
   ]
+ },
+ "cronologia": [
+  [
+   "2003-05-27",
+   "La Ley Orgánica de Municipalidades (Ley N.° 27972) crea la Asamblea Metropolitana de Lima dentro del régimen especial de la capital."
+  ],
+  [
+   "2012-08-11",
+   "La Ordenanza N.° 1622 aprueba el primer reglamento de conformación, instalación y funcionamiento de la Asamblea."
+  ],
+  [
+   "2022-09-03",
+   "Se publica la Ordenanza N.° 2497-2022, el reglamento vigente: 72 miembros, 29 de la sociedad civil, mandato de dos años."
+  ],
+  [
+   "2022-11-30",
+   "Empieza mi primer periodo como representante de la sociedad civil ante la Asamblea (2022 – 2024)."
+  ],
+  [
+   "2024-11-30",
+   "Empieza mi segundo periodo como representante de la sociedad civil (2024 – 2026)."
+  ],
+  [
+   "2026-09-23",
+   "El Decreto de Alcaldía N.° 009 designa el Comité Electoral para elegir a los representantes 2026 – 2028."
+  ],
+  [
+   "2026-11-18",
+   "Elección de las organizaciones de la sociedad civil en el Museo Metropolitano de Lima. POLITON es elegida en el segmento de organizaciones de jóvenes."
+  ],
+  [
+   "2026-11-20",
+   "El Comité Electoral publica los resultados (Comunicado N.° 002-2026-CE)."
+  ],
+  [
+   "2026-11-30",
+   "Empieza el periodo 2026 – 2028."
+  ]
+ ],
+ "agenda": {
+  "lema": "Una gestión abierta 360: con las juventudes, con las personas con discapacidad y con toda la ciudadanía.",
+  "objetivos": [
+   [
+    "Juventudes",
+    "Representar a las juventudes de Lima y recuperar los espacios que les corresponden: la Subgerencia de la Juventud, el Consejo Metropolitano de Participación de la Juventud y los consejos distritales de los 43 distritos."
+   ],
+   [
+    "Inclusión",
+    "Que se cumpla la Ley General de la Persona con Discapacidad (Ley N.° 29973): la cuota laboral en las municipalidades y espacios públicos accesibles."
+   ]
+  ],
+  "ejes": [
+   {
+    "id": "juventudes",
+    "titulo": "Juventudes",
+    "icono": "FaUsers",
+    "objetivo": "Representar a las juventudes y recuperar su institucionalidad en Lima Metropolitana.",
+    "acciones": [
+     {
+      "titulo": "Restituir la Subgerencia de la Juventud",
+      "detalle": "Proponer a la Asamblea un acuerdo que recomiende al Concejo Metropolitano modificar el Reglamento de Organización y Funciones para recuperar la Subgerencia de la Juventud, con funciones, equipo y presupuesto propios.",
+      "herramienta": "Propuesta concertada y acuerdo de la Asamblea dirigido al Concejo",
+      "base": "Ordenanza N.° 2497-2022, arts. 3, 27 y 37; ROF de la Municipalidad de Lima",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Fortalecer el Consejo Metropolitano de Participación de la Juventud",
+      "detalle": "Invitarlo a las sesiones de la Asamblea con voz, impulsar su plan de trabajo, su secretaría técnica y su presupuesto, y reactivar el Sistema Metropolitano de Promoción y Gestión de Políticas de Juventud.",
+      "herramienta": "Invitación con voz y comisión de trabajo",
+      "base": "Ordenanza N.° 462-MML y Decreto de Alcaldía N.° 06-2022-MML; Ordenanza N.° 2497-2022, arts. 8 y 38",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Activar los consejos distritales de participación de la juventud en los 43 distritos",
+      "detalle": "Mapa público del estado de cada consejo, pedido de información a las 43 municipalidades, modelo de ordenanza para los distritos que no lo tienen y acompañamiento junto con la SENAJU.",
+      "herramienta": "Tablero público, solicitudes de acceso a la información y mesa con alcaldes distritales",
+      "base": "Ordenanza N.° 462-MML, art. 30; Ley N.° 27806",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Agenda joven en la planificación de Lima",
+      "detalle": "Que el Presupuesto Participativo y el Plan Regional de Desarrollo Concertado incluyan proyectos para juventudes, cuando la Asamblea emita su opinión sobre ellos.",
+      "herramienta": "Opinión consultiva de la Asamblea",
+      "base": "Ordenanza N.° 2497-2022, art. 36",
+      "estado": "Por iniciar"
+     }
+    ]
+   },
+   {
+    "id": "discapacidad",
+    "titulo": "Personas con discapacidad",
+    "icono": "FaHandsHelping",
+    "objetivo": "Que la Ley N.° 29973 se cumpla en las municipalidades de Lima.",
+    "acciones": [
+     {
+      "titulo": "Cuota laboral del 5 % en las municipalidades",
+      "detalle": "Pedir a la Municipalidad de Lima y a las 42 municipalidades distritales el número de trabajadores con discapacidad frente al total de su planilla, publicar el resultado y proponer un plan para cerrar la brecha, con CONADIS y SERVIR.",
+      "herramienta": "Pedidos de información y reporte público",
+      "base": "Ley N.° 29973, art. 49",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Espacios municipales accesibles",
+      "detalle": "Revisión ciudadana de accesibilidad de los locales municipales, empezando por donde sesiona la Asamblea, y seguimiento de las mejoras.",
+      "herramienta": "Comisión de trabajo y asesoría de especialistas",
+      "base": "Ley N.° 29973, arts. 15 y 16",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Una OMAPED activa en cada distrito",
+      "detalle": "Mapa de las Oficinas Municipales de Atención a la Persona con Discapacidad de los 43 distritos: si existen, qué atienden y con qué presupuesto.",
+      "herramienta": "Pedidos de información y tablero público",
+      "base": "Ley N.° 29973, arts. 69 y 70",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Sesiones accesibles",
+      "detalle": "Pedir intérprete de lengua de señas, documentos en formatos accesibles y transmisión con subtítulos en las sesiones de la Asamblea.",
+      "herramienta": "Pedido a la Secretaría Técnica",
+      "base": "Ley N.° 29973; Ordenanza N.° 2497-2022, art. 34",
+      "estado": "Por iniciar"
+     }
+    ]
+   },
+   {
+    "id": "abierta",
+    "titulo": "Gestión abierta 360",
+    "icono": "FaCommentDots",
+    "objetivo": "Que cualquier persona pueda ver, opinar y seguir lo que hago con el mandato.",
+    "acciones": [
+     {
+      "titulo": "Buzón ciudadano con respuesta pública",
+      "detalle": "Comentarios, sugerencias, propuestas y alertas de la ciudadanía, publicados con mi respuesta.",
+      "herramienta": "Buzón de esta página",
+      "base": "Ordenanza N.° 2497-2022, art. 27",
+      "estado": "En curso"
+     },
+     {
+      "titulo": "Tablero de compromisos",
+      "detalle": "El estado de cada compromiso de esta agenda, actualizado después de cada sesión.",
+      "herramienta": "Esta página",
+      "base": "",
+      "estado": "En curso"
+     },
+     {
+      "titulo": "Informe tras cada periodo de sesiones",
+      "detalle": "Informe escrito de lo que hice, publicado aquí y presentado a la Asamblea de Delegados-Electores.",
+      "herramienta": "Rendición de cuentas",
+      "base": "Ordenanza N.° 2497-2022, art. 27",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Encuentros con las organizaciones",
+      "detalle": "Reuniones con los delegados-electores y con organizaciones juveniles y de personas con discapacidad antes de cada sesión.",
+      "herramienta": "Convocatoria a delegados-electores",
+      "base": "Ordenanza N.° 2497-2022, art. 28",
+      "estado": "Por iniciar"
+     }
+    ]
+   }
+  ],
+  "herramientas": [
+   [
+    "Comisión de Trabajo de Juventudes e Inclusión",
+    "Proponer en la Asamblea una comisión de trabajo dedicada a juventudes y personas con discapacidad (art. 38)."
+   ],
+   [
+    "Asesoría de especialistas",
+    "Pedir el apoyo de la SENAJU, el CONADIS, la Defensoría del Pueblo, universidades, colectivos juveniles y organizaciones de personas con discapacidad (art. 38)."
+   ],
+   [
+    "Invitados con voz",
+    "Proponer que el Consejo Metropolitano de Participación de la Juventud y organizaciones de personas con discapacidad participen en las sesiones (art. 8)."
+   ],
+   [
+    "Propuestas concertadas",
+    "Construir cada propuesta con los demás representantes de la sociedad civil para que llegue con más respaldo (art. 27)."
+   ],
+   [
+    "Acceso a la información pública",
+    "Pedir datos a las municipalidades y publicarlos en esta página (Ley N.° 27806)."
+   ],
+   [
+    "Opinión sobre presupuesto y plan",
+    "Usar la opinión de la Asamblea sobre el Presupuesto Participativo y el Plan Regional de Desarrollo Concertado para incluir proyectos de juventudes e inclusión."
+   ]
+  ]
+ },
+ "distritos": [
+  [
+   "Ancón",
+   "",
+   ""
+  ],
+  [
+   "Ate",
+   "",
+   ""
+  ],
+  [
+   "Barranco",
+   "",
+   ""
+  ],
+  [
+   "Breña",
+   "",
+   ""
+  ],
+  [
+   "Carabayllo",
+   "",
+   ""
+  ],
+  [
+   "Chaclacayo",
+   "",
+   ""
+  ],
+  [
+   "Chorrillos",
+   "ordenanza",
+   "Ordenanza N.° 561-MDCH (2026)"
+  ],
+  [
+   "Cieneguilla",
+   "",
+   ""
+  ],
+  [
+   "Comas",
+   "",
+   ""
+  ],
+  [
+   "El Agustino",
+   "",
+   ""
+  ],
+  [
+   "Independencia",
+   "",
+   ""
+  ],
+  [
+   "Jesús María",
+   "",
+   ""
+  ],
+  [
+   "La Molina",
+   "ordenanza",
+   "Ordenanza de creación (2026)"
+  ],
+  [
+   "La Victoria",
+   "",
+   ""
+  ],
+  [
+   "Lima (Cercado)",
+   "ordenanza",
+   "Consejo distrital de Lima Cercado"
+  ],
+  [
+   "Lince",
+   "",
+   ""
+  ],
+  [
+   "Los Olivos",
+   "",
+   ""
+  ],
+  [
+   "Lurigancho-Chosica",
+   "",
+   ""
+  ],
+  [
+   "Lurín",
+   "",
+   ""
+  ],
+  [
+   "Magdalena del Mar",
+   "ordenanza",
+   "Ordenanza N.° 301-2026-MDMM"
+  ],
+  [
+   "Miraflores",
+   "ordenanza",
+   "Ordenanza de creación (2015)"
+  ],
+  [
+   "Pachacámac",
+   "",
+   ""
+  ],
+  [
+   "Pucusana",
+   "",
+   ""
+  ],
+  [
+   "Pueblo Libre",
+   "",
+   ""
+  ],
+  [
+   "Puente Piedra",
+   "",
+   ""
+  ],
+  [
+   "Punta Hermosa",
+   "",
+   ""
+  ],
+  [
+   "Punta Negra",
+   "",
+   ""
+  ],
+  [
+   "Rímac",
+   "",
+   ""
+  ],
+  [
+   "San Bartolo",
+   "",
+   ""
+  ],
+  [
+   "San Borja",
+   "",
+   ""
+  ],
+  [
+   "San Isidro",
+   "ordenanza",
+   "Ordenanza N.° 642-MSI (2026)"
+  ],
+  [
+   "San Juan de Lurigancho",
+   "",
+   ""
+  ],
+  [
+   "San Juan de Miraflores",
+   "",
+   ""
+  ],
+  [
+   "San Luis",
+   "",
+   ""
+  ],
+  [
+   "San Martín de Porres",
+   "ordenanza",
+   "Ordenanza N.° 532-MDSMP (2022)"
+  ],
+  [
+   "San Miguel",
+   "",
+   ""
+  ],
+  [
+   "Santa Anita",
+   "",
+   ""
+  ],
+  [
+   "Santa María del Mar",
+   "",
+   ""
+  ],
+  [
+   "Santa Rosa",
+   "",
+   ""
+  ],
+  [
+   "Santiago de Surco",
+   "",
+   ""
+  ],
+  [
+   "Surquillo",
+   "",
+   ""
+  ],
+  [
+   "Villa El Salvador",
+   "",
+   ""
+  ],
+  [
+   "Villa María del Triunfo",
+   "",
+   ""
+  ]
+ ]
 }

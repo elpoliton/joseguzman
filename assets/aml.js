@@ -31,6 +31,35 @@
     }).join('') + '</ol></div>';
   $('#mandato').innerHTML = h;
 
+  // ---------------------------------------------------------------- agenda y tablero de compromisos
+  var G = A.agenda;
+  if (G) {
+    var todas = [], cuenta = { 'Por iniciar': 0, 'En curso': 0, 'Logrado': 0 };
+    G.ejes.forEach(function (e) { e.acciones.forEach(function (a) { todas.push(a); cuenta[a.estado] = (cuenta[a.estado] || 0) + 1; }); });
+    var claseE = function (e) { return e === 'Logrado' ? 'ok' : e === 'En curso' ? 'cur' : 'ini'; };
+    h = '<h2 class="am-h">Mi agenda 2026 – 2028</h2><p class="intro">' + esc(G.lema) + '</p>' +
+      '<div class="am-obj">' + G.objetivos.map(function (o, i) { return '<div><span>Objetivo ' + (i + 1) + ' · ' + esc(o[0]) + '</span><p>' + esc(o[1]) + '</p></div>'; }).join('') + '</div>' +
+      '<div class="am-tablero"><b>Tablero de compromisos</b>' + ['Por iniciar', 'En curso', 'Logrado'].map(function (k) { return '<span class="am-est ' + claseE(k) + '">' + cuenta[k] + ' ' + k.toLowerCase() + '</span>'; }).join('') +
+      '<div class="am-barra">' + ['Logrado', 'En curso'].map(function (k) { return '<i class="' + claseE(k) + '" style="width:' + (100 * cuenta[k] / todas.length) + '%"></i>'; }).join('') + '</div></div>' +
+      G.ejes.map(function (e) {
+        return '<div class="am-eje" id="eje-' + esc(e.id) + '"><h3>' + ico(e.icono) + ' ' + esc(e.titulo) + '</h3><p class="am-mut">' + esc(e.objetivo) + '</p><div class="am-acc">' +
+          e.acciones.map(function (a, i) {
+            return '<div class="am-ac"><div class="am-ac-h"><span class="am-n">' + (i + 1) + '</span><b>' + esc(a.titulo) + '</b><span class="am-est ' + claseE(a.estado) + '">' + esc(a.estado) + '</span></div>' +
+              '<p>' + esc(a.detalle) + '</p><div class="am-ac-m">' + (a.herramienta ? '<span>' + ico('FaCogs') + ' ' + esc(a.herramienta) + '</span>' : '') + (a.base ? '<span>' + ico('FaBalanceScale') + ' ' + esc(a.base) + '</span>' : '') + '</div></div>';
+          }).join('') + '</div>' + (e.id === 'juventudes' && A.distritos ? distritos() : '') + '</div>';
+      }).join('') +
+      '<h3 class="am-g">Cómo lo haré: las herramientas de la Asamblea</h3><div class="am-herr">' + G.herramientas.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>';
+    $('#agenda').innerHTML = h;
+  }
+  function distritos() {
+    var D = A.distritos, con = D.filter(function (d) { return d[1]; }).length;
+    return '<div class="am-dis"><h4>Consejos distritales de participación de la juventud · ' + con + ' de ' + D.length + ' distritos con ordenanza registrada</h4>' +
+      '<p class="am-mut">Iré completando este mapa con la respuesta de cada municipalidad. Si sabes cómo está el consejo de tu distrito, cuéntamelo en el buzón.</p>' +
+      '<div class="am-dis-g">' + D.map(function (d) {
+        return '<span class="' + (d[1] || 'sin') + '" title="' + esc(d[2] || 'Sin información todavía') + '">' + esc(d[0]) + '</span>';
+      }).join('') + '</div><div class="am-ley"><span class="activo">Activo</span><span class="ordenanza">Creado por ordenanza</span><span class="sin">Sin información todavía</span></div></div>';
+  }
+
   // ---------------------------------------------------------------- rendición de cuentas
   var R = A.rendicion || [];
   h = '<h2 class="am-h">Rendición de cuentas</h2><p class="intro">Como representante debo informar por escrito, tras cada periodo de sesiones, lo que hice con el mandato (art. 27 del reglamento). Lo publico aquí para cualquier persona, no solo para las organizaciones que votaron.</p>';

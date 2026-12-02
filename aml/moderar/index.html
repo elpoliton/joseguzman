@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderar aportes · Asamblea Metropolitana | José Manuel Guzmán</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1E3D">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/contabilidad.css">
+<link rel="stylesheet" href="../../assets/curso.css">
+<link rel="stylesheet" href="../../assets/aml.css">
+<style>
+.md-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+.md-ap { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.md-ap.pub { border-left: 5px solid #2e7d4f; } .md-ap.pend { border-left: 5px solid var(--gold); }
+.md-ap p { margin: 6px 0; white-space: pre-line; }
+.md-ap textarea { width: 100%; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.md-acc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.md-c { font-size: 14px; background: #eef4ff; border-radius: 8px; padding: 4px 8px; display: inline-block; }
+.md-no { font-size: 13px; color: #a3261c; font-weight: 700; }
+</style>
+</head>
+<body data-root="../../">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><i class="mono">JG</i><span>José Manuel Guzmán</span></a>
+  <nav><a href="../" >← Volver a la AML</a></nav>
+</div></header>
+<main class="cx aml">
+  <div class="cx-head"><div><div class="kick">Asamblea Metropolitana · buzón</div><h1>Moderar aportes</h1>
+  <p class="sub">Publica, responde u oculta los aportes del buzón. Los datos de contacto nunca se publican.</p></div></div>
+  <div class="md-bar" id="bar"><button class="btn navy" id="bEntrar">Entrar con Google</button></div>
+  <div id="lista"></div>
+</main>
+<script src="../../assets/nube.js"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var bar = document.getElementById('bar'), lista = document.getElementById('lista'), F = null, filtro = 'pend';
+  function fecha(t) { try { return t.toDate().toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+  document.getElementById('bEntrar').onclick = function () { Nube.entrar().catch(function (e) { alerta(Nube.mensajeError(e)); }); };
+  function alerta(t) { lista.innerHTML = '<p class="am-msg err">' + esc(t) + '</p>'; }
+  Nube.alCambiarUsuario(function (u, f) {
+    F = f;
+    if (!u) { bar.innerHTML = '<button class="btn navy" id="bE2">Entrar con Google</button>'; document.getElementById('bE2').onclick = function () { Nube.entrar().catch(function (e) { alerta(Nube.mensajeError(e)); }); }; lista.innerHTML = ''; return; }
+    bar.innerHTML = ['pend|Por revisar', 'pub|Publicados', 'todos|Todos'].map(function (x) { x = x.split('|'); return '<button class="chip' + (filtro === x[0] ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
+      '<span class="am-mut" style="margin-left:auto">' + esc(u.email) + '</span><button class="chip" id="bSalir">Salir</button>';
+    bar.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { filtro = b.dataset.f; Nube.alCambiarUsuario(function () { }); cargar(); bar.querySelectorAll('[data-f]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+    document.getElementById('bSalir').onclick = function () { Nube.salir(); };
+    cargar();
+  });
+  function cargar() {
+    lista.innerHTML = '<p class="am-mut">Cargando…</p>';
+    Promise.all([F.db.collection('aml-aportes').orderBy('creado', 'desc').limit(300).get(), F.db.collection('aml-contactos').get().catch(function () { return { docs: [] }; })]).then(function (r) {
+      var C = {}; r[1].docs.forEach(function (d) { C[d.id] = d.data().contacto; });
+      var docs = r[0].docs.filter(function (d) { var p = d.data().publicado; return filtro === 'todos' || (filtro === 'pub' ? p : !p); });
+      lista.innerHTML = docs.length ? docs.map(function (d) {
+        var a = d.data();
+        return '<article class="md-ap ' + (a.publicado ? 'pub' : 'pend') + '" data-id="' + d.id + '"><div class="am-ap-h"><span class="tag">' + esc(a.tipo) + '</span><span class="tag gold">' + esc(a.tema) + '</span><span>' + esc(a.distrito) + ' · ' + fecha(a.creado) + '</span>' + (a.publicado ? '<span class="am-est ok">Publicado</span>' : '<span class="am-est cur">Sin publicar</span>') + '</div>' +
+          '<p><b>' + esc(a.nombre || 'Sin nombre') + ':</b> ' + esc(a.mensaje) + '</p>' +
+          (C[d.id] ? '<span class="md-c">Contacto (privado): ' + esc(C[d.id]) + '</span>' : '') + (a.permitePublicar ? '' : ' <span class="md-no">No autorizó publicarlo</span>') +
+          '<textarea rows="3" placeholder="Mi respuesta pública…">' + esc(a.respuesta || '') + '</textarea>' +
+          '<div class="md-acc"><button class="chip q" data-a="resp">Guardar respuesta' + (a.publicado ? '' : (a.permitePublicar ? ' y publicar' : '')) + '</button>' +
+          (a.publicado ? '<button class="chip" data-a="ocultar">Ocultar</button>' : (a.permitePublicar ? '<button class="chip" data-a="publicar">Publicar sin respuesta</button>' : '')) +
+          '<button class="chip" data-a="borrar">Eliminar</button></div></article>';
+      }).join('') : '<p class="am-mut">No hay aportes en esta vista.</p>';
+    }).catch(function (e) { alerta(Nube.mensajeError(e) + ' (Solo la cuenta autorizada en las reglas de Firestore puede moderar.)'); });
+  }
+  lista.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-a]'); if (!b) return;
+    var art = b.closest('[data-id]'), id = art.dataset.id, ref = F.db.collection('aml-aportes').doc(id), a = b.dataset.a, p;
+    var permite = !art.querySelector('.md-no');
+    if (a === 'resp') {
+      var t = art.querySelector('textarea').value.trim(), cambio = { respuesta: t, respondido: F.fb.firestore.FieldValue.serverTimestamp() };
+      if (permite) cambio.publicado = true;
+      p = ref.update(cambio);
+    } else if (a === 'publicar') p = ref.update({ publicado: true });
+    else if (a === 'ocultar') p = ref.update({ publicado: false });
+    else if (a === 'borrar') { if (!confirm('¿Eliminar este aporte? No se puede deshacer.')) return; p = Promise.all([ref.delete(), F.db.collection('aml-contactos').doc(id).delete().catch(function () { })]); }
+    b.disabled = true; p.then(cargar).catch(function (e) { alert(Nube.mensajeError(e)); b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
