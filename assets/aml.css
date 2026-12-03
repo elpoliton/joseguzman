@@ -158,3 +158,20 @@
 .am-via p { margin: 8px 0 6px; font-size: 15px; }
 .am-via ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
 .am-via li { margin-bottom: 3px; }
+
+/* guías ciudadanas */
+.guia .gu-sec { margin-top: 26px; }
+.guia .gu-sec h3 { color: var(--navy); font-size: 18px; margin: 18px 0 6px; }
+.guia .gu-sec p, .guia .gu-sec li { font-size: 16px; line-height: 1.6; }
+.guia .gu-sec ul { padding-left: 22px; }
+.guia .gu-sec li { margin-bottom: 6px; }
+.guia .gu-acc { margin-top: 12px; }
+.guia .kick a { color: inherit; text-decoration: none; }
+.gu-tab td:first-child { font-weight: 700; color: var(--navy); }
+.am-guias { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.am-guia { display: block; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 16px; padding: 16px 18px; color: inherit; text-decoration: none; }
+.am-guia:hover { border-color: var(--navy); }
+.am-guia b { display: block; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+.am-guia span { font-size: 15px; }
+.gu-tab td { font-weight: 400; color: var(--ink); width: auto; }
+.gu-tab td:first-child { font-weight: 700; color: var(--navy); }

@@ -118,6 +118,17 @@ window.AML = {
    ]
   },
   {
+   "grupo": "Guías ciudadanas",
+   "items": [
+    {
+     "titulo": "Guía ciudadana · Pide información pública y defiende tu derecho: de la solicitud al Tribunal de Transparencia y al Poder Judicial (v1)",
+     "detalle": "Plazos, pasos, modelos de solicitud y de apelación · 6 páginas",
+     "fecha": "2026-12-02",
+     "archivo": "documentos/guia-acceso-informacion-publica-v1.pdf"
+    }
+   ]
+  },
+  {
    "grupo": "Elección de representantes 2026 – 2028",
    "items": [
     {
@@ -372,6 +383,10 @@ window.AML = {
   [
    "2026-12-02",
    "Publico la versión 2 del proyecto y la hoja de ruta para presentarlo también por iniciativa ciudadana, con firmas de más del 1 % de los electores de Lima (Ley N.° 26300)."
+  ],
+  [
+   "2026-12-02",
+   "Publico la guía ciudadana para pedir información pública, apelar ante el Tribunal de Transparencia y acudir al Poder Judicial, y sumo a mi agenda las Casas de la Juventud, la formación de los representantes y un espacio de coordinación antes de cada sesión."
   ]
  ],
  "agenda": {
@@ -398,6 +413,13 @@ window.AML = {
       "detalle": "Proponer a la Asamblea un acuerdo que recomiende al Concejo Metropolitano modificar el Reglamento de Organización y Funciones para recuperar la Subgerencia de la Juventud, con funciones, equipo y presupuesto propios.",
       "herramienta": "Propuesta concertada y acuerdo de la Asamblea dirigido al Concejo",
       "base": "Ordenanza N.° 2497-2022, arts. 3, 27 y 37; ROF de la Municipalidad de Lima",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Casas de la Juventud con cultura y deporte",
+      "detalle": "Una red de Casas de la Juventud en las cuatro Limas, con talleres culturales, escuelas deportivas y sede para los consejos y las organizaciones juveniles: piloto en 2027 en infraestructura municipal existente y presupuesto propio desde 2028.",
+      "herramienta": "Solicitud a la Alcaldía por mesa de partes y propuesta en la opinión de la Asamblea sobre el presupuesto participativo",
+      "base": "Ordenanza N.° 462-MML; Ley N.° 28056; Ordenanza N.° 2497-2022, art. 36",
       "estado": "Por iniciar"
      },
      {
@@ -498,6 +520,27 @@ window.AML = {
       "detalle": "Proponer una ordenanza metropolitana con fechas únicas para las audiencias de rendición de cuentas, el presupuesto participativo, los CCL, los consejos de la juventud y la elección de representantes, con una plataforma única «Lima Participa» y una sola campaña de difusión.",
       "herramienta": "Proyecto de ordenanza en consulta ciudadana, propuesta concertada ante la Asamblea e iniciativa ciudadana con firmas (Ley N.° 26300)",
       "base": "Constitución, art. 197; Ley N.° 27972, arts. 114 y 119-A; Ley N.° 26300, art. 2",
+      "estado": "En curso"
+     },
+     {
+      "titulo": "Formación para los representantes de la sociedad civil",
+      "detalle": "Pedir a la Municipalidad un programa de formación en liderazgo, gestión pública, presupuesto, transparencia y vigilancia ciudadana para los representantes ante la Asamblea, abierto a los CCL y a los consejos de la juventud.",
+      "herramienta": "Solicitud a la Alcaldía por mesa de partes, con adhesión de otros representantes",
+      "base": "Ley N.° 27783, art. 17; Ordenanza N.° 2497-2022",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Espacio de coordinación antes de cada sesión",
+      "detalle": "Un ambiente municipal accesible y una sala virtual para que los representantes de la sociedad civil revisen juntos la agenda y lleguen a cada sesión con propuestas concertadas.",
+      "herramienta": "Solicitud a la Alcaldía por mesa de partes, con adhesión de otros representantes",
+      "base": "Ordenanza N.° 2497-2022, arts. 27 y 34 a 37",
+      "estado": "Por iniciar"
+     },
+     {
+      "titulo": "Guías ciudadanas",
+      "detalle": "Guías prácticas para ejercer los derechos de participación y control. La primera explica cómo pedir información pública, apelar ante el Tribunal de Transparencia y acudir al Poder Judicial.",
+      "herramienta": "Publicación en esta página",
+      "base": "Constitución, art. 2.5; TUO de la Ley N.° 27806",
       "estado": "En curso"
      }
     ]
