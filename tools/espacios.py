@@ -10,10 +10,10 @@ import os, re, json, subprocess
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 
-def S(n, titulo, evidencia='', fecha='', unidad=1, diap=None, ori=None, lec=(), extra=(), detalle='', etiqueta=None):
+def S(n, titulo, evidencia='', fecha='', unidad=1, diap=None, ori=None, lec=(), extra=(), detalle='', etiqueta=None, logro=''):
     """Una sesión. diap: PDF de diapositivas (o lista de PDF) · ori: base del archivo de orientación (sin extensión)
     · lec: ids de lecturas · extra: [[etiqueta, archivo], …] (guías, manuales…) · detalle: temas."""
-    return dict(n=n, titulo=titulo, evidencia=evidencia, fecha=fecha, unidad=unidad, diap=diap, ori=ori, lec=list(lec), extra=[list(x) for x in extra], detalle=detalle, etiqueta=etiqueta)
+    return dict(n=n, titulo=titulo, evidencia=evidencia, fecha=fecha, unidad=unidad, diap=diap, ori=ori, lec=list(lec), extra=[list(x) for x in extra], detalle=detalle, etiqueta=etiqueta, logro=logro)
 
 
 def generar(carpeta, var, salida_js, cursos, base=None, extra_global=None):
@@ -47,6 +47,8 @@ def generar(carpeta, var, salida_js, cursos, base=None, extra_global=None):
         c = dict(base); c.update(c0)
 
         def ver(f):
+            if f and f.startswith(('http://', 'https://')):
+                return f  # enlace externo (lectura en la web de la revista, etc.)
             if f and not existe(c, f):
                 faltan.append(c['id'] + '/' + f)
             return f if existe(c, f) else None
@@ -61,7 +63,7 @@ def generar(carpeta, var, salida_js, cursos, base=None, extra_global=None):
             diaps = [x for x in diaps if x]
             d = diaps[0] if diaps else None
             ses.append({'n': s['n'], 'etiqueta': s['etiqueta'] or ((c.get('etiqueta') or 'S') + str(s['n'])), 'titulo': s['titulo'], 'evidencia': s['evidencia'], 'fecha': s['fecha'], 'unidad': s['unidad'],
-                        'logro': logro(c, d), 'detalle': s['detalle'], 'diapositivas': d, 'paginasDiap': paginas(c, d) if d else None,
+                        'logro': s.get('logro') or logro(c, d), 'detalle': s['detalle'], 'diapositivas': d, 'paginasDiap': paginas(c, d) if d else None,
                         'masDiap': [[x, paginas(c, x)] for x in diaps[1:]], 'orientacion': ori,
                         'lecturas': s['lec'], 'extra': [[e, f] for e, f in s['extra'] if ver(f)]})
         lec = [{'id': i, 'titulo': t, 'autor': a, 'archivo': f, 'paginas': paginas(c, f), 'sesiones': [s['n'] for s in c['sesiones'] if i in s['lec']]} for i, t, a, f in c['lecturas'] if ver(f)]

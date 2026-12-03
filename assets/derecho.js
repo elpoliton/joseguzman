@@ -25,7 +25,7 @@
     hub.innerHTML = grupos.map(function (g) {
       return '<h2 class="h-sec">' + esc((D.grupos && D.grupos[g]) || g) + '</h2><div class="cursos">' + D.cursos.filter(function (c) { return c.grupo === g; }).map(function (c) {
         return '<a class="ccard" href="' + esc(c.ruta) + '"><div class="crumb">' + esc(c.crumb || c.institucion) + '</div><h3>' + esc(c.curso) + '</h3><p>' + esc(c.resumen) + '</p>' +
-          '<div class="meta"><span class="tag">' + c.sesiones.length + (c.sesiones[0] && c.sesiones[0].etiqueta[0] === 'M' ? ' módulos' : ' sesiones') + '</span>' + (c.lecturas.length ? '<span class="tag">' + c.lecturas.length + ' lecturas</span>' : '') +
+          '<div class="meta"><span class="tag">' + c.sesiones.length + (' ' + ({ M: 'módulos', T: 'temas' }[c.sesiones[0] && c.sesiones[0].etiqueta[0]] || 'sesiones')) + '</span>' + (c.lecturas.length ? '<span class="tag">' + c.lecturas.length + ' lecturas</span>' : '') +
           (c.entregas.length ? '<span class="tag gold">' + c.entregas.length + (c.entregas.length === 1 ? ' entrega mía' : ' entregas mías') + '</span>' : '') + '</div>' +
           '<span class="ir">Entrar al curso ' + ico('FaChevronRight') + '</span></a>';
       }).join('') + '</div>';
@@ -40,18 +40,18 @@
   if (!C) return;
   var LEC = {}; C.lecturas.forEach(function (l) { LEC[l.id] = l; });
   var titulos = {}; // archivo → título para el visor
-  var MOD = C.sesiones[0] && C.sesiones[0].etiqueta[0] === 'M', NOMBRE = MOD ? 'Módulo' : 'Sesión';
+  var L0 = C.sesiones[0] && C.sesiones[0].etiqueta[0], MOD = L0 === 'M', NOMBRE = { M: 'Módulo', T: 'Tema' }[L0] || 'Sesión', NOMBRES = { M: 'Módulos', T: 'Temas' }[L0] || 'Sesiones';
 
   // botón que abre un archivo en el visor (PDF o imagen) o lo descarga (Word)
   function chipVer(pdf, tit, etiqueta, icono) { titulos[pdf] = tit; return '<button class="chip" data-abrir="' + esc(pdf) + '" data-tit="' + esc(tit) + '">' + ico(icono || 'FaFilePdf') + ' ' + esc(etiqueta) + '</button>'; }
   function chipBajar(arch, etiqueta) { return '<a class="chip" href="materiales/' + esc(arch) + '" download>' + ico('FaDownload') + ' ' + esc(etiqueta) + '</a>'; }
-  function chip(arch, tit, etiqueta, icono) { return /\.(pdf|png|jpe?g)$/i.test(arch) ? chipVer(arch, tit, etiqueta, /\.(png|jpe?g)$/i.test(arch) ? 'FaImages' : icono) : chipBajar(arch, etiqueta); }
+  function chip(arch, tit, etiqueta, icono) { if (/^https?:/.test(arch)) return '<a class="chip" href="' + esc(arch) + '" target="_blank" rel="noopener">' + ico('FaExternalLinkAlt') + ' ' + esc(etiqueta) + '</a>'; return /\.(pdf|png|jpe?g)$/i.test(arch) ? chipVer(arch, tit, etiqueta, /\.(png|jpe?g)$/i.test(arch) ? 'FaImages' : icono) : chipBajar(arch, etiqueta); }
 
   var VISTAS = ['sesiones', 'lecturas', 'documentos', 'entregas'], hechas = {};
   // pestañas vacías fuera
   if (!C.lecturas.length) { $('#tabs [data-v=lecturas]').remove(); VISTAS.splice(VISTAS.indexOf('lecturas'), 1); }
   if (!C.entregas.length && !(C.ponencias || []).length) { $('#tabs [data-v=entregas]').remove(); VISTAS.splice(VISTAS.indexOf('entregas'), 1); }
-  if (MOD) $('#tabs [data-v=sesiones]').lastChild.textContent = ' Módulos';
+  $('#tabs [data-v=sesiones]').lastChild.textContent = ' ' + NOMBRES;
   var PINTA = { sesiones: pintarSesiones, lecturas: pintarLecturas, documentos: pintarDocs, entregas: pintarEntregas };
   function vista(v) {
     if (VISTAS.indexOf(v) < 0) v = 'sesiones';
@@ -92,7 +92,7 @@
         if (s.orientacion.doc) f.push(chipBajar(s.orientacion.doc, 'Word'));
       }
       s.extra.forEach(function (x) { f.push(chip(x[1], x[0], x[0], 'FaFileAlt')); });
-      var lec = s.lecturas.filter(function (k) { return LEC[k]; }).map(function (k) { var l = LEC[k]; titulos[l.archivo] = l.titulo; return '<li><button data-abrir="' + esc(l.archivo) + '" data-tit="' + esc(l.titulo) + '">' + esc(l.titulo) + '</button> <span>· ' + esc(l.autor.split(' · ')[0]) + '</span></li>'; }).join('');
+      var lec = s.lecturas.filter(function (k) { return LEC[k]; }).map(function (k) { var l = LEC[k]; titulos[l.archivo] = l.titulo; var au = l.autor ? ' <span>· ' + esc(l.autor.split(' · ')[0]) + '</span>' : ''; return /^https?:/.test(l.archivo) ? '<li><a href="' + esc(l.archivo) + '" target="_blank" rel="noopener">' + esc(l.titulo) + ' ↗</a>' + au + '</li>' : '<li><button data-abrir="' + esc(l.archivo) + '" data-tit="' + esc(l.titulo) + '">' + esc(l.titulo) + '</button>' + au + '</li>'; }).join('');
       var meta = (s.fecha ? '<span class="tag">' + esc(s.fecha) + '</span>' : '') + (s.evidencia ? '<span class="tag gold">' + esc(s.evidencia) + '</span>' : '');
       html += '<article class="ses" id="s' + s.n + '"><div class="ses-n">' + esc(s.etiqueta) + '</div><div>' +
         '<h3>' + esc(s.titulo) + '</h3>' + (meta ? '<div class="meta">' + meta + '</div>' : '') +
@@ -113,12 +113,12 @@
   }
 
   function pintarLecturas() {
-    $('#v-lecturas').innerHTML = '<p class="intro">Las ' + C.lecturas.length + ' lecturas del curso, en el orden de las ' + (MOD ? 'módulos' : 'sesiones') + '. Toca una para leerla aquí mismo; dentro del visor puedes descargarla.</p>' +
+    $('#v-lecturas').innerHTML = '<p class="intro">Las ' + C.lecturas.length + ' lecturas del curso, en el orden de ' + (MOD ? 'los módulos' : L0 === 'T' ? 'los temas' : 'las sesiones') + '. Toca una para leerla aquí mismo; dentro del visor puedes descargarla.</p>' +
       C.lecturas.map(function (l) {
         titulos[l.archivo] = l.titulo;
         return '<div class="lec"><div><b>' + esc(l.titulo) + '</b><span class="au">' + esc(l.autor) + '</span><div class="meta">' +
           l.sesiones.map(function (n) { return '<a class="tag" href="#s' + n + '" data-ses="' + n + '">' + NOMBRE + ' ' + n + '</a>'; }).join('') + (l.paginas ? '<span class="tag">' + l.paginas + ' págs.</span>' : '') + '</div></div>' +
-          '<div class="lec-a">' + chipVer(l.archivo, l.titulo, 'Leer', 'FaBookOpen') + chipBajar(l.archivo, 'PDF') + '</div></div>';
+          '<div class="lec-a">' + (/^https?:/.test(l.archivo) ? chip(l.archivo, l.titulo, 'Leer en la web', '') : chipVer(l.archivo, l.titulo, 'Leer', 'FaBookOpen') + chipBajar(l.archivo, 'PDF')) + '</div></div>';
       }).join('');
   }
 

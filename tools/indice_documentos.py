@@ -4,9 +4,12 @@ Lo usa Marginalia (politon.pe/marginalia) para mostrar y anotar los documentos s
 la web, este archivo se regenera (paso «Índice de documentos» de .github/workflows/publicar.yml), así que Marginalia
 siempre lee la versión al día. No necesita poppler ni LibreOffice: lee los catálogos que ya existen.
   · assets/derecho-datos.js  (cursos de Derecho: diapositivas, orientaciones, lecturas, documentos y entregas)
+  · assets/maestria-datos.js (Maestría en Estudios Parlamentarios y Electorales, mismo formato que Derecho)
+  · assets/sistemas-datos.js (Desarrollo de Sistemas de Información, Instituto Continental, mismo formato)
   · assets/curso-datos.js    (curso de contabilidad: materiales)
   · assets/ponencias.js      (PDF de respaldo de cada ponencia)
   · assets/aml-datos.js      (Asamblea Metropolitana de Lima: documentos, informes y archivos de sesiones)
+Espacios: Derecho, Maestría, Sistemas de Información, Contabilidad, Ponencias y Asamblea Metropolitana.
 Formato de cada documento: id (estable, sale de la ruta), espacio, curso, tipo, sesion, titulo, autor, paginas, url (relativa a la web),
 huella (cambia si cambia el contenido) y bytes.
 """
@@ -30,31 +33,38 @@ def huella(rel):
     return h.hexdigest()[:12]
 
 
-docs = []
+docs, vistas = [], set()
 def add(espacio, curso, tipo, titulo, rel, sesion=None, autor=None, paginas=None):
-    if not os.path.exists(os.path.join(R, rel)):
+    rel = os.path.normpath(rel).replace(os.sep, '/')
+    if rel in vistas or not os.path.exists(os.path.join(R, rel)):
         return
+    vistas.add(rel)
     docs.append({'id': hashlib.sha1(rel.encode()).hexdigest()[:12], 'espacio': espacio, 'curso': curso, 'tipo': tipo, 'sesion': sesion,
                  'titulo': titulo, 'autor': autor, 'paginas': paginas, 'url': rel, 'huella': huella(rel), 'bytes': os.path.getsize(os.path.join(R, rel))})
 
-# Derecho
-for c in cargar('derecho-datos.js', 'window.DERECHO')['cursos']:
-    base = 'derecho/' + c['ruta'] + 'materiales/'
+# Derecho, Maestría y Sistemas (mismo motor: tools/espacios.py)
+ESPACIOS = [('Derecho', 'derecho', 'derecho-datos.js', 'window.DERECHO'), ('Maestría', 'maestria', 'maestria-datos.js', 'window.ESPACIO'),
+            ('Sistemas de Información', 'sistemas', 'sistemas-datos.js', 'window.ESPACIO')]
+for ESP, CARP, JS, VAR in ESPACIOS:
+  if not os.path.exists(os.path.join(R, 'assets', JS)):
+    continue
+  for c in cargar(JS, VAR)['cursos']:
+    base = CARP + '/' + c['ruta'] + 'materiales/'
     for s in c['sesiones']:
         if s['diapositivas']:
-            add('Derecho', c['curso'], 'diapositivas', s['titulo'], base + s['diapositivas'], s['etiqueta'], paginas=s.get('paginasDiap'))
+            add(ESP, c['curso'], 'diapositivas', s['titulo'], base + s['diapositivas'], s['etiqueta'], paginas=s.get('paginasDiap'))
         if s['orientacion'] and s['orientacion']['pdf']:
-            add('Derecho', c['curso'], 'orientacion', 'Orientación · ' + s['titulo'], base + s['orientacion']['pdf'], s['etiqueta'])
+            add(ESP, c['curso'], 'orientacion', 'Orientación · ' + s['titulo'], base + s['orientacion']['pdf'], s['etiqueta'])
         for e, f in s['extra']:
             if f.endswith('.pdf'):
-                add('Derecho', c['curso'], 'material', e + ' · ' + s['titulo'], base + f, s['etiqueta'])
+                add(ESP, c['curso'], 'material', e + ' · ' + s['titulo'], base + f, s['etiqueta'])
     for l in c['lecturas']:
-        add('Derecho', c['curso'], 'lectura', l['titulo'], base + l['archivo'], ','.join(str(n) for n in l['sesiones']) or None, l['autor'], l['paginas'])
+        add(ESP, c['curso'], 'lectura', l['titulo'], base + l['archivo'], ','.join(str(n) for n in l['sesiones']) or None, l['autor'], l['paginas'])
     for grupo, tipo in ((c['documentos'], 'documento'), (c['entregas'], 'entrega')):
         for d in grupo:
             for e, f in d['archivos']:
                 if f.endswith('.pdf'):
-                    add('Derecho', c['curso'], tipo, d['titulo'] + ('' if e == 'PDF' else ' · ' + e), base + f)
+                    add(ESP, c['curso'], tipo, d['titulo'] + ('' if e == 'PDF' else ' · ' + e), base + f)
 
 # Contabilidad (curso CERTUS)
 try:
