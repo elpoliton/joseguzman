@@ -6,15 +6,10 @@ Reglas: las diapositivas se publican SOLO en PDF (los PowerPoint pesan mucho); u
 (mismo nombre) para el visor. Para sumar algo: copia el archivo a materiales/ y agrégalo abajo, en el curso que toque.
 Las páginas de cada PDF se cuentan solas (pdfinfo) y el «logro» de la sesión se lee de la diapositiva si la trae.
 """
-import os, re, json, subprocess
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from espacios import S, generar  # motor común (tools/espacios.py)
 
-RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-
-
-def S(n, titulo, evidencia='', fecha='', unidad=1, diap=None, ori=None, lec=(), extra=(), detalle='', etiqueta=None):
-    """Una sesión. diap: PDF de diapositivas · ori: base del archivo de orientación (sin extensión)
-    · lec: ids de lecturas · extra: [[etiqueta, archivo], …] (guías, manuales…) · detalle: temas."""
-    return dict(n=n, titulo=titulo, evidencia=evidencia, fecha=fecha, unidad=unidad, diap=diap, ori=ori, lec=list(lec), extra=[list(x) for x in extra], detalle=detalle, etiqueta=etiqueta)
 
 
 # ======================================================================== CURSOS
@@ -213,62 +208,10 @@ CURSOS.append(dict(
     entregas=[],
 ))
 
-# ======================================================================== generación
-def ruta_mat(c, f):
-    return os.path.join(RAIZ, 'derecho', c['ruta'], 'materiales', f)
-
-
-def existe(c, f):
-    return bool(f) and os.path.exists(ruta_mat(c, f))
-
-
-def paginas(c, f):
-    try:
-        out = subprocess.run(['pdfinfo', ruta_mat(c, f)], capture_output=True, text=True).stdout
-        return int(re.search(r'Pages:\s+(\d+)', out).group(1))
-    except Exception:
-        return None
-
-
-def logro(c, pdf):
-    if not existe(c, pdf):
-        return ''
-    t = subprocess.run(['pdftotext', '-f', '1', '-l', '4', ruta_mat(c, pdf), '-'], capture_output=True, text=True).stdout
-    t = re.sub(r'\s+', ' ', t)
-    m = re.search(r'LOGRO DE LA SESI[OÓ]N\s*(.+?)\s*(IMPORTANCIA DE LA|AGENDA|$)', t)
-    return m.group(1).strip()[:600] if m else ''
-
-
-faltan = []
-salida = []
+# ======================================================================== generación (motor común: tools/espacios.py)
 for c in CURSOS:
-    def ver(f):
-        if f and not existe(c, f):
-            faltan.append(c['id'] + '/' + f)
-        return f if existe(c, f) else None
-    ses = []
-    for s in c['sesiones']:
-        ori = None
-        if s['ori']:
-            pdf, doc = ver(s['ori'] + '.pdf'), next((s['ori'] + e for e in ('.docx', '.doc') if existe(c, s['ori'] + e)), None)
-            ori = {'pdf': pdf, 'doc': doc} if (pdf or doc) else None
-        d = ver(s['diap'])
-        ses.append({'n': s['n'], 'etiqueta': (c.get('etiqueta') or 'S') + str(s['n']), 'titulo': s['titulo'], 'evidencia': s['evidencia'], 'fecha': s['fecha'], 'unidad': s['unidad'],
-                    'logro': logro(c, d), 'detalle': s['detalle'], 'diapositivas': d, 'paginasDiap': paginas(c, d) if d else None, 'orientacion': ori,
-                    'lecturas': s['lec'], 'extra': [[e, f] for e, f in s['extra'] if ver(f)]})
-    lec = [{'id': i, 'titulo': t, 'autor': a, 'archivo': f, 'paginas': paginas(c, f), 'sesiones': [s['n'] for s in c['sesiones'] if i in s['lec']]} for i, t, a, f in c['lecturas'] if ver(f)]
-    def grupo(lista):
-        return [{'titulo': t, 'desc': d, 'archivos': [[e, f] for e, f in a if ver(f)]} for t, d, a in lista]
-    sal = {k: c.get(k) for k in ('id', 'ruta', 'grupo', 'curso', 'ciclo', 'creditos', 'horas', 'modalidad', 'sumilla', 'unidades', 'resumen')}
-    sal.update({'institucion': 'Universidad César Vallejo', 'programa': 'Programa de Derecho' if c['grupo'] == 'Derecho' else 'Centro de Información (curso general)', 'semestre': '202602',
-                'ponencias': c.get('ponencias', []), 'sesiones': ses, 'lecturas': lec, 'documentos': grupo(c['documentos']), 'entregas': grupo(c['entregas'])})
-    salida.append(sal)
-
-if faltan:
-    print('! faltan en materiales/:', ', '.join(faltan))
-with open(os.path.join(RAIZ, 'assets', 'derecho-datos.js'), 'w', encoding='utf-8') as f:
-    f.write('/* derecho-datos.js — generado por tools/derecho_datos.py (no editar a mano) */\nwindow.DERECHO = ')
-    f.write(json.dumps({'cursos': salida}, ensure_ascii=False, separators=(',', ':')))
-    f.write(';\n')
+    c.setdefault('programa', 'Programa de Derecho' if c['grupo'] == 'Derecho' else 'Centro de Información (curso general)')
+    c.setdefault('crumb', 'Universidad César Vallejo · ciclo ' + str(c.get('ciclo')))
+generar('derecho', 'DERECHO', 'derecho-datos.js', CURSOS, base={'institucion': 'Universidad César Vallejo', 'semestre': '202602'},
+        extra_global={'espacio': 'Derecho', 'ponenciasCategoria': 'Derecho', 'grupos': {'Derecho': 'Cursos de Derecho'}})
 # El índice de todos los documentos de la web (para Marginalia) lo arma tools/indice_documentos.py en cada publicación.
-print('OK:', ' · '.join('%s: %d sesiones, %d lecturas' % (c['id'], len(c['sesiones']), len(c['lecturas'])) for c in salida))

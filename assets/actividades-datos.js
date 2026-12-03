@@ -46,6 +46,13 @@ window.ACTIVIDADES = [
     certificados: ['fiiu11-tallerista'], instagram: ['Devuj1PkdNB']
   },
   {
+    id: 'premio-lider-politico-juvenil-2025', inicio: '2025-05-29', tipo: 'Logro', rol: 'Reconocido',
+    titulo: 'Diploma de Honor «Líder Político Juvenil» · Premios Líder Perú 2025',
+    lugar: 'Lima', organiza: 'Premios Líder Perú',
+    resumen: 'Recibí el Diploma de Honor, el trofeo y la medalla como Líder Político Juvenil, en mi calidad de Secretario Nacional de Juventudes del Partido Político PROGRESEMOS.',
+    media: { fotos: ['premio.jpg'] }
+  },
+  {
     id: 'asamblea-metropolitana-lima', inicio: '2024-11-30', fin: '2026-11-29', tipo: 'Representación', rol: 'Representante acreditado de la sociedad civil',
     titulo: 'Asamblea Metropolitana de Lima (2024 – 2026)', lugar: 'Municipalidad Metropolitana de Lima',
     resumen: 'Segundo periodo como representante de la sociedad civil ante el órgano consultivo y de concertación de Lima Metropolitana.',

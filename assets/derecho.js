@@ -1,8 +1,9 @@
-/* derecho.js — /derecho/ (espacio) y /derecho/<curso>/ (sesiones, lecturas, documentos y entregas).
-   Datos en assets/derecho-datos.js (generado por tools/derecho_datos.py). Visor de PDF con PDF.js local, como el curso de contabilidad. */
+/* derecho.js — motor de los espacios de cursos: /derecho/, /maestria/ y /sistemas/ (portada del espacio y página de cada curso:
+   sesiones, lecturas, documentos y entregas). Datos en assets/<espacio>-datos.js (window.DERECHO o window.ESPACIO), generados por
+   tools/<espacio>_datos.py con el motor común tools/espacios.py. Visor de PDF con PDF.js local, como el curso de contabilidad. */
 (function () {
   'use strict';
-  var D = window.DERECHO; if (!D) return;
+  var D = window.ESPACIO || window.DERECHO; if (!D) return;
   var ROOT = document.body.getAttribute('data-root') || '../';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -20,15 +21,15 @@
   if (hub) {
     var grupos = [];
     D.cursos.forEach(function (c) { if (grupos.indexOf(c.grupo) < 0) grupos.push(c.grupo); });
-    var pon = (window.PONENCIAS || []).filter(function (p) { return p.categoria === 'Derecho' && !p.oculto; });
+    var pon = D.ponenciasCategoria ? (window.PONENCIAS || []).filter(function (p) { return p.categoria === D.ponenciasCategoria && !p.oculto; }) : [];
     hub.innerHTML = grupos.map(function (g) {
-      return '<h2 class="h-sec">' + (g === 'Derecho' ? 'Cursos de Derecho' : esc(g)) + '</h2><div class="cursos">' + D.cursos.filter(function (c) { return c.grupo === g; }).map(function (c) {
-        return '<a class="ccard" href="' + esc(c.ruta) + '"><div class="crumb">' + esc(c.institucion) + ' · ciclo ' + esc(c.ciclo) + '</div><h3>' + esc(c.curso) + '</h3><p>' + esc(c.resumen) + '</p>' +
+      return '<h2 class="h-sec">' + esc((D.grupos && D.grupos[g]) || g) + '</h2><div class="cursos">' + D.cursos.filter(function (c) { return c.grupo === g; }).map(function (c) {
+        return '<a class="ccard" href="' + esc(c.ruta) + '"><div class="crumb">' + esc(c.crumb || c.institucion) + '</div><h3>' + esc(c.curso) + '</h3><p>' + esc(c.resumen) + '</p>' +
           '<div class="meta"><span class="tag">' + c.sesiones.length + (c.sesiones[0] && c.sesiones[0].etiqueta[0] === 'M' ? ' módulos' : ' sesiones') + '</span>' + (c.lecturas.length ? '<span class="tag">' + c.lecturas.length + ' lecturas</span>' : '') +
           (c.entregas.length ? '<span class="tag gold">' + c.entregas.length + (c.entregas.length === 1 ? ' entrega mía' : ' entregas mías') + '</span>' : '') + '</div>' +
           '<span class="ir">Entrar al curso ' + ico('FaChevronRight') + '</span></a>';
       }).join('') + '</div>';
-    }).join('') + (pon.length ? '<h2 class="h-sec">Mis ponencias de Derecho</h2><p class="intro">Siguen en <a href="' + esc(ROOT) + 'ponencias/">Ponencias</a>, listas para exponer; aquí tienes el acceso directo.</p><div class="cursos">' + pon.map(tarjetaPonencia).join('') + '</div>' : '');
+    }).join('') + (pon.length ? '<h2 class="h-sec">Mis ponencias de ' + esc(D.espacio) + '</h2><p class="intro">Siguen en <a href="' + esc(ROOT) + 'ponencias/">Ponencias</a>, listas para exponer; aquí tienes el acceso directo.</p><div class="cursos">' + pon.map(tarjetaPonencia).join('') + '</div>' : '');
     if (window.pintarIconos) pintarIconos();
     return;
   }
@@ -57,8 +58,24 @@
     $$('#tabs [data-v]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === v)); });
     ['sesiones', 'lecturas', 'documentos', 'entregas'].forEach(function (x) { $('#v-' + x).hidden = x !== v; });
     if (!hechas[v]) { PINTA[v](); hechas[v] = 1; if (window.pintarIconos) pintarIconos($('#v-' + v)); }
+    if (window.__filtrarCurso) window.__filtrarCurso();
     try { history.replaceState(null, '', '#' + v); } catch (e) { }
   }
+  // buscador: filtra sesiones, lecturas y documentos de la pestaña abierta
+  (function () {
+    var caja = document.createElement('label'); caja.className = 'search mini noprint'; caja.innerHTML = ico('FaSearch') + '<input type="search" id="buscaCurso" placeholder="Buscar en el curso: tema, lectura, autor…" aria-label="Buscar en el curso">';
+    $('#tabs').insertAdjacentElement('afterend', caja);
+    var sinRes = document.createElement('p'); sinRes.className = 'empty'; sinRes.hidden = true; sinRes.textContent = 'Nada coincide con lo que buscas en esta pestaña.'; caja.insertAdjacentElement('afterend', sinRes);
+    function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    window.__filtrarCurso = function () {
+      var q = norm($('#buscaCurso').value.trim()), vis = $$('.view').filter(function (v) { return !v.hidden; })[0], n = 0, tot = 0;
+      if (!vis) return;
+      $$('.ses, .lec, .mat, .ccard', vis).forEach(function (el) { tot++; var ok = !q || norm(el.textContent).indexOf(q) >= 0; el.hidden = !ok; if (ok) n++; });
+      $$('.uni', vis).forEach(function (h) { var x = h.nextElementSibling, alguno = false; while (x && !x.classList.contains('uni')) { if (!x.hidden) alguno = true; x = x.nextElementSibling; } h.hidden = !alguno; });
+      sinRes.hidden = !(tot && !n);
+    };
+    $('#buscaCurso').addEventListener('input', window.__filtrarCurso);
+  })();
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) { vista(b.getAttribute('data-v')); window.scrollTo({ top: 0 }); } });
 
   function pintarSesiones() {
@@ -67,6 +84,7 @@
       if (varias && s.unidad !== u) { u = s.unidad; html += '<h2 class="uni">Unidad ' + u + '<small>' + esc(C.unidades[u - 1]) + '</small></h2>'; }
       var f = [];
       if (s.diapositivas) f.push(chipVer(s.diapositivas, NOMBRE + ' ' + s.n + ' · ' + s.titulo, s.diapositivas === diapAnt ? 'Diapositivas (las mismas de la anterior)' : 'Diapositivas', 'FaDesktop'));
+      (s.masDiap || []).forEach(function (x, i) { f.push(chipVer(x[0], NOMBRE + ' ' + s.n + ' · ' + s.titulo + ' (' + (i + 2) + ')', 'Diapositivas ' + (i + 2), 'FaDesktop')); });
       diapAnt = s.diapositivas;
       if (s.orientacion) {
         var et = /diseno/.test(s.orientacion.pdf || s.orientacion.doc || '') ? 'Diseño de la sesión' : 'Orientación';
@@ -83,11 +101,14 @@
         (lec ? '<ul class="ses-l">' + lec + '</ul>' : '') + '</div></article>';
     });
     var dat = '<dt>Institución</dt><dd>' + esc(C.institucion) + '</dd><dt>Programa</dt><dd>' + esc(C.programa) + '</dd>' +
-      '<dt>Semestre</dt><dd>' + esc(C.semestre) + ' · ciclo ' + esc(C.ciclo) + '</dd><dt>Modalidad</dt><dd>' + esc(C.modalidad) + (C.creditos ? ' · ' + String(C.creditos).replace('.', ',') + ' créditos' : '') + (C.horas ? ' · ' + C.horas + ' h' : '') + '</dd>' +
+      (C.semestre ? '<dt>Semestre</dt><dd>' + esc(C.semestre) + (C.ciclo ? ' · ciclo ' + esc(C.ciclo) : '') + '</dd>' : '') + (C.docente ? '<dt>Docente</dt><dd>' + esc(C.docente) + '</dd>' : '') +
+      (C.modalidad ? '<dt>Modalidad</dt><dd>' + esc(C.modalidad) + (C.creditos ? ' · ' + String(C.creditos).replace('.', ',') + ' créditos' : '') + (C.horas ? ' · ' + C.horas + ' h' : '') + '</dd>' : '') +
       (varias ? '<dt>Unidades</dt><dd>' + C.unidades.map(function (x, i) { return (i + 1) + '. ' + esc(x); }).join('<br>') + '</dd>' : '');
     $('#v-sesiones').innerHTML = '<div class="ruta-grid"><div>' + html + '</div><aside class="side">' +
       '<div class="box"><h3>' + ico('FaUniversity') + ' Datos del curso</h3><dl class="dl">' + dat + '</dl></div>' +
-      '<div class="box"><h3>' + ico('FaBalanceScale') + ' De qué trata</h3><p class="tiny" style="font-size:14.5px;line-height:1.5;margin:0">' + esc(C.sumilla) + '</p></div>' +
+      (C.sumilla ? '<div class="box"><h3>' + ico('FaBookOpen') + ' De qué trata</h3><p class="tiny" style="font-size:14.5px;line-height:1.5;margin:0">' + esc(C.sumilla) + '</p></div>' : '') +
+      (C.enlaces && C.enlaces.length ? '<div class="box"><h3>' + ico('FaLink') + ' Enlaces del curso</h3><ul class="enl">' + C.enlaces.map(function (e) { return '<li><a href="' + esc(e[1]) + '" target="_blank" rel="noopener">' + esc(e[0]) + '</a>' + (e[2] ? '<span>' + esc(e[2]) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>' : '') +
+      (C.nota ? '<p class="nota-c">' + esc(C.nota) + '</p>' : '') +
       '</aside></div>';
   }
 

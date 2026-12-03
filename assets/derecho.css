@@ -52,3 +52,13 @@
 .ses .tag, .lec .tag { white-space: normal; }
 .lec-a .chip { align-items: center; gap: 6px; }
 .lec-a .chip .ico svg { width: 12px; height: 12px; }
+
+/* buscador del curso, enlaces y nota (motor común de Derecho, Maestría y Sistemas) */
+.search.mini { height: 48px; border-radius: 12px; margin: 4px 0 18px; padding: 0 14px; max-width: 640px; }
+.search.mini input { font-size: 16px; }
+.search.mini .ico { font-size: 16px; }
+.enl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.enl a { color: var(--navy); font-weight: 700; }
+.enl span { display: block; color: var(--muted); font-size: 13.5px; }
+.nota-c { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 4px 2px 0; }
+.ses[hidden], .lec[hidden], .mat[hidden], .ccard[hidden], .uni[hidden] { display: none; }

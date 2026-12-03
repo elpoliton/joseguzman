@@ -137,3 +137,34 @@ footer.foot .redes { display: flex; flex-wrap: wrap; gap: 10px 22px; } footer.fo
 .cursos b a { color: var(--navy); text-decoration: none; } .cursos b a:hover { text-decoration: underline; }
 .cursos b a[target]::after { content: ' ↗'; color: var(--mag); font-weight: 400; }
 .medios { grid-template-columns: 1fr; }
+
+/* accesos rápidos bajo la portada */
+.accesos { background: #0b1730; border-top: 1px solid rgba(255,255,255,.08); }
+.accesos .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.accesos a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 18px 16px; color: #fff; text-decoration: none; border-left: 1px solid rgba(255,255,255,.08); transition: background .15s; }
+.accesos a:last-child { border-right: 1px solid rgba(255,255,255,.08); }
+.accesos a:hover { background: rgba(255,255,255,.06); }
+.accesos .ico { grid-row: span 2; font-size: 24px; color: var(--gold); }
+.accesos b { font-size: 16px; line-height: 1.2; }
+.accesos span { font-size: 13px; color: #aab6cf; line-height: 1.35; }
+@media (max-width: 900px) { .accesos .wrap { grid-template-columns: 1fr 1fr; padding: 0; } .accesos a { border-bottom: 1px solid rgba(255,255,255,.08); } }
+@media (max-width: 420px) { .accesos a { grid-template-columns: 1fr; padding: 14px 14px; } .accesos .ico { grid-row: auto; font-size: 20px; margin-bottom: 4px; } .accesos span { display: none; } }
+
+/* formación: tarjetas con enlace */
+.forma a.tile { text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.forma a.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(15,30,61,.1); border-color: #c7d0e0; }
+.forma .tile h3 { font-size: 18.5px; }
+.forma .tile p { font-size: 14.5px; }
+
+/* galería con huecos rellenos */
+.gal { grid-auto-flow: dense; }
+
+/* fotos para prensa */
+.prensa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 900px) { .prensa { grid-template-columns: 1fr 1fr; } }
+.prensa figure { margin: 0; background: var(--soft); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.prensa img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; display: block; background: #eef1f7; }
+.prensa figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; flex-wrap: wrap; }
+.prensa figcaption b { color: var(--navy); font-size: 14.5px; }
+.chip-d { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--navy); text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; }
+.chip-d:hover { border-color: var(--navy); }
