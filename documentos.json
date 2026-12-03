@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
- "generado": "2026-12-02",
- "total": 215,
+ "generado": "2026-12-03",
+ "total": 216,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -2784,6 +2784,19 @@
    "url": "aml/documentos/proyecto-ordenanza-calendario-unico-participacion-v1.pdf",
    "huella": "a89bd9a40b4c",
    "bytes": 198020
+  },
+  {
+   "id": "11cd6cc6e7d1",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Guías ciudadanas",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Guía ciudadana · Pide información pública y defiende tu derecho: de la solicitud al Tribunal de Transparencia y al Poder Judicial (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/guia-acceso-informacion-publica-v1.pdf",
+   "huella": "b0cd544cc6e6",
+   "bytes": 107230
   },
   {
    "id": "8cba49267c44",
