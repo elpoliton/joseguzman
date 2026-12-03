@@ -434,7 +434,7 @@ function vPorQue() {
     <div class="section-head"><p class="eyebrow">Fundamento</p><h2>Por qué existe esta plataforma</h2><p>Es una propuesta de solución derivada de la tesis «Percepción de los estudiantes sobre la rendición de cuentas de las autoridades universitarias de la Facultad de Derecho y Ciencia Política de la UNMSM, Perú, 2024».</p></div>
     <blockquote>«En la Facultad, la rendición de cuentas existe en lo formal, pero no se vive como un proceso sistemático, dialógico y verificable.»</blockquote>
     <div class="panel map">${rows.map(r => `<div class="row"><div style="display:grid;gap:4px"><span class="dimname">${r[0]} · Hallazgo</span><p>${r[1]}</p></div><span class="arrow" aria-hidden="true">→</span><div style="display:grid;gap:4px"><span class="dimname">Respuesta de la plataforma</span><p><b>${r[2]}</b></p></div></div>`).join('')}</div>
-    <p class="muted" style="font-size:.88rem;max-width:72ch">Método de la tesis: enfoque cualitativo, diseño fenomenológico-hermenéutico, 10 entrevistas semiestructuradas a estudiantes con cargo de representación y análisis de 5 documentos institucionales. Autor: José Manuel Guzmán Valverde.</p>
+    <p class="muted" style="font-size:.88rem;max-width:72ch">Método de la tesis: enfoque cualitativo, diseño fenomenológico-hermenéutico, 10 entrevistas semiestructuradas a estudiantes con cargo de representación y análisis de 5 documentos institucionales. Autor: Jose Manuel Guzmán Valverde.</p>
   </section>`;
 }
 

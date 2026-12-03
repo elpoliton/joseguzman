@@ -165,10 +165,10 @@ def main(meta_path):
         'ruta': ruta, 'pdf': ruta + 'media/' + pdf_name, 'portada': ruta + 'diapos/01.jpg' + ver(os.path.join(diap, '01.jpg')), 'oculto': bool(meta.get('oculto', False)), 'origen': 'pptx',
     }
     U = 'https://politon.pe/joseguzman/ponencias/' + ruta
-    titulo_pag = f'{ficha["titulo"]} | José Manuel Guzmán Valverde'
-    desc = ficha['resumen'] or f'{ficha["titulo"]}: ponencia de José Manuel Guzmán Valverde ({ficha["categoria"]} · {ficha["subcategoria"]}).'
+    titulo_pag = f'{ficha["titulo"]} | Jose Manuel Guzmán Valverde'
+    desc = ficha['resumen'] or f'{ficha["titulo"]}: ponencia de Jose Manuel Guzmán Valverde ({ficha["categoria"]} · {ficha["subcategoria"]}).'
     ld = {'@context': 'https://schema.org', '@type': 'PresentationDigitalDocument', 'name': ficha['titulo'], 'about': ficha['etiquetas'], 'inLanguage': 'es-PE',
-          'url': U, 'dateCreated': fecha, 'author': {'@type': 'Person', '@id': 'https://politon.pe/joseguzman/#persona', 'name': 'José Manuel Guzmán Valverde', 'url': 'https://politon.pe/joseguzman/'},
+          'url': U, 'dateCreated': fecha, 'author': {'@type': 'Person', '@id': 'https://politon.pe/joseguzman/#persona', 'name': 'Jose Manuel Guzmán Valverde', 'url': 'https://politon.pe/joseguzman/'},
           'encoding': {'@type': 'MediaObject', 'contentUrl': U + 'media/' + pdf_name, 'encodingFormat': 'application/pdf'}}
     base = '../../../'
     off = ','.join([base + 'assets/base.css', base + 'assets/deck.css', base + 'assets/deck.js', base + 'assets/icons.js'] + offline)
@@ -180,7 +180,7 @@ def main(meta_path):
 <title>{E(titulo_pag)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{U}">
-<meta name="author" content="José Manuel Guzmán Valverde">
+<meta name="author" content="Jose Manuel Guzmán Valverde">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_PE">
 <meta property="og:url" content="{U}">
@@ -197,7 +197,7 @@ def main(meta_path):
 <link rel="stylesheet" href="{base}assets/deck.css">
 </head>
 <body class="deck-page" data-root="{base}" data-offline="{E(off)}">
-<h1 class="sr">{E(ficha["titulo"])} — José Manuel Guzmán Valverde</h1>
+<h1 class="sr">{E(ficha["titulo"])} — Jose Manuel Guzmán Valverde</h1>
 <div class="viewport"><div class="stage">
 {chr(10).join(secciones)}
 </div></div>

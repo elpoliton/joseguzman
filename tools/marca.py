@@ -62,7 +62,7 @@ else:
     ic = None; maxw = W - 160
 dr.text((left, 92), 'POLITÓLOGO · FUNDADOR DE POLITON', font=F7(26), fill=GOLD)
 y = 140
-for line in ['José Manuel', 'Guzmán Valverde']:
+for line in ['Jose Manuel', 'Guzmán Valverde']:
     s = 86
     while dr.textlength(line, font=F9(s)) > maxw and s > 50: s -= 2
     dr.text((left, y), line, font=F9(s), fill='white'); y += int(s * 1.08)
