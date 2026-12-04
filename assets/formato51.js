@@ -78,6 +78,7 @@
       '<div class="f5-bot"><button class="btn navy sm" id="f5AddA">+ Agregar asiento</button><span class="tiny">Escribe el código y elige la cuenta: la denominación se completa sola (puedes cambiarla). Se guarda solo.</span></div>';
     ['nombre', 'periodo', 'ruc', 'empresa'].forEach(function (k) { $('#f5' + k).value = l[k] || ''; });
     $('#f5desc').value = l.enunciado || ''; altoDesc();
+    pintarNotas(l);
     totales();
   }
   function totales() {
@@ -172,6 +173,15 @@
   });
   // descripción del libro: el enunciado o caso (sale arriba del libro en el Excel y en el PDF)
   function altoDesc() { var t = $('#f5desc'); t.style.height = 'auto'; t.style.height = Math.max(64, t.scrollHeight + 2) + 'px'; }
+  // notas personales del libro (no salen en el Excel; en el PDF solo si se marca)
+  function altoNotas() { var t = $('#f5notas'); t.style.height = 'auto'; t.style.height = Math.max(110, t.scrollHeight + 2) + 'px'; }
+  function pintarNotas(l) {
+    var n = l.notas || ''; $('#f5notas').value = n; $('#f5notasPdf').checked = !!l.notasPdf;
+    $('#f5NotasMarca').textContent = n.trim() ? '●' : ''; if (n.trim()) $('#f5NotasBox').open = true; altoNotas();
+  }
+  $('#f5notas').addEventListener('input', function () { var l = actual(); if (!l) return; l.notas = this.value; $('#f5NotasMarca').textContent = this.value.trim() ? '●' : ''; altoNotas(); guardar(); });
+  $('#f5notasPdf').addEventListener('change', function () { var l = actual(); if (!l) return; l.notasPdf = this.checked; guardar(); });
+  $('#f5NotasBox').addEventListener('toggle', altoNotas);
   $('#f5desc').addEventListener('input', function () { var l = actual(); if (!l) return; l.enunciado = this.value; altoDesc(); guardar(); });
   ['nombre', 'periodo', 'ruc', 'empresa'].forEach(function (k) {
     $('#f5' + k).addEventListener('input', function () { var l = actual(); if (!l) return; l[k] = this.value; guardar(); if (k === 'nombre') { var o = $('#f5Sel').selectedOptions[0]; if (o) o.textContent = this.value || 'Sin nombre'; } });
@@ -323,7 +333,8 @@
     $('#f5Print').innerHTML = '<section class="libro"><div class="lb-cab"><h3>Libro diario <small>Formato 5.1</small></h3>' + (cab.length ? '<dl>' + cab.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>' +
       (l.enunciado ? '<p class="lb-enun" style="white-space:pre-line">' + esc(l.enunciado) + '</p>' : '') +
       '<table class="diario f5p"><thead><tr><th class="c">N.°</th><th class="c">Fecha</th><th>Glosa</th><th class="c">Cód. libro</th><th class="c">Correl.</th><th>Doc. sustentatorio</th><th>Cuenta</th><th>Denominación</th><th class="n">Debe</th><th class="n">Haber</th></tr></thead><tbody>' + rows +
-      '</tbody><tfoot><tr class="tt"><td colspan="8" class="r">Totales</td><td class="n">' + fmt(D) + '</td><td class="n">' + fmt(H) + '</td></tr></tfoot></table></section>';
+      '</tbody><tfoot><tr class="tt"><td colspan="8" class="r">Totales</td><td class="n">' + fmt(D) + '</td><td class="n">' + fmt(H) + '</td></tr></tfoot></table>' +
+      (l.notasPdf && (l.notas || '').trim() ? '<div class="lb-notas"><h4>Notas</h4><p style="white-space:pre-line">' + esc(l.notas.trim()) + '</p></div>' : '') + '</section>';
     var t0 = document.title; document.title = nombreArchivo(l, 'pdf').replace(/\.pdf$/, '');
     document.body.classList.add('imp-f5');
     var fin = function () { document.body.classList.remove('imp-f5'); document.title = t0; window.removeEventListener('afterprint', fin); };

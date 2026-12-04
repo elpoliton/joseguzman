@@ -474,3 +474,13 @@ button.e-tema:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 table.cmp-sal { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .cmp-sal th, .cmp-sal td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .cmp-sal .n { text-align: right; white-space: nowrap; } .cmp-sal tr.x { background: #fff4e0; } .cmp-sal tr.x td:last-child { color: #8a1c22; font-weight: 800; }
+
+/* Mi Formato 5.1: notas del libro */
+.f5-notas { margin: 14px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: #fffbef; padding: 10px 14px; }
+.f5-notas summary { cursor: pointer; font-weight: 800; color: var(--navy); }
+.f5-notas summary span { color: var(--gold-dk, #8a5f00); margin-left: 4px; }
+.f5-notas textarea { width: 100%; box-sizing: border-box; margin-top: 10px; resize: vertical; min-height: 110px; font: inherit; font-size: 14px; line-height: 1.5; }
+.f5-notas-pdf { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.lb-notas { margin-top: 14px; border-top: 1px solid #ccc; padding-top: 8px; font-size: 11px; }
+.lb-notas h4 { margin: 0 0 4px; font-size: 12px; }
+.lb-notas p { margin: 0; }

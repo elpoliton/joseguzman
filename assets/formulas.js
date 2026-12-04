@@ -20,7 +20,8 @@
     ['Mercaderías', 'Utilidad bruta', 'Utilidad bruta = Ventas netas − Costo de ventas', ['Ventas netas', 'Costo de ventas'], function (v) { return v[0] - v[1]; }, 'Ventas sin IGV.'],
 
     ['Elemento 8', 'Margen comercial (80)', 'Margen = Ventas − Compras ± Variación (61)', ['Ventas (70)', 'Compras (60)', 'Variación 61 (deudora +, acreedora −)'], function (v) { return v[0] - v[1] - v[2]; }, 'Saldo acreedor de la 61 suma al margen; saldo deudor resta.'],
-    ['Elemento 8', 'Valor agregado (82)', 'Valor agregado = Margen + Producción − Servicios de terceros (63)', ['Margen comercial (80)', 'Producción del ejercicio (81)', 'Servicios de terceros (63)'], function (v) { return v[0] + v[1] - v[2]; }, 'En una empresa comercial la producción (81) es 0.'],
+    ['Elemento 8', 'Valor agregado (empresa comercial)', 'Valor agregado = Margen comercial − Gastos por servicios (63)', ['Margen comercial (80)', 'Servicios prestados por terceros (63)'], function (v) { return v[0] - v[1]; }, 'En una empresa comercial no hay producción (81): el valor agregado es lo que queda del margen después de pagar los servicios de terceros.'],
+    ['Elemento 8', 'Valor agregado con producción (82)', 'Valor agregado = Margen + Producción − Servicios de terceros (63)', ['Margen comercial (80)', 'Producción del ejercicio (81)', 'Servicios de terceros (63)'], function (v) { return v[0] + v[1] - v[2]; }, 'En una empresa comercial la producción (81) es 0.'],
     ['Elemento 8', 'Excedente bruto de explotación (83)', 'EBE = Valor agregado − Personal (62) − Tributos (64)', ['Valor agregado (82)', 'Gastos de personal (62)', 'Tributos (64)'], function (v) { return v[0] - v[1] - v[2]; }, ''],
     ['Elemento 8', 'Resultado de explotación (84)', 'R. explotación = EBE − Otros gastos (65) − Provisiones (68) + Otros ingresos (75)', ['Excedente bruto (83)', 'Otros gastos de gestión (65)', 'Provisiones (68)', 'Otros ingresos de gestión (75)'], function (v) { return v[0] - v[1] - v[2] + v[3]; }, ''],
     ['Elemento 8', 'Resultado antes de impuestos (85)', 'RAI = R. explotación − Gastos financieros (67) + Ingresos financieros (77)', ['Resultado de explotación (84)', 'Gastos financieros (67)', 'Ingresos financieros (77)'], function (v) { return v[0] - v[1] + v[2]; }, ''],
@@ -41,9 +42,43 @@
     ['Activo fijo', 'Depreciación por porcentaje', 'Depreciación = Costo × Tasa', ['Costo del activo', 'Tasa anual (%)'], function (v) { return v[0] * v[1] / 100; }, 'Tasas tributarias máximas: edificios 5 %, equipos de cómputo 25 %, vehículos 20 %, maquinaria 10 %.'],
 
     ['Financiero', 'Interés simple', 'Interés = Capital × Tasa × Tiempo', ['Capital', 'Tasa por periodo (%)', 'Número de periodos'], function (v) { return v[0] * v[1] / 100 * v[2]; }, 'Gasto financiero (67) o ingreso financiero (77).'],
-    ['Financiero', 'Conversión de moneda extranjera', 'Soles = Dólares × Tipo de cambio', ['Monto en US$', 'Tipo de cambio'], function (v) { return v[0] * v[1]; }, 'Compras: TC venta SUNAT. Ventas: TC compra. Diferencia: 676 (pérdida) o 776 (ganancia).']
+    ['Financiero', 'Conversión de moneda extranjera', 'Soles = Dólares × Tipo de cambio', ['Monto en US$', 'Tipo de cambio'], function (v) { return v[0] * v[1]; }, 'Compras: TC venta SUNAT. Ventas: TC compra. Diferencia: 676 (pérdida) o 776 (ganancia).'],
+
+    ['IGV', 'Retención del IGV', 'Retención = Importe total × 3 %', ['Importe total de la factura'], function (v) { return v[0] * 0.03; }, 'La aplica el agente de retención designado por la SUNAT cuando la operación supera S/ 700.'],
+    ['IGV', 'Percepción del IGV', 'Percepción = Importe total × 2 %', ['Importe total de la venta'], function (v) { return v[0] * 0.02; }, 'Tasa general; hay tasas de 1 % y 0.5 % para casos específicos.'],
+    ['IGV', 'Detracción', 'Detracción = Importe total × Tasa', ['Importe total (con IGV)', 'Tasa del bien o servicio (%)'], function (v) { return v[0] * v[1] / 100; }, 'Se deposita en la cuenta del Banco de la Nación del proveedor. La tasa depende del bien o servicio (por ejemplo, 12 % en muchos servicios).'],
+    ['IGV', 'Base de una compra con descuento', 'Valor neto = Valor × (1 − Descuento %)', ['Valor de venta', 'Descuento (%)'], function (v) { return v[0] * (1 - v[1] / 100); }, 'El descuento que figura en la factura reduce el costo y la base del IGV.'],
+
+    ['Mercaderías', 'Costo promedio ponderado', 'Costo unitario = (Valor inicial + Valor comprado) ÷ (Unidades iniciales + Unidades compradas)', ['Valor del inventario inicial', 'Unidades iniciales', 'Valor de las compras', 'Unidades compradas'], function (v) { return (v[0] + v[2]) / (v[1] + v[3]); }, 'Método de valuación de existencias permitido por la NIC 2.'],
+    ['Mercaderías', 'Costo de adquisición', 'Costo = Precio de compra + Fletes + Seguros + Otros − Descuentos', ['Precio de compra (sin IGV)', 'Fletes y seguros', 'Otros costos vinculados', 'Descuentos'], function (v) { return v[0] + v[1] + v[2] - v[3]; }, 'Los costos vinculados van a la 609 y luego se destinan a la 20.'],
+    ['Mercaderías', 'Margen de ganancia sobre el costo', 'Precio = Costo × (1 + Margen %)', ['Costo unitario', 'Margen deseado (%)'], function (v) { return v[0] * (1 + v[1] / 100); }, 'Precio sin IGV; multiplica por 1.18 para el precio al público.'],
+    ['Mercaderías', 'Rotación de inventarios (veces)', 'Rotación = Costo de ventas ÷ Inventario promedio', ['Costo de ventas', 'Inventario inicial', 'Inventario final'], function (v) { return v[0] / ((v[1] + v[2]) / 2); }, 'Días de inventario = 360 ÷ rotación.'],
+
+    ['Planilla', 'Gratificación (julio o diciembre)', 'Gratificación = Remuneración + Bonificación 9 %', ['Remuneración computable', 'Meses completos del semestre (1-6)'], function (v) { var m = v[1] || 6; return v[0] * m / 6 * 1.09; }, 'Bonificación extraordinaria del 9 % (lo que sería ESSALUD). Cuenta 6214 / 4114.'],
+    ['Planilla', 'CTS semestral', 'CTS = (Remuneración + 1/6 de la gratificación) × Meses ÷ 12', ['Remuneración computable', 'Última gratificación', 'Meses del semestre (1-6)'], function (v) { var m = v[2] || 6; return (v[0] + v[1] / 6) * m / 12; }, 'Se deposita en mayo y noviembre. Cuenta 6291 / 415.'],
+    ['Planilla', 'Vacaciones', 'Vacaciones = Remuneración mensual (30 días por año)', ['Remuneración mensual', 'Meses trabajados en el año (1-12)'], function (v) { var m = v[1] || 12; return v[0] * m / 12; }, 'Si no completó el año, se paga en proporción (vacaciones truncas). Cuenta 6215.'],
+
+    ['Impuestos', 'IR régimen MYPE tributario', 'IR = 10 % hasta 15 UIT + 29.5 % sobre el exceso', ['Renta neta', 'Valor de la UIT del año'], function (v) { var t = 15 * v[1]; return Math.min(v[0], t) * 0.10 + Math.max(0, v[0] - t) * 0.295; }, 'Escribe el valor de la UIT del ejercicio.'],
+    ['Impuestos', 'Pago a cuenta mensual (general y MYPE)', 'Pago a cuenta = Ingresos netos del mes × 1.5 %', ['Ingresos netos del mes'], function (v) { return v[0] * 0.015; }, 'En el MYPE tributario es 1 % si los ingresos anuales no pasan de 300 UIT.'],
+
+    ['Ratios', 'Liquidez corriente', 'Liquidez = Activo corriente ÷ Pasivo corriente', ['Activo corriente', 'Pasivo corriente'], function (v) { return v[0] / v[1]; }, 'Mayor que 1: puede pagar sus deudas de corto plazo.'],
+    ['Ratios', 'Prueba ácida', 'Prueba ácida = (Activo corriente − Inventarios) ÷ Pasivo corriente', ['Activo corriente', 'Inventarios', 'Pasivo corriente'], function (v) { return (v[0] - v[1]) / v[2]; }, 'Liquidez sin contar la mercadería, que tarda en convertirse en dinero.'],
+    ['Ratios', 'Capital de trabajo', 'Capital de trabajo = Activo corriente − Pasivo corriente', ['Activo corriente', 'Pasivo corriente'], function (v) { return v[0] - v[1]; }, ''],
+    ['Ratios', 'Endeudamiento', 'Endeudamiento = Pasivo total ÷ Activo total × 100', ['Pasivo total', 'Activo total'], function (v) { return v[0] / v[1] * 100; }, 'En %: qué parte del activo se financia con deuda.'],
+    ['Ratios', 'Margen neto', 'Margen neto = Utilidad neta ÷ Ventas netas × 100', ['Utilidad neta', 'Ventas netas'], function (v) { return v[0] / v[1] * 100; }, 'En %.'],
+    ['Ratios', 'Rentabilidad del patrimonio (ROE)', 'ROE = Utilidad neta ÷ Patrimonio × 100', ['Utilidad neta', 'Patrimonio'], function (v) { return v[0] / v[1] * 100; }, 'En %.'],
+    ['Ratios', 'Rentabilidad del activo (ROA)', 'ROA = Utilidad neta ÷ Activo total × 100', ['Utilidad neta', 'Activo total'], function (v) { return v[0] / v[1] * 100; }, 'En %.'],
+    ['Ratios', 'Punto de equilibrio (unidades)', 'Unidades = Costos fijos ÷ (Precio − Costo variable unitario)', ['Costos fijos', 'Precio unitario', 'Costo variable unitario'], function (v) { return v[0] / (v[1] - v[2]); }, 'Unidades que hay que vender para no ganar ni perder.'],
+
+    ['Activo fijo', 'Valor neto en libros', 'Valor neto = Costo − Depreciación acumulada', ['Costo del activo', 'Depreciación acumulada (39)'], function (v) { return v[0] - v[1]; }, ''],
+    ['Activo fijo', 'Resultado en la venta de un activo', 'Resultado = Precio de venta (sin IGV) − Valor neto en libros', ['Precio de venta (sin IGV)', 'Valor neto en libros'], function (v) { return v[0] - v[1]; }, 'El precio va a la 756 y el costo neto a la 655.'],
+
+    ['Financiero', 'Interés compuesto (monto final)', 'Monto = Capital × (1 + Tasa)^n', ['Capital', 'Tasa por periodo (%)', 'Número de periodos'], function (v) { return v[0] * Math.pow(1 + v[1] / 100, v[2]); }, 'Interés ganado = Monto − Capital.'],
+    ['Financiero', 'Tasa efectiva anual desde la mensual', 'TEA = (1 + TEM)^12 − 1', ['Tasa efectiva mensual (%)'], function (v) { return (Math.pow(1 + v[0] / 100, 12) - 1) * 100; }, 'Resultado en %.'],
+    ['Financiero', 'Diferencia de cambio', 'Diferencia = Monto US$ × (TC de cierre − TC de registro)', ['Monto en US$', 'TC de registro', 'TC de cierre'], function (v) { return v[0] * (v[2] - v[1]); }, 'En un activo: positivo es ganancia (776) y negativo pérdida (676). En un pasivo, al revés.']
   ];
 
+  (function () { var o = []; F.forEach(function (f) { if (o.indexOf(f[0]) < 0) o.push(f[0]); }); F.sort(function (a, b) { return o.indexOf(a[0]) - o.indexOf(b[0]); }); })();
   var fab = document.createElement('button');
   fab.className = 'fx-fab noprint'; fab.type = 'button'; fab.id = 'fxFab'; fab.title = 'Fórmulas contables'; fab.setAttribute('aria-label', 'Fórmulas contables'); fab.setAttribute('aria-expanded', 'false');
   fab.innerHTML = '<span aria-hidden="true">ƒx</span>';
@@ -84,6 +119,14 @@
     [].forEach.call(P.querySelectorAll('.fx-chip'), function (x) { x.classList.toggle('on', x === b); }); filtrar();
   });
 
+  // unidad del resultado: % si la fórmula multiplica por 100, unidades o veces en algunos ratios, soles en lo demás
+  function conUnidad(f, r) {
+    if (/× 100|TEA/.test(f[2])) return fmt(r) + ' %';
+    if (/Punto de equilibrio/.test(f[1])) return fmt(r) + ' unidades';
+    if (/Rotación/.test(f[1])) return fmt(r) + ' veces';
+    if (/Liquidez|Prueba ácida/.test(f[1])) return fmt(r);
+    return 'S/ ' + fmt(r);
+  }
   function resultado(d) {
     var f = F[+d.getAttribute('data-k')], v = [].map.call(d.querySelectorAll('input'), function (i) { return num(i.value); });
     var vacios = v.filter(isNaN).length;
@@ -93,7 +136,7 @@
   }
   P.addEventListener('input', function (e) {
     var d = e.target.closest('.fx-it'); if (!d) return;
-    var r = resultado(d); d.querySelector('.fx-r b').textContent = isNaN(r) ? '—' : 'S/ ' + fmt(r);
+    var r = resultado(d); d.querySelector('.fx-r b').textContent = isNaN(r) ? '—' : conUnidad(F[+d.getAttribute('data-k')], r);
   });
   P.addEventListener('click', function (e) {
     var b = e.target.closest('.fx-acc button'); if (!b) return;
