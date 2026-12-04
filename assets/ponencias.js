@@ -127,5 +127,31 @@ window.PONENCIAS = [
     "portada": "dinamica-de-plan-contable/dpc-aa2-politon/diapos/01.jpg?v=e8b5b414",
     "oculto": false,
     "origen": "pptx"
+  },
+  {
+    "id": "dpc-aa3-politon",
+    "titulo": "AA3: POLITON E.I.R.L. · Elementos 0, 9 y 8",
+    "subtitulo": "Cuentas de orden, gasto por función, cierre en cascada y estados financieros al 30/11/2026",
+    "categoria": "Contabilidad",
+    "subcategoria": "Dinámica de Plan Contable",
+    "fecha": "2026-12-04",
+    "fechaTexto": "Diciembre 2026",
+    "lugar": "IES CERTUS",
+    "resumen": "Exposición final del equipo Los Contables: quién expone qué, video de apertura «¿Cuánto me queda?», unión de la AA1 y la AA2 en 66 asientos, ajustes (suministros, depreciación y amortización), elemento 0 (consignación y garantía), elemento 9 (tabla de distribución y la 791), cierre con el elemento 8 del margen comercial a la utilidad neta, impuesto a la renta MYPE, Estado de Situación Financiera y Estado de Resultados. Con enlaces al informe y a cada hoja del Excel.",
+    "etiquetas": [
+      "PCGE",
+      "Elemento 0",
+      "Elemento 9",
+      "Elemento 8",
+      "Estados financieros",
+      "CERTUS"
+    ],
+    "diapositivas": 17,
+    "videos": 1,
+    "ruta": "dinamica-de-plan-contable/dpc-aa3-politon/",
+    "pdf": "dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
+    "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=7acd5332",
+    "oculto": false,
+    "origen": "pptx"
   }
 ];
