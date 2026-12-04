@@ -71,9 +71,23 @@
     var d = new Date(+m[1]); return d2(d.getDate()) + '/' + d2(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2);
   }
   function claveFecha(f) { var m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(f || ''); if (!m) return 0; var y = +m[3]; if (y < 100) y += 2000; return y * 10000 + +m[2] * 100 + +m[1]; }
+  // un ejercicio con reemplazaPropio: 'texto' sustituye al ejercicio propio de José cuyo enunciado o tema lo contiene
+  // (el propio queda marcado reemplazado, con t nuevo para que gane al unir con la nube, y deja de listarse)
+  function reemplazarPropios() {
+    var n = 0;
+    (window.EJERCICIOS || []).filter(function (e) { return e.reemplazaPropio; }).forEach(function (e) {
+      var q = String(e.reemplazaPropio).toLowerCase();
+      S.propios.forEach(function (p) {
+        if (p.reemplazado || ((p.enunciado || '') + ' ' + (p.tema || '')).toLowerCase().indexOf(q) < 0) return;
+        p.reemplazado = e.id; p.t = Date.now(); n++;
+        if (S.ultimo === p.id) S.ultimo = e.id;
+      });
+    });
+    return n;
+  }
   function todos() {
     S.editados = S.editados || {};
-    var E = (window.EJERCICIOS || []).map(function (e) { var x = S.editados[e.id]; return x ? Object.assign({}, e, x, { editado: true }) : e; }).concat(S.propios.map(function (p) { return Object.assign({ propio: true }, p); }));
+    var E = (window.EJERCICIOS || []).map(function (e) { var x = S.editados[e.id]; return x ? Object.assign({}, e, x, { editado: true }) : e; }).concat(S.propios.filter(function (p) { return !p.reemplazado; }).map(function (p) { return Object.assign({ propio: true }, p); }));
     E.forEach(function (e, i) { e._i = i; });
     return E.sort(function (a, b) { return claveFecha(subidoDe(b)) - claveFecha(subidoDe(a)) || a._i - b._i; });
   }
@@ -780,6 +794,7 @@
     escribiendo: function () { var a = document.activeElement; return !!(a && a.closest && a.closest('#filas, #glosa, #notaTxt, #eTemaIn, #f5, .f5-cab')); },
     aplicar: function (nuevo) {
       S = nuevo; S.trabajo = S.trabajo || {}; S.propios = S.propios || []; S.estado = S.estado || {}; S.editados = S.editados || {}; S.notas = S.notas || {}; S.intentos = S.intentos || {};
+      reemplazarPropios();
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
       usarVersion(S.version || ver);
       var id = actual && todos().some(function (e) { return e.id === actual.id; }) ? actual.id : (S.ultimo || todos()[0].id);
@@ -914,6 +929,7 @@
   $('#version').onchange = function () { usarVersion(this.value); $$('#filas tr').forEach(meta); if (!$('#v-plan').hidden) pintarPlan(); toast('Usando el PCGE ' + this.value); };
   usarVersion(ver);
   var h = decodeURIComponent((location.hash || '').slice(1));
+  if (reemplazarPropios()) guardar();
   abrir(todos().some(function (e) { return e.id === h; }) ? h : S.ultimo || todos()[0].id);
   if (h === 'plan' || h === 'diario' || h === 'formato') vista(h); else vista('practica', true);
 })();

@@ -612,5 +612,136 @@ window.EJERCICIOS = [
         explicacion: 'Un activo en moneda extranjera se actualiza al tipo de cambio del cierre. Si el dólar baja, se pierde en soles aunque los dólares no cambien. Con los dos asientos la 11152 queda en S/ 33.34 (= 9.65 × 3.455).'
       }
     ]
+  },
+  {
+    id: 'elemento8-primavera', fecha: '31/12/25', libroF51: 1, reemplazaPropio: 'Primavera', tema: 'Cierre: elemento 8 completo', subido: '04/12/26',
+    empresa: 'Comercial Primavera S.A.C.', periodo: 'Ejercicio 2025',
+    enunciado: 'La empresa Comercial Primavera S.A.C., dedicada a la compra y venta de artículos de oficina, presenta al 31 de diciembre de 2025 los siguientes saldos: 601 Compras de mercaderías S/ 60,000; 611 Variación de mercaderías S/ 5,000 (acreedor); 701 Ventas de mercaderías S/ 100,000; 62 Gastos de personal S/ 12,000; 63 Servicios prestados por terceros S/ 8,000; 64 Gastos por tributos S/ 2,000; 65 Otros gastos de gestión S/ 3,000; 67 Gastos financieros S/ 1,000; 75 Otros ingresos de gestión S/ 2,000. Se solicita: (1) determinar el margen comercial; (2) elaborar los asientos contables correspondientes al elemento 8; (3) determinar el resultado antes de impuestos; (4) calcular el impuesto a la renta de manera referencial.',
+    explicacion: 'Margen comercial (80) = 100,000 − 60,000 + 5,000 = 45,000. Valor agregado (82) = 45,000 − 8,000 = 37,000. Excedente bruto de explotación (83) = 37,000 − 12,000 − 2,000 = 23,000. Resultado de explotación (84) = 23,000 − 3,000 + 2,000 = 22,000. Resultado antes de impuestos (85) = 22,000 − 1,000 = 21,000. Impuesto a la renta referencial = 21,000 × 29.5 % = 6,195. Utilidad neta = 14,805.',
+    asientos: [
+      {
+        titulo: 'Cierre de ventas', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de las ventas al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['701', '7012', '70'], monto: 100000, nota: 'La 701 tiene saldo acreedor: se carga para dejarla en cero.' },
+          { lado: 'haber', cuentas: ['801', '80'], monto: 100000, nota: 'Las ventas son el ingreso del margen comercial: van al haber de la 80.' }
+        ],
+        explicacion: 'Primer paso del elemento 8: las ventas pasan a la 80 Margen comercial.'
+      },
+      {
+        titulo: 'Cierre de compras', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de las compras al margen comercial',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 60000, nota: 'Las compras son el costo del margen comercial: van al debe de la 80.' },
+          { lado: 'haber', cuentas: ['601', '6011', '60'], monto: 60000, nota: 'La 601 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Lo comprado se compara con lo vendido en la 80.'
+      },
+      {
+        titulo: 'Cierre de la variación', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de la variación de mercaderías (saldo acreedor)',
+        solucion: [
+          { lado: 'debe', cuentas: ['611', '6111', '61'], monto: 5000, nota: 'La 611 tiene saldo acreedor (aumentaron las existencias): se cierra cargándola.' },
+          { lado: 'haber', cuentas: ['801', '80'], monto: 5000, nota: 'Una variación favorable suma al margen comercial: va al haber de la 80.' }
+        ],
+        explicacion: 'Margen comercial = 100,000 − 60,000 + 5,000 = S/ 45,000.'
+      },
+      {
+        titulo: 'Margen al valor agregado', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del margen comercial al valor agregado',
+        solucion: [
+          { lado: 'debe', cuentas: ['801', '80'], monto: 45000, nota: 'Saldo acreedor de la 80: 45,000. Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['821', '82'], monto: 45000, nota: 'El margen comercial pasa a la 82 Valor agregado.' }
+        ],
+        explicacion: 'Es una empresa comercial: no hay producción del ejercicio (81), así que solo el margen pasa a la 82.'
+      },
+      {
+        titulo: 'Consumo de servicios de terceros', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de los servicios prestados por terceros al valor agregado',
+        solucion: [
+          { lado: 'debe', cuentas: ['821', '82'], monto: 8000, nota: 'Los servicios de terceros son consumos de la empresa: restan al valor agregado.' },
+          { lado: 'haber', cuentas: ['63'], monto: 8000, nota: 'La 63 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Valor agregado = 45,000 − 8,000 = S/ 37,000.'
+      },
+      {
+        titulo: 'Valor agregado al excedente', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del valor agregado al excedente bruto de explotación',
+        solucion: [
+          { lado: 'debe', cuentas: ['821', '82'], monto: 37000, nota: 'Saldo acreedor de la 82: 37,000. Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['831', '83'], monto: 37000, nota: 'El valor agregado pasa a la 83 Excedente bruto de explotación.' }
+        ],
+        explicacion: 'Del valor agregado se pagan el personal y los tributos.'
+      },
+      {
+        titulo: 'Personal y tributos', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de los gastos de personal y de tributos',
+        solucion: [
+          { lado: 'debe', cuentas: ['831', '83'], monto: 14000, nota: 'Personal 12,000 + tributos 2,000 = 14,000: restan al excedente bruto.' },
+          { lado: 'haber', cuentas: ['62'], monto: 12000, nota: 'La 62 tiene saldo deudor: se cierra abonándola.' },
+          { lado: 'haber', cuentas: ['64'], monto: 2000, nota: 'La 64 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Excedente bruto de explotación = 37,000 − 12,000 − 2,000 = S/ 23,000.'
+      },
+      {
+        titulo: 'Excedente al resultado de explotación', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del excedente bruto al resultado de explotación',
+        solucion: [
+          { lado: 'debe', cuentas: ['831', '83'], monto: 23000, nota: 'Saldo acreedor de la 83: 23,000. Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['841', '84'], monto: 23000, nota: 'Pasa a la 84 Resultado de explotación.' }
+        ],
+        explicacion: 'En la 84 se suman los otros ingresos y se restan los otros gastos de gestión.'
+      },
+      {
+        titulo: 'Otros gastos e ingresos de gestión', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de otros gastos e ingresos de gestión',
+        solucion: [
+          { lado: 'debe', cuentas: ['841', '84'], monto: 3000, nota: 'Los otros gastos de gestión restan al resultado de explotación.' },
+          { lado: 'debe', cuentas: ['75', '759'], monto: 2000, nota: 'La 75 tiene saldo acreedor: se cierra cargándola.' },
+          { lado: 'haber', cuentas: ['65', '659'], monto: 3000, nota: 'La 65 tiene saldo deudor: se cierra abonándola.' },
+          { lado: 'haber', cuentas: ['841', '84'], monto: 2000, nota: 'Los otros ingresos de gestión suman al resultado de explotación.' }
+        ],
+        explicacion: 'Resultado de explotación = 23,000 − 3,000 + 2,000 = S/ 22,000.'
+      },
+      {
+        titulo: 'Resultado de explotación al resultado antes de impuesto', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del resultado de explotación al resultado antes de impuesto',
+        solucion: [
+          { lado: 'debe', cuentas: ['841', '84'], monto: 22000, nota: 'Saldo acreedor de la 84: 22,000. Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['851', '85'], monto: 22000, nota: 'Pasa a la 85 Resultado antes del impuesto a las ganancias.' }
+        ],
+        explicacion: 'En la 85 se restan los gastos financieros y se suman los ingresos financieros.'
+      },
+      {
+        titulo: 'Gastos financieros', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el cierre de los gastos financieros',
+        solucion: [
+          { lado: 'debe', cuentas: ['851', '85'], monto: 1000, nota: 'Los gastos financieros restan al resultado antes de impuestos.' },
+          { lado: 'haber', cuentas: ['67'], monto: 1000, nota: 'La 67 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Resultado antes de impuestos = 22,000 − 1,000 = S/ 21,000.'
+      },
+      {
+        titulo: 'Impuesto a la renta (referencial)', doc: 'Declaración jurada anual', fecha: '31/12/25', glosa: 'Por la determinación del impuesto a la renta de tercera categoría (referencial)',
+        solucion: [
+          { lado: 'debe', cuentas: ['881', '88'], monto: 6195, nota: '21,000 × 29.5 % = 6,195. El impuesto es un gasto del ejercicio: reduce la utilidad.' },
+          { lado: 'haber', cuentas: ['40171', '4017', '401', '40'], monto: 6195, nota: 'Nace la deuda con la SUNAT: el pasivo aumenta por el haber.' }
+        ],
+        explicacion: 'Cálculo referencial: no hay adiciones ni deducciones tributarias en el caso.'
+      },
+      {
+        titulo: 'Resultado antes de impuesto a la 89', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la transferencia del resultado antes de impuesto a la determinación del resultado',
+        solucion: [
+          { lado: 'debe', cuentas: ['851', '85'], monto: 21000, nota: 'Saldo acreedor de la 85: 21,000. Se carga para cerrarla.' },
+          { lado: 'haber', cuentas: ['891', '89'], monto: 21000, nota: 'La utilidad antes de impuestos pasa a la 891 Utilidad.' }
+        ],
+        explicacion: 'La 89 reúne el resultado antes de impuestos y el impuesto.'
+      },
+      {
+        titulo: 'Cierre del impuesto', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por el traslado del impuesto a la renta a la cuenta 89',
+        solucion: [
+          { lado: 'debe', cuentas: ['891', '89'], monto: 6195, nota: 'El impuesto se resta de la utilidad.' },
+          { lado: 'haber', cuentas: ['881', '88'], monto: 6195, nota: 'La 88 tiene saldo deudor: se cierra abonándola.' }
+        ],
+        explicacion: 'Utilidad neta = 21,000 − 6,195 = S/ 14,805.'
+      },
+      {
+        titulo: 'Utilidad del ejercicio', doc: 'Hoja de trabajo', fecha: '31/12/25', glosa: 'Por la determinación de la utilidad del ejercicio 2025',
+        solucion: [
+          { lado: 'debe', cuentas: ['891', '89'], monto: 14805, nota: 'Se cierra la 891 por su saldo acreedor: la utilidad neta.' },
+          { lado: 'haber', cuentas: ['5911', '591', '59'], monto: 14805, nota: 'La utilidad pasa al patrimonio como utilidades acumuladas.' }
+        ],
+        explicacion: 'La 89 queda en cero y la utilidad se incorpora al patrimonio.'
+      }
+    ]
   }
 ];
