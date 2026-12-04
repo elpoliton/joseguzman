@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-04",
- "total": 389,
+ "total": 393,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5059,6 +5059,58 @@
    "url": "aml/documentos/comunicado-002-2026-ce-resultados-osc-2026-2028.pdf",
    "huella": "513a65844645",
    "bytes": 150205
+  },
+  {
+   "id": "b95723717d56",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Propuestas normativas",
+   "tipo": "documento",
+   "sesion": "v1",
+   "titulo": "Restituir la Subgerencia de la Juventud de la Municipalidad de Lima · Informe técnico N.° 001-2026 (PDF, 7 páginas)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/informe-tecnico-001-2026-subgerencia-juventud-mml-v1.pdf",
+   "huella": "6670e37d22bc",
+   "bytes": 138676
+  },
+  {
+   "id": "18000d5912ba",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Propuestas normativas",
+   "tipo": "documento",
+   "sesion": "v1",
+   "titulo": "Restituir la Subgerencia de la Juventud de la Municipalidad de Lima · Carta N.° 009 · Comisión del Concejo Metropolitano (PDF)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-009-2026-politon-aml-comision-juventud-concejo-lima-v1.pdf",
+   "huella": "f6ee349cc007",
+   "bytes": 54725
+  },
+  {
+   "id": "6c017940491f",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Propuestas normativas",
+   "tipo": "documento",
+   "sesion": "v1",
+   "titulo": "Restituir la Subgerencia de la Juventud de la Municipalidad de Lima · Carta N.° 010 · Cámara de Diputados (PDF)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-010-2026-politon-aml-comision-educacion-diputados-v1.pdf",
+   "huella": "a0a189a7b7bb",
+   "bytes": 55152
+  },
+  {
+   "id": "4533157fef03",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Propuestas normativas",
+   "tipo": "documento",
+   "sesion": "v1",
+   "titulo": "Restituir la Subgerencia de la Juventud de la Municipalidad de Lima · Carta N.° 011 · Senado (PDF)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-011-2026-politon-aml-comision-senado-v1.pdf",
+   "huella": "c266e86a95e2",
+   "bytes": 55419
   }
  ]
 }

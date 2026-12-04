@@ -98,6 +98,10 @@ try:
         for e, f in se.get('archivos', []):
             if f.endswith('.pdf'):
                 add('Asamblea Metropolitana', 'Sesiones', 'documento', se['titulo'] + ' · ' + e, 'aml/' + f, se.get('fecha'))
+    for pr in A.get('propuestas', []):
+        for e, f in pr.get('archivos', []):
+            if f.endswith('.pdf'):
+                add('Asamblea Metropolitana', 'Propuestas normativas', 'documento', pr['titulo'] + ' · ' + e, 'aml/' + f, pr.get('version'))
 except Exception as e:
     print('! aml:', e)
 

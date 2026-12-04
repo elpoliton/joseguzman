@@ -19,7 +19,7 @@
    El buzón ciudadano guarda en Firestore (aml-aportes y aml-contactos); se modera en /aml/moderar/. Reglas: ver CLAUDE.md.
    Los PDF van en aml/documentos/ con nombre limpio y no se renombran después (Marginalia guarda notas por ruta). */
 window.AML = {
- "revisado": "2026-12-02",
+ "revisado": "2026-12-04",
  "representacion": [
   {
    "periodo": "2026 – 2028",
@@ -611,8 +611,8 @@ window.AML = {
   ],
   [
    "Cieneguilla",
-   "",
-   ""
+   "ordenanza",
+   "Ordenanza N.° 428-2026-MDC (2026)"
   ],
   [
    "Comas",
@@ -637,7 +637,7 @@ window.AML = {
   [
    "La Molina",
    "ordenanza",
-   "Ordenanza de creación (2026)"
+   "Ordenanza de creación (11/04/2026)"
   ],
   [
    "La Victoria",
@@ -792,6 +792,64 @@ window.AML = {
  ],
  "propuestas": [
   {
+   "id": "restitucion-subgerencia-juventud",
+   "fecha": "2026-12-04",
+   "tipo": "Informe técnico y solicitudes",
+   "version": "v1",
+   "estado": "Listas para presentar en enero de 2027",
+   "temaBuzon": "Juventudes",
+   "titulo": "Restituir la Subgerencia de la Juventud de la Municipalidad de Lima",
+   "resumen": "Desde abril de 2023, cuando el nuevo Reglamento de Organización y Funciones (Ordenanza N.° 2537) la eliminó, la Municipalidad de Lima no tiene una unidad dedicada a sus juventudes: sus funciones quedaron repartidas en una subgerencia que también atiende educación, deportes y recreación. El informe reconstruye esa historia, explica qué se perdió y propone el texto para restituirla, con una implementación que puede empezar con los recursos que ya existen.",
+   "puntos": [
+    "La Subgerencia sostenía el Sistema Metropolitano de Juventud (Ordenanza N.° 462) y la Estrategia Metropolitana de Juventudes, diseñada con cerca de 1 400 jóvenes.",
+    "Hoy solo 8 de los 43 distritos tienen registrada una ordenanza de su Consejo Distrital de Participación de la Juventud.",
+    "Se propone una subgerencia con diez funciones: secretaría técnica del Sistema Metropolitano, conducción de la Estrategia, acompañamiento a los consejos, registro de organizaciones juveniles, casas de la juventud e informe anual, entre otras.",
+    "El informe responde a las objeciones previsibles: gasto, duplicidad de funciones, papel de la SENAJU y autonomía municipal."
+   ],
+   "vias": [
+    {
+     "titulo": "Vía municipal",
+     "icono": "FaLandmark",
+     "estado": "Por presentar",
+     "texto": "El Concejo Metropolitano aprueba la estructura de la Municipalidad. Pido a la comisión competente en juventud que evalúe la restitución y dictamine una ordenanza que modifique el Reglamento de Organización y Funciones.",
+     "pasos": [
+      "Carta a la comisión del Concejo (N.° 009) y a la Alcaldía (N.° 001)",
+      "Sustentación en la comisión y opinión de la SENAJU",
+      "Dictamen y votación en el Concejo Metropolitano"
+     ]
+    },
+    {
+     "titulo": "Vía del Congreso",
+     "icono": "FaBalanceScale",
+     "estado": "Por presentar",
+     "texto": "El Congreso bicameral no tiene una comisión de juventud. Pido a las comisiones de la Cámara de Diputados y del Senado cuya materia comprende la educación que fiscalicen, convoquen una mesa técnica y evalúen un estándar legal mínimo de institucionalidad municipal de juventud.",
+     "pasos": [
+      "Cartas a las comisiones (N.° 010 y 011)",
+      "Pedidos de información a la Municipalidad y a la SENAJU",
+      "Mesa técnica y evaluación de una iniciativa legislativa"
+     ]
+    }
+   ],
+   "archivos": [
+    [
+     "Informe técnico N.° 001-2026 (PDF, 7 páginas)",
+     "documentos/informe-tecnico-001-2026-subgerencia-juventud-mml-v1.pdf"
+    ],
+    [
+     "Carta N.° 009 · Comisión del Concejo Metropolitano (PDF)",
+     "documentos/carta-009-2026-politon-aml-comision-juventud-concejo-lima-v1.pdf"
+    ],
+    [
+     "Carta N.° 010 · Cámara de Diputados (PDF)",
+     "documentos/carta-010-2026-politon-aml-comision-educacion-diputados-v1.pdf"
+    ],
+    [
+     "Carta N.° 011 · Senado (PDF)",
+     "documentos/carta-011-2026-politon-aml-comision-senado-v1.pdf"
+    ]
+   ]
+  },
+  {
    "id": "calendario-unico-participacion",
    "fecha": "2026-12-02",
    "tipo": "Proyecto de ordenanza metropolitana",
@@ -894,7 +952,8 @@ window.AML = {
       "Presentación al Concejo Metropolitano (setiembre 2027)"
      ]
     }
-   ]
+   ],
+   "temaBuzon": "Calendario único de participación"
   }
  ]
 }
