@@ -588,5 +588,29 @@ window.EJERCICIOS = [
         explicacion: 'Con este asiento la 89 queda en cero y la utilidad del ejercicio se incorpora al patrimonio en la 59.'
       }
     ]
+  },
+  {
+    id: 'fondo-mutuo-usd-noviembre', fecha: '30/11/26', libroF51: true, tema: 'Inversiones financieras: fondo mutuo en dólares', subido: '03/12/26',
+    empresa: 'Caso: fondo mutuo en dólares', periodo: 'Noviembre 2026',
+    enunciado: 'Caso real (estado de cuenta de noviembre de 2026): se tiene una inversión en el fondo mutuo Blum USA 500 Acciones FdF, Serie B, en dólares, con 0.79537344 cuotas. El número de cuotas no cambió en el mes (no hubo aportes ni rescates). Al 31/10/2026 el valor cuota era US$ 12.58291594 (saldo US$ 10.01) y al 30/11/2026 es US$ 12.13591664 (saldo US$ 9.65). Tipo de cambio SUNAT compra: 3.458 al 31/10/2026 y 3.455 al 30/11/2026. Se solicita: (1) calcular la pérdida del mes en dólares y separar en soles la parte que viene del precio de la cuota y la que viene del tipo de cambio; (2) registrar en el libro diario (Formato 5.1) la medición al valor razonable y la diferencia de cambio al 30/11/2026. Para practicar, se trata la inversión como si fuera de una empresa.',
+    explicacion: 'Saldo en libros al 31/10: 10.01 × 3.458 = S/ 34.61. Saldo al 30/11: 9.65 × 3.455 = S/ 33.34. Baja total: S/ 1.27, que se separa en dos: (a) el precio de la cuota cayó 3.55 %: la inversión perdió US$ 0.36 (10.01 − 9.65), que al tipo de cambio de cierre son 0.36 × 3.455 = S/ 1.24 (pérdida por medición al valor razonable, 6771); (b) el dólar bajó de 3.458 a 3.455: los US$ 10.01 que había valen 10.01 × 0.003 = S/ 0.03 menos (diferencia de cambio, 676). 1.24 + 0.03 = 1.27. Es una pérdida no realizada: no se vendió nada; si la cuota sube, la ganancia se registra al revés, en la 7771 (y la de tipo de cambio en la 776).',
+    asientos: [
+      {
+        titulo: 'Medición al valor razonable', doc: 'Estado de cuenta', fecha: '30/11/26', glosa: 'Por la pérdida en la medición del fondo mutuo al valor razonable (noviembre)',
+        solucion: [
+          { lado: 'debe', cuentas: ['6771', '677', '67'], monto: 1.24, nota: 'La cuota bajó: US$ 0.36 × 3.455 = S/ 1.24. Es un gasto financiero (pérdida por medición al valor razonable), por eso va al debe.' },
+          { lado: 'haber', cuentas: ['11152', '1115', '111', '11'], monto: 1.24, nota: 'La inversión vale menos: disminuye el activo (inversiones mantenidas para negociación, a valor razonable), por eso va al haber.' }
+        ],
+        explicacion: 'Las inversiones para negociación se llevan a su valor razonable (el valor cuota del cierre del mes). Si baja, la diferencia es pérdida en la 6771 aunque no se haya vendido.'
+      },
+      {
+        titulo: 'Diferencia de cambio', doc: 'Estado de cuenta', fecha: '30/11/26', glosa: 'Por la diferencia de cambio del fondo mutuo en dólares (TC 3.458 a 3.455)',
+        solucion: [
+          { lado: 'debe', cuentas: ['676', '67'], monto: 0.03, nota: 'El dólar bajó S/ 0.003: US$ 10.01 × 0.003 = S/ 0.03 de pérdida por diferencia de cambio (gasto, va al debe).' },
+          { lado: 'haber', cuentas: ['11152', '1115', '111', '11'], monto: 0.03, nota: 'La inversión en dólares, expresada en soles, disminuye: va al haber.' }
+        ],
+        explicacion: 'Un activo en moneda extranjera se actualiza al tipo de cambio del cierre. Si el dólar baja, se pierde en soles aunque los dólares no cambien. Con los dos asientos la 11152 queda en S/ 33.34 (= 9.65 × 3.455).'
+      }
+    ]
   }
 ];
