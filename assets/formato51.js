@@ -55,7 +55,7 @@
       var r = a.lineas.length + 1;
       a.lineas.forEach(function (x, i) {
         filas += '<tr data-a="' + j + '" data-l="' + i + '"' + (i === 0 ? ' class="ini"' : '') + '>' +
-          (i === 0 ? '<td class="c" rowspan="' + r + '"><b>' + (j + 1) + '</b><button class="f5-x" data-del-a="' + j + '" title="Quitar el asiento ' + (j + 1) + '" aria-label="Quitar el asiento ' + (j + 1) + '">×</button></td>' +
+          (i === 0 ? '<td class="c f5-na" rowspan="' + r + '">' + (j > 0 ? '<button class="f5-mv" data-sube-a="' + j + '" title="Subir el asiento ' + (j + 1) + ' (pasa a ser el ' + j + ')" aria-label="Subir el asiento ' + (j + 1) + '">▲</button>' : '') + '<b>' + (j + 1) + '</b>' + (j < l.asientos.length - 1 ? '<button class="f5-mv" data-baja-a="' + j + '" title="Bajar el asiento ' + (j + 1) + ' (pasa a ser el ' + (j + 2) + ')" aria-label="Bajar el asiento ' + (j + 1) + '">▼</button>' : '') + '<button class="f5-x" data-del-a="' + j + '" title="Quitar el asiento ' + (j + 1) + '" aria-label="Quitar el asiento ' + (j + 1) + '">×</button></td>' +
             '<td rowspan="' + r + '"><input class="in" type="date" data-k="fecha" value="' + esc(a.fecha) + '" aria-label="Fecha"></td>' +
             '<td rowspan="' + r + '"><textarea class="in" data-k="glosa" rows="2" placeholder="Por la…" aria-label="Glosa">' + esc(a.glosa) + '</textarea></td>' +
             '<td rowspan="' + r + '"><input class="in c" data-k="libro" value="' + esc(a.libro) + '" placeholder="050100" aria-label="Código del libro (Tabla 8)"></td>' +
@@ -88,8 +88,44 @@
       var c = $('#f5c' + j); if (c) { var ok = Math.abs(d - h) < 0.005; c.className = 'cuad ' + (d || h ? (ok ? 'ok' : 'no') : ''); c.textContent = d || h ? (ok ? '✓ Cuadra: ' + fmt(d) : 'No cuadra: debe ' + fmt(d) + ' · haber ' + fmt(h)) : ''; }
     });
     $('#f5D').textContent = fmt(D); $('#f5H').textContent = fmt(H);
+    pintarT(l);
     $('#f5Cuadre').innerHTML = D || H ? (Math.abs(D - H) < 0.005 ? '<span class="cuadre si">cuadra</span>' : '<span class="cuadre no">no cuadra</span>') : '';
   }
+
+  // ---------- cuentas T (mayor) del libro, como en la pizarra: cada movimiento con su asiento y su contrapartida,
+  // el saldo en el lado menor para que las dos columnas sumen igual
+  var TK = 'jg-f51-t', tCfg = { dig: 2 }; try { tCfg = JSON.parse(localStorage.getItem(TK)) || tCfg; } catch (e) { }
+  function pintarT(l) {
+    var bx = $('#f5T'); if (!bx) return;
+    var dig = tCfg.dig, M = {}, clave = function (c) { c = String(c || '').trim(); return dig ? c.slice(0, dig) : c; };
+    l.asientos.forEach(function (a, j) {
+      var L = a.lineas.filter(function (x) { return String(x.cuenta || '').trim() && (x.debe || x.haber); });
+      L.forEach(function (x) {
+        var k = clave(x.cuenta), lado = x.debe ? 'd' : 'h', otros = [];
+        L.forEach(function (y) { var ky = clave(y.cuenta); if ((y.debe ? 'd' : 'h') !== lado && otros.indexOf(ky) < 0 && ky !== k) otros.push(ky); });
+        var m = M[k] || (M[k] = { d: [], h: [] });
+        m[lado].push({ n: j + 1, c: otros.join(', '), v: x.debe || x.haber });
+      });
+    });
+    var C = Object.keys(M).sort();
+    var sel = '<div class="f5t-op"><span>Agrupar por</span>' + [[2, 'Cuenta (2 dígitos)'], [3, 'Subcuenta (3)'], [0, 'Cuenta completa']].map(function (o) { return '<button type="button" class="chip' + (dig === o[0] ? ' on' : '') + '" data-tdig="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    if (!C.length) { bx.querySelector('.f5t-cuerpo').innerHTML = sel + '<p class="tiny">Cuando registres asientos, aquí aparece el mayor de cada cuenta.</p>'; return; }
+    var nom = function (c) { return CX.nombre(c) || ''; };
+    var fila = function (x) { return x ? '<span class="tc" title="Asiento ' + x.n + (x.c ? ' · contrapartida ' + esc(x.c) : '') + '">(' + x.n + ')' + (x.c ? ' ' + esc(x.c) : '') + '</span><span class="tv">' + fmt(x.v) + '</span>' : ''; };
+    bx.querySelector('.f5t-cuerpo').innerHTML = sel + '<div class="f5-ts">' + C.map(function (c) {
+      var m = M[c], d = m.d.reduce(function (s, x) { return s + x.v; }, 0), h = m.h.reduce(function (s, x) { return s + x.v; }, 0), sd = Math.round((d - h) * 100) / 100, n = Math.max(m.d.length, m.h.length), rows = '';
+      for (var i = 0; i < n; i++) rows += '<div class="tr"><div class="td">' + fila(m.d[i]) + '</div><div class="th">' + fila(m.h[i]) + '</div></div>';
+      var tot = Math.max(d, h), saldo = Math.abs(sd) < 0.005 ? '' : '<div class="tr ts"><div class="td">' + (sd < 0 ? '<span class="tc">Saldo</span><span class="tv">' + fmt(-sd) + '</span>' : '') + '</div><div class="th">' + (sd > 0 ? '<span class="tc">Saldo</span><span class="tv">' + fmt(sd) + '</span>' : '') + '</div></div>';
+      return '<div class="f5-tc"><div class="tn"><b>' + esc(c) + '</b> ' + esc(nom(c)) + '</div><div class="tcol"><div class="tr tl"><div class="td">Debe</div><div class="th">Haber</div></div>' + rows + saldo +
+        '<div class="tr tt"><div class="td"><span class="tv">' + fmt(tot) + '</span></div><div class="th"><span class="tv">' + fmt(tot) + '</span></div></div></div>' +
+        '<div class="tsal">' + (Math.abs(sd) < 0.005 ? 'Saldada' : 'Saldo ' + (sd > 0 ? 'deudor' : 'acreedor') + ': <b>S/ ' + fmt(Math.abs(sd)) + '</b>') + '</div></div>';
+    }).join('') + '</div><p class="tiny">Entre paréntesis, el número del asiento; al lado, la cuenta de contrapartida. El saldo va en el lado menor para que las dos columnas sumen igual.</p>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tdig]'); if (!b) return;
+    tCfg.dig = +b.getAttribute('data-tdig'); try { localStorage.setItem(TK, JSON.stringify(tCfg)); } catch (x) { }
+    var l = actual(); if (l) pintarT(l);
+  });
 
   // ---------- edición
   box.addEventListener('input', function (e) {
@@ -160,6 +196,13 @@
       var p = b.getAttribute('data-del-l').split(':'), A = l.asientos[+p[0]];
       if (A.lineas.length > 1) A.lineas.splice(+p[1], 1); else A.lineas[0] = lineaVacia();
       guardar(); pintar(); return;
+    }
+    if ((b = e.target.closest('[data-sube-a], [data-baja-a]'))) {
+      var arriba = b.hasAttribute('data-sube-a'), ka = +b.getAttribute(arriba ? 'data-sube-a' : 'data-baja-a'), kb = arriba ? ka - 1 : ka + 1;
+      if (kb < 0 || kb >= l.asientos.length) return;
+      var tmp = l.asientos[ka]; l.asientos[ka] = l.asientos[kb]; l.asientos[kb] = tmp; guardar(); pintar();
+      var bt = box.querySelector('[' + (arriba ? 'data-sube-a' : 'data-baja-a') + '="' + kb + '"]') || box.querySelector('[data-del-a="' + kb + '"]'); if (bt) bt.focus();
+      CX.toast('El asiento ' + (ka + 1) + ' pasó a ser el ' + (kb + 1)); return;
     }
     if ((b = e.target.closest('[data-del-a]'))) {
       var k = +b.getAttribute('data-del-a');
