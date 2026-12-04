@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-04",
- "total": 393,
+ "total": 396,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -4931,6 +4931,32 @@
    "bytes": 117788
   },
   {
+   "id": "71527ad448bd",
+   "espacio": "Contabilidad",
+   "curso": "Dinámica del Plan Contable",
+   "tipo": "entrega",
+   "sesion": null,
+   "titulo": "AA3 · POLITON E.I.R.L. · Informe final",
+   "autor": null,
+   "paginas": null,
+   "url": "contabilidad/curso/materiales/aa3-politon-informe-v1.pdf",
+   "huella": "a5d33ba537eb",
+   "bytes": 1209361
+  },
+  {
+   "id": "54c81b8024cb",
+   "espacio": "Contabilidad",
+   "curso": "Dinámica del Plan Contable",
+   "tipo": "entrega",
+   "sesion": null,
+   "titulo": "AA3 · Guía de exposición",
+   "autor": null,
+   "paginas": null,
+   "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v1.pdf",
+   "huella": "02e5e83023c2",
+   "bytes": 111639
+  },
+  {
    "id": "378d1730a37c",
    "espacio": "Ponencias",
    "curso": "Ciencia Política",
@@ -4994,6 +5020,19 @@
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa2-politon/media/dpc-aa2-politon.pdf",
    "huella": "89a6d142fc2b",
    "bytes": 10866267
+  },
+  {
+   "id": "7d4128ec63c0",
+   "espacio": "Ponencias",
+   "curso": "Contabilidad",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "AA3: POLITON E.I.R.L. · Elementos 0, 9 y 8",
+   "autor": null,
+   "paginas": 17,
+   "url": "ponencias/dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
+   "huella": "a42dd5230d80",
+   "bytes": 9959647
   },
   {
    "id": "cba75b2847fc",
