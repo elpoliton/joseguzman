@@ -168,3 +168,11 @@ footer.foot .redes { display: flex; flex-wrap: wrap; gap: 10px 22px; } footer.fo
 .prensa figcaption b { color: var(--navy); font-size: 14.5px; }
 .chip-d { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--navy); text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; }
 .chip-d:hover { border-color: var(--navy); }
+
+/* modo noche (assets/tema.js): se invierten los colores y se devuelven a su color las fotos, videos y la barra */
+.tema-btn { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: rgba(255,255,255,.1); flex: none; margin-left: 6px; }
+.tema-btn:hover { background: rgba(255,255,255,.2); }
+html.noche { background: #fff; filter: invert(.92) hue-rotate(180deg); }
+html.noche img, html.noche video, html.noche canvas, html.noche iframe, html.noche embed, html.noche object, html.noche picture, html.noche header.top, html.noche .no-inv { filter: invert(1) hue-rotate(180deg); }
+html.noche header.top img, html.noche picture img, html.noche .no-inv img, html.noche .no-inv canvas { filter: none; }
+@media print { html.noche { filter: none; } html.noche * { filter: none !important; } }

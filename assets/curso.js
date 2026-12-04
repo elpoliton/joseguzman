@@ -73,7 +73,7 @@
   var PESOS = { e1: 0.25, e2: 0.35, aa3: 0.28, pa: 0.12 };
   function calcHTML() {
     var campo = function (k, t, s) { return '<label class="nf"><span>' + t + '<small>' + s + '</small></span><input class="in" type="number" min="0" max="20" step="0.5" id="n-' + k + '" value="' + (S.notas[k] != null ? S.notas[k] : '') + '" inputmode="decimal"></label>'; };
-    return '<div class="box calc"><h3><i data-icon="FaCalculator"></i> Mi nota</h3>' +
+    return '<div class="box nota-calc"><h3><i data-icon="FaCalculator"></i> Mi nota</h3>' +
       campo('e1', 'AA1', '25 %') + campo('e2', 'AA2', '35 %') + campo('aa3', 'AA3 informe', '70 % de E3') + campo('pa', 'Participación', '30 % de E3') +
       '<div class="res" id="nRes"></div><p class="tiny">CF = E1×0.25 + E2×0.35 + E3×0.40 · E3 = AA3×0.70 + PA×0.30</p></div>';
   }
@@ -91,7 +91,7 @@
       var nec = (C.notaMin - suma) / falta;
       r.innerHTML = 'Llevas <b>' + suma.toFixed(2) + '</b> puntos de nota final. ' + (nec <= 0 ? '<b class="ok">Ya aprobaste.</b>' : nec > 20 ? '<b class="mal">Aunque saques 20 en lo que falta no llegas a ' + C.notaMin + '.</b>' : 'En lo que falta necesitas en promedio <b>' + nec.toFixed(1) + '</b> para llegar a ' + C.notaMin + '.');
     };
-    $$('.calc input').forEach(function (i) { i.addEventListener('input', calc); }); calc();
+    $$('.nota-calc input').forEach(function (i) { i.addEventListener('input', calc); }); calc();
   }
 
   // ---------------------------------------------------------------- EVALUACIONES

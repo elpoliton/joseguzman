@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0F1E3D">
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/contabilidad.css">
@@ -189,6 +190,14 @@
         <button class="lnk" id="f5Ren">Renombrar</button>
         <button class="lnk" id="f5Dup">Duplicar</button>
         <button class="lnk f5-del" id="f5Del">Eliminar</button>
+      </div>
+      <div class="f5-vista" role="group" aria-label="Ancho de la vista">
+        <span class="tiny">Vista:</span>
+        <button class="chip" data-f5w="normal" title="Ancho de siempre">▭ Normal</button>
+        <button class="chip" data-f5w="ancha" title="Más ancha, deja un margen">▬ Ancha</button>
+        <button class="chip" data-f5w="total" title="Ocupa todo el ancho de la ventana">⇔ Todo el ancho</button>
+        <button class="chip" data-f5w="pantalla" title="Pantalla completa (Esc para salir)">⛶ Pantalla completa</button>
+        <button class="chip" data-f5w="compacta" title="Letra y celdas más pequeñas para ver más columnas">A− Compacta</button>
       </div>
       <div class="f5-cab">
         <label>Nombre del libro<input class="in" id="f5nombre" placeholder="Ej.: Elemento 5 – clase 20/11"></label>

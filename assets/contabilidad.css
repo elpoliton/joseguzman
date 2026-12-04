@@ -506,3 +506,15 @@ table.cmp-sal { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .tcol .tt > div { justify-content: flex-end; }
 .f5-tc .tsal { text-align: center; font-size: 13px; margin-top: 6px; color: var(--ink); }
 @media print { .f5-tbox { display: none; } }
+
+/* Vista de «Mi Formato 5.1» (formato51.js) */
+.f5-vista { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.f5-vista .chip { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.f5-vista .chip:hover { border-color: var(--navy); }
+.f5-vista .chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.f5-vista .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+body.f5w-ancha .cx:has(#v-formato:not([hidden])) { max-width: min(1720px, 96vw); }
+body.f5w-total .cx:has(#v-formato:not([hidden])) { max-width: none; padding-left: 14px; padding-right: 14px; }
+body.f5w-comp #f5 .tbl-wrap { zoom: .86; }
+body.f5w-comp .f5-tbox .f5-ts { zoom: .9; }
+@media (max-width: 700px) { .f5-vista [data-f5w="ancha"], .f5-vista [data-f5w="total"] { display: none; } }

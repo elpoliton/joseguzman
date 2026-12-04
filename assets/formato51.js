@@ -419,3 +419,31 @@
   };
   if (!$('#v-formato').hidden) pintar(); // se abrió directo en #formato
 })();
+
+/* Vista de «Mi Formato 5.1»: ancho normal, ancha, todo el ancho, pantalla completa y compacta ('jg-f51-vista') */
+(function () {
+  var K = 'jg-f51-vista', b = document.body, cfg = { w: 'normal', comp: false };
+  try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(K)) || {}); } catch (e) { }
+  var chips = document.querySelectorAll('[data-f5w]'); if (!chips.length) return;
+  function guardar() { try { localStorage.setItem(K, JSON.stringify(cfg)); } catch (e) { } }
+  function pinta() {
+    var pc = !!document.fullscreenElement;
+    b.classList.toggle('f5w-ancha', cfg.w === 'ancha');
+    b.classList.toggle('f5w-total', cfg.w === 'total' || pc);
+    b.classList.toggle('f5w-comp', !!cfg.comp);
+    chips.forEach(function (c) { var v = c.getAttribute('data-f5w'); c.classList.toggle('on', v === 'compacta' ? !!cfg.comp : v === 'pantalla' ? pc : (!pc && v === cfg.w)); });
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var v = c.getAttribute('data-f5w');
+      if (v === 'compacta') cfg.comp = !cfg.comp;
+      else if (v === 'pantalla') {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { });
+      } else { cfg.w = v; if (document.fullscreenElement) document.exitFullscreen(); }
+      guardar(); pinta();
+    });
+  });
+  document.addEventListener('fullscreenchange', pinta);
+  pinta();
+})();
