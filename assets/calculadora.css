@@ -24,5 +24,42 @@
 .calc button.k.pct { font-size: 14px; padding: 8px 2px; }
 .calc button.k.go { font-size: 14px; background: #e8f6ee; border-color: #b9e2cb; color: #14703f; }
 .calc small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.calc button.k.ancho { grid-column: 1 / -1; }
 @media (max-width: 600px) { .calc-fab { right: 12px; bottom: 12px; } .calc { right: 12px; bottom: 76px; } }
 @media print { .calc, .calc-fab { display: none !important; } }
+/* formulas.js — botón de fórmulas a la izquierda */
+.fx-fab { position: fixed; left: 18px; bottom: 18px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: var(--navy); color: var(--gold); font: italic 700 22px/1 Georgia, 'Times New Roman', serif; box-shadow: 0 6px 20px rgba(15, 30, 61, .35); display: grid; place-items: center; }
+.fx-fab:hover { background: #17305f; }
+.fx-fab:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.fx-fab[aria-expanded="true"] { background: var(--gold); color: var(--navy); }
+.fx-panel { position: fixed; left: 18px; bottom: 84px; z-index: 91; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 100px); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 40px rgba(15, 30, 61, .3); padding: 12px; font-family: inherit; }
+.fx-panel[hidden] { display: none; }
+.fx-h { display: flex; align-items: center; justify-content: space-between; color: var(--navy); margin-bottom: 8px; }
+.fx-x { all: unset; cursor: pointer; font-size: 22px; line-height: 1; padding: 2px 8px; border-radius: 6px; color: var(--muted); }
+.fx-x:hover { background: var(--soft); } .fx-x:focus-visible { outline: 3px solid var(--gold); }
+.fx-q { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; }
+.fx-q:focus { outline: 3px solid var(--gold); outline-offset: 0; }
+.fx-chips { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
+.fx-chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.fx-chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.fx-chip:focus-visible { outline: 3px solid var(--gold); }
+.fx-list { overflow-y: auto; display: grid; gap: 6px; overscroll-behavior: contain; padding-right: 2px; }
+.fx-it { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.fx-it[open] { border-color: var(--gold); }
+.fx-it summary { cursor: pointer; padding: 8px 10px; display: grid; gap: 3px; list-style: none; }
+.fx-it summary::-webkit-details-marker { display: none; }
+.fx-n { font-weight: 700; color: var(--navy); font-size: 13.5px; }
+.fx-it code { font-family: inherit; font-size: 13px; color: #7a4b00; background: #fff8e1; padding: 3px 7px; border-radius: 6px; line-height: 1.35; }
+.fx-c { padding: 2px 10px 10px; display: grid; gap: 6px; }
+.fx-c label { display: grid; gap: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.fx-c input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+.fx-c input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.fx-r { display: flex; justify-content: space-between; align-items: baseline; background: var(--soft); border-radius: 8px; padding: 7px 10px; }
+.fx-r span { font-size: 12px; color: var(--muted); font-weight: 600; } .fx-r b { color: var(--navy); font-size: 17px; font-variant-numeric: tabular-nums; }
+.fx-nota { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.fx-acc { display: flex; gap: 6px; justify-content: flex-end; }
+.fx-acc button { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.fx-acc button:hover { background: var(--soft); }
+.fx-vacio { margin: 8px; font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) { .fx-fab { left: 12px; bottom: 12px; } .fx-panel { left: 12px; right: 12px; width: auto; bottom: 76px; } }
+@media print { .fx-fab, .fx-panel { display: none !important; } }

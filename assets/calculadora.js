@@ -6,18 +6,30 @@
   var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var r2 = function (n) { return Math.round((n + Number.EPSILON) * 100) / 100; };
 
-  // evaluador seguro (sin eval): + − × ÷ ( ) y números
+  // evaluador seguro (sin eval): + − × ÷ ( ) % y números
+  // % como en las calculadoras: 200 + 10% = 220 · 200 − 10% = 180 · 200 × 10% = 20 · 10% = 0.10
   function evaluar(txt) {
     var s = String(txt || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/[\s,]/g, '');
     if (!s) return NaN;
-    var i = 0;
-    function expr() { var v = term(); while (s[i] === '+' || s[i] === '-') { var o = s[i++], w = term(); v = o === '+' ? v + w : v - w; } return v; }
-    function term() { var v = fact(); while (s[i] === '*' || s[i] === '/') { var o = s[i++], w = fact(); v = o === '*' ? v * w : v / w; } return v; }
+    var i = 0, pct = false;
+    function expr() {
+      var v = term().v;
+      while (s[i] === '+' || s[i] === '-') { var o = s[i++], t = term(), w = t.p ? v * t.v : t.v; v = o === '+' ? v + w : v - w; }
+      return v;
+    }
+    function term() {
+      pct = false; var v = fact(), solo = pct;
+      while (s[i] === '*' || s[i] === '/') { var o = s[i++]; solo = false; var w = fact(); v = o === '*' ? v * w : v / w; }
+      return { v: v, p: solo };
+    }
     function fact() {
+      var v;
       if (s[i] === '-') { i++; return -fact(); }
       if (s[i] === '+') { i++; return fact(); }
-      if (s[i] === '(') { i++; var v = expr(); if (s[i] !== ')') return NaN; i++; return v; }
-      var m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i)); if (!m) return NaN; i += m[0].length; return parseFloat(m[0]);
+      if (s[i] === '(') { i++; v = expr(); if (s[i] !== ')') return NaN; i++; }
+      else { var m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i)); if (!m) return NaN; i += m[0].length; v = parseFloat(m[0]); }
+      if (s[i] === '%') { i++; pct = true; v = v / 100; }
+      return v;
     }
     var r = expr(); return i === s.length && isFinite(r) ? r : NaN;
   }
@@ -37,11 +49,12 @@
     '<h4>Porcentaje del valor</h4><div class="calc-g c5">' +
     ['1.5', '3', '10', '12', '29.5'].map(function (p) { return tecla(p + '%', 'pct', 'data-p="' + p + '" title="' + p + ' % del valor actual"'); }).join('') + '</div>' +
     '<h4>Teclado</h4><div class="calc-g c4">' +
-    tecla('C', 'op', 'data-k="C"') + tecla('⌫', 'op', 'data-k="B" aria-label="Borrar"') + tecla('(', 'op', 'data-k="("') + tecla(')', 'op', 'data-k=")"') +
-    tecla('7', '', 'data-k="7"') + tecla('8', '', 'data-k="8"') + tecla('9', '', 'data-k="9"') + tecla('÷', 'op', 'data-k="÷"') +
-    tecla('4', '', 'data-k="4"') + tecla('5', '', 'data-k="5"') + tecla('6', '', 'data-k="6"') + tecla('×', 'op', 'data-k="×"') +
-    tecla('1', '', 'data-k="1"') + tecla('2', '', 'data-k="2"') + tecla('3', '', 'data-k="3"') + tecla('−', 'op', 'data-k="−"') +
-    tecla('0', '', 'data-k="0"') + tecla('.', '', 'data-k="."') + tecla('=', 'eq', 'data-k="="') + tecla('+', 'op', 'data-k="+"') + '</div>' +
+    tecla('C', 'op', 'data-k="C"') + tecla('⌫', 'op', 'data-k="B" aria-label="Borrar"') + tecla('%', 'op', 'data-k="%" title="Porcentaje: 200 + 10% = 220 · 200 − 10% = 180 · 200 × 10% = 20"') + tecla('÷', 'op', 'data-k="÷"') +
+    tecla('7', '', 'data-k="7"') + tecla('8', '', 'data-k="8"') + tecla('9', '', 'data-k="9"') + tecla('×', 'op', 'data-k="×"') +
+    tecla('4', '', 'data-k="4"') + tecla('5', '', 'data-k="5"') + tecla('6', '', 'data-k="6"') + tecla('−', 'op', 'data-k="−"') +
+    tecla('1', '', 'data-k="1"') + tecla('2', '', 'data-k="2"') + tecla('3', '', 'data-k="3"') + tecla('+', 'op', 'data-k="+"') +
+    tecla('(', 'op', 'data-k="("') + tecla('0', '', 'data-k="0"') + tecla('.', '', 'data-k="."') + tecla(')', 'op', 'data-k=")"') +
+    tecla('=', 'eq ancho', 'data-k="="') + '</div>' +
     '<div class="calc-g c3" style="margin-top:10px" id="calcAcc">' +
     tecla('Copiar', '', 'data-a="copiar"') + tecla('→ Debe', 'go', 'data-a="debe"') + tecla('→ Haber', 'go', 'data-a="haber"') + '</div>';
   document.body.appendChild(fab); document.body.appendChild(panel);
@@ -52,7 +65,7 @@
   if (window.matchMedia && matchMedia('(pointer: coarse)').matches) inp.setAttribute('inputmode', 'none'); // en celular se usa el teclado de la calculadora
 
   function valor() { return evaluar(inp.value); }
-  function vista() { var v = valor(); out.innerHTML = inp.value.trim() && !isNaN(v) && /[+\-×÷*/−(]/.test(inp.value.replace(/^-/, '')) ? '= <b>' + fmt(v) + '</b>' : ''; }
+  function vista() { var v = valor(); out.innerHTML = inp.value.trim() && !isNaN(v) && /[+\-×÷*/−(%]/.test(inp.value.replace(/^-/, '')) ? '= <b>' + fmt(v) + '</b>' : ''; }
   function poner(n) { inp.value = String(r2(n)); vista(); inp.focus(); }
   function aviso(m) { out.innerHTML = m; }
 
@@ -60,11 +73,11 @@
     panel.hidden = !si; fab.setAttribute('aria-expanded', String(si));
     if (si) { inp.focus({ preventScroll: true }); inp.select(); }
   }
-  fab.onclick = function () { abrir(panel.hidden); };
+  fab.onclick = function () { if (panel.hidden && innerWidth < 760) { var fx = document.getElementById('fxPanel'); if (fx && !fx.hidden) document.getElementById('fxFab').click(); } abrir(panel.hidden); };
   panel.querySelector('#calcX').onclick = function () { abrir(false); fab.focus(); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden && panel.contains(document.activeElement)) { abrir(false); fab.focus(); } });
 
-  inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^\d.+\-*/×÷−()\s,]/g, ''); vista(); });
+  inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^\d.+\-*/×÷−()%\s,]/g, ''); vista(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); igual(); } });
   function igual() { var v = valor(); if (isNaN(v)) { aviso('Revisa la operación'); return false; } poner(v); return true; }
 
