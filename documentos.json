@@ -4944,7 +4944,7 @@
    "bytes": 1209361
   },
   {
-   "id": "e23d8720d249",
+   "id": "99d4fea65198",
    "espacio": "Contabilidad",
    "curso": "Dinámica del Plan Contable",
    "tipo": "entrega",
@@ -4952,9 +4952,9 @@
    "titulo": "AA3 · Guía de exposición",
    "autor": null,
    "paginas": null,
-   "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v2.pdf",
-   "huella": "5edb0bb0e37a",
-   "bytes": 119257
+   "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v3.pdf",
+   "huella": "c9e29d87e1be",
+   "bytes": 124959
   },
   {
    "id": "378d1730a37c",
@@ -5029,10 +5029,10 @@
    "sesion": null,
    "titulo": "AA3: ¿Cuánto ganó POLITON de verdad?",
    "autor": null,
-   "paginas": 17,
+   "paginas": 19,
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
-   "huella": "f2fb6f874fb8",
-   "bytes": 9280470
+   "huella": "5d1bb10def30",
+   "bytes": 10206626
   },
   {
    "id": "cba75b2847fc",
