@@ -130,14 +130,14 @@ window.PONENCIAS = [
   },
   {
     "id": "dpc-aa3-politon",
-    "titulo": "AA3: POLITON E.I.R.L. · Elementos 0, 9 y 8",
-    "subtitulo": "Cuentas de orden, gasto por función, cierre en cascada y estados financieros al 30/11/2026",
+    "titulo": "AA3: ¿Cuánto ganó POLITON de verdad?",
+    "subtitulo": "Ajustes y elementos 0, 9 y 8 en lenguaje sencillo · POLITON E.I.R.L. al 30/11/2026",
     "categoria": "Contabilidad",
     "subcategoria": "Dinámica de Plan Contable",
     "fecha": "2026-12-04",
     "fechaTexto": "Diciembre 2026",
     "lugar": "IES CERTUS",
-    "resumen": "Exposición final del equipo Los Contables: quién expone qué, video de apertura «¿Cuánto me queda?», unión de la AA1 y la AA2 en 66 asientos, ajustes (suministros, depreciación y amortización), elemento 0 (consignación y garantía), elemento 9 (tabla de distribución y la 791), cierre con el elemento 8 del margen comercial a la utilidad neta, impuesto a la renta MYPE, Estado de Situación Financiera y Estado de Resultados. Con enlaces al informe y a cada hoja del Excel.",
+    "resumen": "Exposición final del equipo Los Contables (versión 2). Una ruta de 5 paradas guía al público: ajustes (desgaste y materiales usados), lo que no es nuestro (elemento 0), para qué se gastó (elemento 9), la escalera de la ganancia (elemento 8) e impuesto, y resultados. Cada diapositiva tiene una idea, un número grande y la frase «En simple». Video de apertura «¿Cuánto me queda?» y enlaces al informe y al Excel.",
     "etiquetas": [
       "PCGE",
       "Elemento 0",
@@ -150,7 +150,7 @@ window.PONENCIAS = [
     "videos": 1,
     "ruta": "dinamica-de-plan-contable/dpc-aa3-politon/",
     "pdf": "dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
-    "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=7acd5332",
+    "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=4cb3694d",
     "oculto": false,
     "origen": "pptx"
   }
