@@ -1,7 +1,7 @@
 """Pone el mismo menú superior en todas las páginas públicas de politon.pe/joseguzman.
 
 Uso:  python3 tools/menu.py        (vuelve a escribir el <nav> de la barra superior; se puede correr las veces que quieras)
-Menú: Sobre mí · Estudios · Ponencias · Actividades · AML. Las páginas de Contabilidad, Derecho, Maestría y Sistemas
+Menú: Sobre mí · Estudios · Ponencias · Actividades · AML · CV. Las páginas de Contabilidad, Derecho, Maestría y Sistemas
 cuelgan de «Estudios» (/estudios/). Si agregas una página pública nueva con la barra <header class="top">, vuelve a correrlo.
 No toca admin/, control/, cuentas-claras/, paginas/, aml/moderar/ ni las presentaciones (tienen su propia barra).
 """
@@ -11,7 +11,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 FUERA = ('admin/', 'control/', 'cuentas-claras/', 'paginas/', 'aml/moderar/', 'entrada/', 'tools/', 'node_modules/')
 ESTUDIOS = ('estudios/', 'contabilidad/', 'derecho/', 'maestria/', 'sistemas/')
 ITEMS = [('Sobre mí', '#sobre-mi', None, True), ('Estudios', 'estudios/', ESTUDIOS, False), ('Ponencias', 'ponencias/', ('ponencias/',), False),
-         ('Actividades', 'actividades/', ('actividades/',), False), ('AML', 'aml/', ('aml/',), False)]
+         ('Actividades', 'actividades/', ('actividades/',), False), ('AML', 'aml/', ('aml/',), False), ('CV', 'cv/', ('cv/',), False)]
 
 
 def menu(rel):

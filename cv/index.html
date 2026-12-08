@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de vida | Jose Manuel Guzmán Valverde</title>
+<meta name="description" content="Hoja de vida de Jose Manuel Guzmán Valverde con las constancias que respaldan cada estudio, experiencia y curso. Se puede armar y descargar en estilo Harvard, en PDF o Word.">
+<link rel="canonical" href="https://politon.pe/joseguzman/cv/">
+<meta name="author" content="Jose Manuel Guzmán Valverde">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://politon.pe/joseguzman/cv/">
+<meta property="og:title" content="Hoja de vida | Jose Manuel Guzmán Valverde">
+<meta property="og:description" content="Estudios, experiencia, cursos, ponencias y premios, cada uno con su constancia.">
+<meta property="og:image" content="https://politon.pe/joseguzman/assets/img/og-image.jpg">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1E3D">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/contabilidad.css">
+<link rel="stylesheet" href="../assets/cv.css">
+</head>
+<body data-root="../">
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="../"><i class="mono">JG</i><span>Jose Manuel Guzmán</span></a>
+  <nav><a class="opt" href="../#sobre-mi">Sobre mí</a><a href="../estudios/">Estudios</a><a href="../ponencias/">Ponencias</a><a href="../actividades/">Actividades</a><a href="../aml/">AML</a><a href="../cv/" aria-current="page">CV</a></nav>
+</div></header>
+
+<main class="cx">
+  <div class="cx-head">
+    <div>
+      <div class="kick">Hoja de vida</div>
+      <h1>Mi CV con sus constancias</h1>
+      <p class="sub">Cada estudio, trabajo, curso y premio con el documento que lo respalda. Elige un CV de partida, marca lo que quieres incluir y descárgalo en estilo Harvard, en PDF o Word.</p>
+    </div>
+  </div>
+
+  <div class="cv-perfiles" id="perfiles" role="radiogroup" aria-label="CV de partida"></div>
+
+  <div class="cv-grid">
+    <aside class="cv-panel" id="panel">
+      <div class="cv-bajar">
+        <button class="btn navy" id="bPdf"><i data-icon="FaFilePdf"></i> Descargar PDF</button>
+        <button class="btn line" id="bWord"><i data-icon="FaFileAlt"></i> Descargar Word</button>
+      </div>
+      <p class="cv-cuenta" id="cuenta"></p>
+      <label class="cv-op"><input type="checkbox" id="oFoto"> Incluir mi foto</label>
+      <label class="cv-op"><input type="checkbox" id="oEnl"> Enlazar cada constancia en el PDF y el Word</label>
+      <details class="cv-det" id="dDatos">
+        <summary>Datos de contacto</summary>
+        <label>Teléfono <input type="tel" id="cTel" autocomplete="tel" placeholder="Para el CV descargado"></label>
+        <label>Correo <input type="email" id="cMail" autocomplete="email" placeholder="Para el CV descargado"></label>
+        <p class="cv-nota">Se guardan solo en este navegador y van únicamente en el archivo que descargas. No se publican en la web.</p>
+      </details>
+      <details class="cv-det" id="dRes">
+        <summary>Perfil (resumen)</summary>
+        <textarea id="cRes" rows="8"></textarea>
+        <button class="lnk" id="bRes" type="button">Volver al texto sugerido</button>
+      </details>
+      <div class="cv-acc">
+        <button class="lnk" id="bSug" type="button">Volver a la selección sugerida</button>
+        <button class="lnk" id="bTodo" type="button">Marcar todo</button>
+        <button class="lnk" id="bNada" type="button">Desmarcar todo</button>
+      </div>
+      <p class="cv-nota" id="estado" role="status"></p>
+    </aside>
+
+    <section class="cv-main">
+      <nav class="vtabs" role="tablist" id="tabs">
+        <button role="tab" data-v="elegir"><i data-icon="FaCheckCircle"></i> Elegir</button>
+        <button role="tab" data-v="vista"><i data-icon="FaEye"></i> Vista previa</button>
+        <button role="tab" data-v="constancias"><i data-icon="FaCertificate"></i> Constancias</button>
+      </nav>
+      <section id="v-elegir" class="view"></section>
+      <section id="v-vista" class="view" hidden></section>
+      <section id="v-constancias" class="view" hidden></section>
+    </section>
+  </div>
+</main>
+
+<footer class="foot noprint"><div class="wrap"><span>© 2026 Jose Manuel Guzmán Valverde</span><span>Copias de las constancias con el DNI, el RUC, los montos y los correos tachados. Originales a solicitud.</span></div></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/cv-datos.js"></script>
+<script src="../assets/cv.js"></script>
+</body>
+</html>

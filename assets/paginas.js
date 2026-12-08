@@ -12,6 +12,7 @@ window.PAGINAS = [
       { nombre: 'Curso Dinámica del Plan Contable', url: 'https://politon.pe/joseguzman/contabilidad/curso/', desc: 'Ruta del curso, evaluaciones, casos, cuestionarios y materiales de CERTUS.', privada: true, editar: 'contabilidad/curso' },
       { nombre: 'Actividades y certificados', url: 'https://politon.pe/joseguzman/actividades/', desc: 'Calendario de talleres, ponencias, congresos y logros, con fotos, videos y certificados.', editar: 'actividades' },
       { nombre: 'Asamblea Metropolitana de Lima', url: 'https://politon.pe/joseguzman/aml/', desc: 'Mi representación de la sociedad civil: rendición de cuentas, sesiones, normas y documentos.', editar: 'aml' },
+      { nombre: 'Hoja de vida (CV)', url: 'https://politon.pe/joseguzman/cv/', desc: 'Mi CV con sus constancias: elijo qué incluir y lo descargo en estilo Harvard, en PDF o Word.', editar: 'cv' },
       { nombre: 'Mis estudios', url: 'https://politon.pe/joseguzman/estudios/', desc: 'Acceso a todas mis carreras y cursos, con buscador: Maestría, Derecho, Sistemas y Contabilidad.', editar: 'estudios' },
       { nombre: 'Maestría en Estudios Parlamentarios y Electorales', url: 'https://politon.pe/joseguzman/maestria/', desc: 'Cursos de la maestría (FDCP, UNMSM) con sus clases, lecturas y documentos.', editar: 'maestria' },
       { nombre: 'Desarrollo de Sistemas de Información', url: 'https://politon.pe/joseguzman/sistemas/', desc: 'Cursos del Instituto Continental con sus temas, recursos y mis entregas.', editar: 'sistemas' },
