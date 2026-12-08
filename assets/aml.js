@@ -86,6 +86,21 @@
     });
   }
 
+  // ---------------------------------------------------------------- música (campaña Lima participa)
+  var M = A.musica || [];
+  if (M.length && $('#musica')) {
+    $('#musica').innerHTML = '<h2 class="am-h">Lima participa: la canción</h2><p class="intro">Canciones para invitar a toda Lima a participar. Escúchalas y compártelas.</p>' +
+      M.map(function (m) {
+        return '<article class="am-tema" id="' + esc(m.id) + '"><img src="' + esc(m.portada) + '" alt="" loading="lazy" width="120" height="120"><div class="am-tema-c">' +
+          '<div class="am-ap-h"><span class="tag">' + esc(m.genero) + '</span><span class="am-mut">' + esc(m.duracion) + ' · ' + fecha(m.fecha) + '</span></div>' +
+          '<h3>' + esc(m.titulo) + '</h3><p>' + esc(m.resumen) + '</p>' +
+          '<audio controls preload="none" src="' + esc(m.audio) + '"></audio>' +
+          '<details><summary>Ver la letra</summary><pre class="am-letra">' + esc(m.letra) + '</pre></details>' +
+          '<p class="am-mut am-cred">' + esc(m.creditos) + '</p>' +
+          '<div class="am-a"><a class="chip" href="' + esc(m.audio) + '" download>' + ico('FaDownload') + ' Descargar MP3</a></div></div></article>';
+      }).join('');
+  }
+
   // ---------------------------------------------------------------- rendición de cuentas
   var R = A.rendicion || [];
   h = '<h2 class="am-h">Rendición de cuentas</h2><p class="intro">Como representante debo informar por escrito, tras cada periodo de sesiones, lo que hice con el mandato (art. 27 del reglamento). Lo publico aquí para cualquier persona, no solo para las organizaciones que votaron.</p>';

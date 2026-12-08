@@ -19,7 +19,7 @@
    El buzón ciudadano guarda en Firestore (aml-aportes y aml-contactos); se modera en /aml/moderar/. Reglas: ver CLAUDE.md.
    Los PDF van en aml/documentos/ con nombre limpio y no se renombran después (Marginalia guarda notas por ruta). */
 window.AML = {
- "revisado": "2026-12-04",
+ "revisado": "2026-12-08",
  "representacion": [
   {
    "periodo": "2026 – 2028",
@@ -94,6 +94,41 @@ window.AML = {
   }
  ],
  "documentos": [
+  {
+   "grupo": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "items": [
+    {
+     "titulo": "Proyecto «Asamblea Ciudadana de San Juan de Lurigancho · Tantanakuy» (v1)",
+     "detalle": "Metodología, aliados, cronograma y recursos · 6 páginas",
+     "fecha": "2026-12-08",
+     "archivo": "documentos/proyecto-asamblea-ciudadana-sjl-v1.pdf"
+    },
+    {
+     "titulo": "Carta N.° 012-2026 · Propuesta de coorganización a la Municipalidad de San Juan de Lurigancho",
+     "detalle": "Por presentar en enero de 2027",
+     "fecha": "2026-12-08",
+     "archivo": "documentos/carta-012-2026-politon-aml-municipalidad-sjl-v1.pdf"
+    },
+    {
+     "titulo": "Carta N.° 013-2026 · Pedido de apoyo al campus San Juan de Lurigancho de la Universidad César Vallejo",
+     "detalle": "Por presentar en enero de 2027",
+     "fecha": "2026-12-08",
+     "archivo": "documentos/carta-013-2026-politon-aml-ucv-campus-sjl-v1.pdf"
+    },
+    {
+     "titulo": "Carta N.° 014-2026 · Comunicación a la Secretaría Técnica de la Asamblea Metropolitana",
+     "detalle": "Por presentar en enero de 2027",
+     "fecha": "2026-12-08",
+     "archivo": "documentos/carta-014-2026-politon-aml-secretaria-tecnica-v1.pdf"
+    },
+    {
+     "titulo": "Carta N.° 015-2026 · Modelo de invitación a las organizaciones del distrito",
+     "detalle": "Modelo",
+     "fecha": "2026-12-08",
+     "archivo": "documentos/carta-015-2026-politon-aml-invitacion-organizaciones-v1.pdf"
+    }
+   ]
+  },
   {
    "grupo": "Mis propuestas normativas",
    "items": [
@@ -387,6 +422,10 @@ window.AML = {
   [
    "2026-12-02",
    "Publico la guía ciudadana para pedir información pública, apelar ante el Tribunal de Transparencia y acudir al Poder Judicial, y sumo a mi agenda las Casas de la Juventud, la formación de los representantes y un espacio de coordinación antes de cada sesión."
+  ],
+  [
+   "2027-03-20",
+   "Primera Asamblea Ciudadana, en San Juan de Lurigancho (fecha propuesta, por confirmar con los aliados)."
   ]
  ],
  "agenda": {
@@ -487,6 +526,13 @@ window.AML = {
     "icono": "FaCommentDots",
     "objetivo": "Que cualquier persona pueda ver, opinar y seguir lo que hago con el mandato.",
     "acciones": [
+     {
+      "titulo": "Asambleas Ciudadanas en los distritos",
+      "detalle": "Jornadas abiertas en las que vecinos y organizaciones construyen y votan su agenda para llevarla a la Asamblea Metropolitana, con seguimiento público a los 90 días. La primera, en San Juan de Lurigancho (propuesta: sábado 20 de marzo de 2027); luego, una en cada una de las cuatro Limas.",
+      "herramienta": "Asamblea Ciudadana · Tantanakuy",
+      "base": "Ordenanza N.° 2497-2022, art. 27; Ley N.° 27783, art. 17",
+      "estado": "En curso"
+     },
      {
       "titulo": "Buzón ciudadano con respuesta pública",
       "detalle": "Comentarios, sugerencias, propuestas y alertas de la ciudadanía, publicados con mi respuesta.",
@@ -954,6 +1000,20 @@ window.AML = {
     }
    ],
    "temaBuzon": "Calendario único de participación"
+  }
+ ],
+ "musica": [
+  {
+   "id": "corazon-de-mi-ciudad",
+   "titulo": "Corazón de mi ciudad",
+   "genero": "Cumbia norteña",
+   "fecha": "2026-12-08",
+   "duracion": "2:32",
+   "audio": "musica/corazon-de-mi-ciudad-v1.mp3",
+   "portada": "musica/corazon-de-mi-ciudad-portada-p.jpg",
+   "resumen": "La primera canción de la campaña «Lima participa»: una cumbia para invitar a los 43 distritos a llevar su voz a la Asamblea Metropolitana.",
+   "creditos": "Letra: Jose Manuel Guzmán Valverde · Música, arreglos y voces generados con inteligencia artificial (Google Flow Music)",
+   "letra": "[Intro]\n¡Y esto va pa' toda Lima, mi gente!\n¡Norte, Sur, Este y Centro!\n¡Lima participa!\n\n[Verso 1]\nMi barrio tiene sueños que iluminan la ciudad\ntiene manos que trabajan desde muy temprano\nLa vecina del mercado, el chico del colegio\ntodos tienen algo que decirle a Lima\n\n[Precoro]\nY yo no me quedo callado\nno me quedo mirando de lado\nsi mi voz también es Lima\n¡a la Asamblea voy yo!\n\n[Coro]\n¡Lima participa! Corazón de mi ciudad\ncuarenta y tres distritos que se quieren escuchar\n¡Lima participa! Levanta la mano ya\nque tu barrio tiene voz y la vamos a llevar\n\n[Saludos]\n¡Un saludo pa' San Juan de Lurigancho!\n¡Pa' Villa El Salvador, pa' Comas, pa' Ate!\n¡Pa' toda la juventud que propone!\n¡Bailando, bailando!\n\n[Verso 2]\nQue la calle tenga luz, que el parque tenga vida\nque la juventud no espere sentada en la esquina\nCuando el alcalde escucha y el pueblo se organiza\nla ciudad se pone linda, la ciudad sonríe\n\n[Precoro]\nY yo no me quedo callado\nno me quedo mirando de lado\nsi mi voz también es Lima\n¡a la Asamblea voy yo!\n\n[Coro x2]\n¡Lima participa! Corazón de mi ciudad\ncuarenta y tres distritos que se quieren escuchar\n¡Lima participa! Levanta la mano ya\nque tu barrio tiene voz y la vamos a llevar\n\n[Final]\n¡Asamblea Metropolitana de Lima!\n¡Lima participa!"
   }
  ]
 }

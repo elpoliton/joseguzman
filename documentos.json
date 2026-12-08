@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-08",
- "total": 396,
+ "total": 401,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5033,6 +5033,71 @@
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
    "huella": "5d1bb10def30",
    "bytes": 10206626
+  },
+  {
+   "id": "5f3a2f2e3bae",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Proyecto «Asamblea Ciudadana de San Juan de Lurigancho · Tantanakuy» (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/proyecto-asamblea-ciudadana-sjl-v1.pdf",
+   "huella": "811c82f24a66",
+   "bytes": 170825
+  },
+  {
+   "id": "a9685daef7ac",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Carta N.° 012-2026 · Propuesta de coorganización a la Municipalidad de San Juan de Lurigancho",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-012-2026-politon-aml-municipalidad-sjl-v1.pdf",
+   "huella": "9ebf890c49f9",
+   "bytes": 67136
+  },
+  {
+   "id": "40e8e3cae1c3",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Carta N.° 013-2026 · Pedido de apoyo al campus San Juan de Lurigancho de la Universidad César Vallejo",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-013-2026-politon-aml-ucv-campus-sjl-v1.pdf",
+   "huella": "e940b1f0cf38",
+   "bytes": 65637
+  },
+  {
+   "id": "9d3ac7cbd9d2",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Carta N.° 014-2026 · Comunicación a la Secretaría Técnica de la Asamblea Metropolitana",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-014-2026-politon-aml-secretaria-tecnica-v1.pdf",
+   "huella": "dac9fdabadb1",
+   "bytes": 65423
+  },
+  {
+   "id": "ec8ecbebfd1b",
+   "espacio": "Asamblea Metropolitana",
+   "curso": "Asamblea Ciudadana · San Juan de Lurigancho",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Carta N.° 015-2026 · Modelo de invitación a las organizaciones del distrito",
+   "autor": null,
+   "paginas": null,
+   "url": "aml/documentos/carta-015-2026-politon-aml-invitacion-organizaciones-v1.pdf",
+   "huella": "e12555f8525b",
+   "bytes": 62218
   },
   {
    "id": "cba75b2847fc",
