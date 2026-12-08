@@ -176,3 +176,11 @@ html.noche { background: #fff; filter: invert(.92) hue-rotate(180deg); }
 html.noche img, html.noche video, html.noche canvas, html.noche iframe, html.noche embed, html.noche object, html.noche picture, html.noche header.top, html.noche .no-inv { filter: invert(1) hue-rotate(180deg); }
 html.noche header.top img, html.noche picture img, html.noche .no-inv img, html.noche .no-inv canvas { filter: none; }
 @media print { html.noche { filter: none; } html.noche * { filter: none !important; } }
+
+/* pie: accesos discretos (tools/menu.py) */
+footer.foot .pie-links { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+footer.foot .pie-links span { color: #8f9bb6; }
+footer.foot .pie-links a { color: #dbe3f3; text-decoration: none; border-bottom: 1px dotted #6f7d9c; }
+footer.foot .pie-links a:hover { color: #fff; border-bottom-color: #fff; }
+@media (min-width: 641px) and (max-width: 980px) { .top .brand { font-size: 15px; gap: 8px; } .top .brand span { white-space: nowrap; } .top nav a { padding-left: 8px; padding-right: 8px; white-space: nowrap; } }
+@media (min-width: 641px) and (max-width: 760px) { .top nav a.opt { display: none; } }

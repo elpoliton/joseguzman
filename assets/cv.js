@@ -169,7 +169,7 @@
   // ---------------------------------------------------------------- constancias
   function pintarConstancias() {
     var docs = D.ITEMS.filter(function (i) { return i.doc; }).sort(porOrden);
-    $('#v-constancias').innerHTML = '<p class="cv-docs-nota">' + docs.length + ' constancias en PDF. Son copias con el DNI, el RUC, los montos de los contratos y los correos tachados; los originales se muestran a solicitud.</p>' +
+    $('#v-constancias').innerHTML = '<p class="cv-docs-nota">' + docs.length + ' constancias en PDF. En las constancias de servicios al Estado se tachan solo los montos de los contratos.</p>' +
       '<div class="cv-docs">' + docs.map(function (i) {
         return '<a class="cv-doc" href="' + ROOT + i.doc + '" target="_blank" rel="noopener"><div class="im"><img src="' + ROOT + i.doc.replace(/\.pdf$/, '-p.jpg') + '" alt="" loading="lazy"></div>' +
           '<div class="tx"><b>' + esc(SEC[i.sec].estilo === 'bloque' ? i.cargo : i.titulo) + '</b><span>' + esc(SEC[i.sec].estilo === 'bloque' ? i.titulo : i.cargo) + (i.fecha ? ' · ' + esc(i.fecha) : '') + '</span></div></a>';
