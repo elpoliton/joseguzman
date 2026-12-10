@@ -1,4 +1,4 @@
-/* Mi contador Ripley — app web (PWA). Datos en Firebase: apps/ripley/usuarios/{uid}; equipo en apps/ripley/equipos/{código}. */
+/* Mi contador Ripley — app web (PWA). Proyecto de Firebase propio (firebase.js): usuarios/{uid}; equipo en equipos/{código}. */
 {
 
 const $=s=>document.querySelector(s);
@@ -85,21 +85,22 @@ async function compress(file,max,q){
 }
 function useLocal(){lsLoad();store=local;myUid='local';setStatus('Solo en este celular');$('#login').hidden=true;resetInputs();render()}
 let F=null,base=null;
-const TEAM=c=>F.db.collection('apps').doc('ripley').collection('equipos').doc(String(c).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30));
+const TEAM=c=>F.db.collection('equipos').doc(String(c).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30));
 async function init(){
-  $('#gIn').onclick=async()=>{$('#lMsg').textContent='Abriendo Google…';try{await Nube.entrar()}catch(e){$('#lMsg').textContent=Nube.mensajeError(e)}};
+  $('#gIn').onclick=async()=>{$('#lMsg').textContent='Abriendo Google…';try{await RipleyNube.entrar()}catch(e){$('#lMsg').textContent=RipleyNube.mensajeError(e)}};
   $('#gLocal').onclick=()=>{escribirLS('jg-ripley-modo','local');useLocal()};
   if(leerLS('jg-ripley-modo','')==='local'){useLocal();return}
-  if(!window.Nube){$('#lMsg').textContent='No se pudo cargar la conexión. Revisa el internet.';return}
-  try{F=await Nube.cargar();try{await F.db.enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){$('#lMsg').textContent='Sin conexión con Firebase. Puedes usar la app solo en este celular.';return}
+  if(!window.RipleyNube){$('#lMsg').textContent='No se pudo cargar la conexión. Revisa el internet.';return}
+  if(!RipleyNube.configurado()){$('#lMsg').textContent=RipleyNube.mensajeError({code:'sin-config'});$('#gIn').disabled=true;return}
+  try{F=await RipleyNube.cargar();try{await F.db.enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){$('#lMsg').textContent='Sin conexión con la base de datos. Puedes usar la app solo en este celular.';return}
   let started=false;
-  F.auth.onAuthStateChanged(u=>{try{localStorage.setItem('jg-nube-sesion',u?'1':'0')}catch(e){}
+  F.auth.onAuthStateChanged(u=>{
     if(!u){$('#login').hidden=false;$('#lMsg').textContent='';return}
     $('#login').hidden=true;$('#uName').textContent=u.displayName||u.email||'';if(started)return;started=true;startCloud(u)});
 }
 function startCloud(u){
   const uid=u.uid;myUid=uid;
-  base=F.db.collection('apps').doc('ripley').collection('usuarios').doc(uid);const col=base.collection('ventas'),ccol=base.collection('clientes'),fcol=base.collection('fotos');
+  base=F.db.collection('usuarios').doc(uid);const col=base.collection('ventas'),ccol=base.collection('clientes'),fcol=base.collection('fotos');
   store={
     save:v=>col.doc(v.id).set(v),
     async del(id){const v=ventas.find(x=>x.id===id);await col.doc(id).delete();for(const f of [...((v&&v.fotos)||[]),...((v&&v.fotosK)||[])])if(f&&f.fs)fcol.doc(f.fs).delete().catch(()=>{})},
@@ -117,7 +118,7 @@ function startCloud(u){
   col.orderBy('ts','desc').limit(3000).onSnapshot({includeMetadataChanges:false},s=>{
     ventas=s.docs.map(d=>({...d.data(),id:d.id}));
     if(!s.metadata.fromCache){clearTimeout(t0);setStatus('Guardado en tu cuenta ✓')}
-    render()},e=>{clearTimeout(t0);setStatus(Nube.mensajeError(e))});
+    render()},e=>{clearTimeout(t0);setStatus(RipleyNube.mensajeError(e))});
   ccol.limit(3000).onSnapshot(s=>{clientes=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
   let synced=false;
   base.collection('dias').limit(800).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});dias=o;render();if(!synced&&!s.metadata.fromCache){synced=true;setTimeout(syncEquipo,1500)}},()=>{});
@@ -820,7 +821,7 @@ function renderHor(){
   $('#horTab').innerHTML=`<thead><tr><th>Asesor</th>${DSEM.map(([k,l])=>`<th${k===hoyK?' class="hoyc"':''}>${l}</th>`).join('')}<th>Break</th>${ed?'<th></th>':''}</tr></thead><tbody>${f.length?f.map((x,i)=>`<tr><td>${ed?`<input type="text" data-hn="${i}" value="${esc(x.n)}" maxlength="30" style="min-width:110px">`:esc(x.n)}</td>${DSEM.map(([k])=>{const v=(x.d||{})[k]||'';return `<td${k===hoyK?' class="hoyc"':''}>${ed?`<select data-hd="${i}" data-k="${k}">${TOPT.map(([o,l])=>`<option value="${o}"${o===v?' selected':''}>${l}</option>`).join('')}</select>`:`<span class="tt t${v||'x'}">${esc((TOPT.find(o=>o[0]===v)||TOPT[0])[1])}</span>`}</td>`}).join('')}<td>${ed?`<input type="time" data-hb="${i}" value="${esc(x.b||'')}">`:esc(x.b?h12(x.b):'—')}</td>${ed?`<td><button class="rv" data-hx="${i}" aria-label="Quitar fila">Quitar</button></td>`:''}</tr>`).join(''):`<tr><td colspan="9" class="empty">Aún no hay horarios. Toca «Editar horario» para agregarlos.</td></tr>`}</tbody>`}
 $('#horEd').onclick=async()=>{if(!horEdit){horEdit=JSON.parse(JSON.stringify(horario||{filas:[]}));if(!horEdit.filas.length){const names=[...new Set([cfg.alias||'Yo',...equipo.map(m=>m.alias||m.cod).filter(Boolean)])];horEdit.filas=names.map(n=>({n,d:{},b:''}))}renderHor();return}
   const h={filas:horEdit.filas.filter(x=>x.n.trim()).map(x=>({n:x.n.trim().slice(0,30),d:x.d||{},b:x.b||''})),upd:Date.now()};
-  try{await store.saveHorario(h);horario=h;horEdit=null;renderHor();toast('Horario guardado')}catch(e){toast('No se pudo guardar: '+(Nube&&Nube.mensajeError?Nube.mensajeError(e):''))}};
+  try{await store.saveHorario(h);horario=h;horEdit=null;renderHor();toast('Horario guardado')}catch(e){toast('No se pudo guardar: '+RipleyNube.mensajeError(e))}};
 $('#horCan').onclick=()=>{horEdit=null;renderHor()};
 $('#horAdd').onclick=()=>{horEdit.filas.push({n:'',d:{},b:''});renderHor()};
 $('#horTab').addEventListener('input',e=>{if(!horEdit)return;const t=e.target;if(t.dataset.hn!=null)horEdit.filas[+t.dataset.hn].n=t.value;if(t.dataset.hb!=null)horEdit.filas[+t.dataset.hb].b=t.value});
@@ -844,7 +845,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
       for(const [k,d] of Object.entries(Dd))if(/^\d{4}-\d{2}-\d{2}$/.test(k))await store.saveDia(k,d);
       if(o.cfg&&typeof o.cfg==='object'){const c={...cfg};['meta','vendedor','webSeguros','brk','alias','links','dniModo'].forEach(k=>{if(o.cfg[k]!=null&&!(k==='vendedor'&&cfg.vendedor))c[k]=o.cfg[k]});await store.saveCfg(c)}
       syncEquipo(true);$('#bkMsg').textContent='Listo: importé '+n+' registros.'}catch(x){$('#bkMsg').textContent='Se detuvo la importación en '+n+' de '+tot+'. Puedes volver a intentarlo.'}}};
-$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');location.reload();return}try{await Nube.salir()}catch(e){}location.reload()};
+$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');location.reload();return}try{await RipleyNube.salir()}catch(e){}location.reload()};
 $('#goAj').onclick=ajustes;
 $('#masMenu').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 $$('.back').forEach(b=>b.onclick=()=>go('res'));
