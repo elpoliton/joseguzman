@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4a1877">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Contador">
+<title>Mi contador Ripley</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="login" hidden><div class="box">
+  <h1>Mi contador</h1>
+  <p>Tus ventas, clientes y reportes en un solo lugar. Entra con tu cuenta de Google para guardarlo en la nube y verlo en cualquier equipo.</p>
+  <button class="g" id="gIn">Entrar con Google</button>
+  <button class="l" id="gLocal">Usar sin cuenta (solo en este celular)</button>
+  <p id="lMsg" role="status"></p>
+</div></div>
+
+<div id="tbar" hidden><div class="wrap tb"><div><b id="tbT"></b><span id="tbS"></span></div><div class="tbb" id="tbB"></div></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><h1>Mi contador Ripley</h1><div class="status" id="status">Cargando…</div></div>
+    <div class="dayrow">
+      <button id="prev" aria-label="Día anterior">‹</button>
+      <div class="daytxt"><b id="dayLbl">Hoy</b><span id="dateLbl"></span></div>
+      <button id="next" aria-label="Día siguiente">›</button>
+    </div>
+    <div class="big">
+      <div><div class="num" id="nT">0</div><div class="unit">tarjetas vendidas</div></div>
+      <div class="split">
+        <div><span>Automáticas</span><b id="nA">0</b></div>
+        <div><span>Activas</span><b id="nAc">0</b></div>
+        <div><span>Silver · Gold</span><b id="nSG">0 · 0</b></div>
+      </div>
+    </div>
+    <div class="meta"><div class="bar"><i id="metaBar" style="width:0"></i></div><button id="metaBtn">Meta: <b id="metaN">5</b> · Ajustes</button></div>
+    <div class="hb"><button id="brkBtn">Salir a break</button><button id="abBtn">+1 Abordé a un cliente</button><button id="abMinus" aria-label="Quitar un abordaje">−1</button></div>
+    <p class="efx" id="efx"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="pisos" id="pisos"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="instBar" hidden><span id="instTxt">Instala la app en tu celular</span><button id="instBtn">Instalar</button></div>
+  <!-- HOY -->
+  <div id="vHoy">
+    <section class="card agenda" id="agHoy" hidden>
+      <h2 id="agT">Para escribir hoy</h2>
+      <ul class="list" id="agList"></ul>
+    </section>
+    <section class="card" id="reg">
+      <h2 id="regT">Registrar venta</h2>
+      <button class="vt" id="vtBtn">Cronometrar esta venta (opcional)</button>
+      <div class="field"><span class="fl">¿En qué piso estás?</span>
+        <div class="seg" id="fPiso"><button data-v="1">Piso 1</button><button data-v="2">Piso 2</button><button data-v="3">Piso 3</button></div></div>
+      <div class="field"><span class="fl">Turno</span>
+        <div class="seg" id="fTurno"><button data-v="manana">Mañana</button><button data-v="noche">Noche</button></div></div>
+      <div class="field"><span class="fl">Tarjeta</span>
+        <div class="seg" id="fTar"><button data-v="">Sin tarjeta</button><button data-v="auto">Automática</button><button data-v="activa">Activa</button></div></div>
+      <div class="field" id="tipoF"><span class="fl">Tipo de tarjeta</span>
+        <div class="seg" id="fTipo"><button data-v="silver">Silver</button><button data-v="gold">Gold</button></div>
+        <label class="fl" for="fUlt4" style="margin-top:10px">Últimos 4 dígitos de la tarjeta</label>
+        <input type="text" id="fUlt4" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Ej.: 1234" style="max-width:160px"></div>
+      <div class="field"><span class="fl">Préstamo</span>
+        <div class="chips" id="fPres"><button data-v="1">Vendí préstamo</button></div></div>
+      <div class="field" id="montoF"><label class="fl" for="fMonto">Monto del préstamo (S/)</label>
+        <input type="number" id="fMonto" inputmode="decimal" min="0" step="0.01" placeholder="Ej.: 5000"></div>
+      <div class="field"><span class="fl">Seguros vendidos (KPI)</span>
+        <div class="chips" id="fKpi"><button data-v="1">KPI 1 · Seg. préstamo</button><button data-v="2">KPI 2 · Seg. tarjeta</button><button data-v="3">KPI 3 · Seg. vida</button></div>
+        <p class="note" id="kpiHint"></p></div>
+      <div class="field"><span class="fl">Fotos del ticket</span>
+        <div class="thumbs" id="fFotos"></div>
+        <label class="up"><input type="file" id="fFile" accept="image/*" multiple>+ Tomar o subir foto</label>
+        <button class="read" id="readBtn" hidden>Leer datos del ticket</button>
+        <p class="ocr" id="ocrMsg" role="status"></p></div>
+      <div class="field" id="segF"><span class="fl">Fotos de los seguros (KPI)</span>
+        <div class="thumbs" id="fFotosK"></div>
+        <label class="up"><input type="file" id="fFileK" accept="image/*" multiple>+ Foto del seguro</label></div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="fDni" id="dniLbl">DNI del cliente</label>
+          <input type="text" id="fDni" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="8 dígitos"></div>
+        <div class="field"><label class="fl" for="fVend">Código del vendedor de tienda</label>
+          <input type="text" id="fVend" maxlength="20" autocomplete="off" placeholder="Ej.: 123456"></div>
+        <div class="field"><label class="fl" for="fFecha">Fecha</label><input type="date" id="fFecha"></div>
+        <div class="field"><label class="fl" for="fHora">Hora</label><input type="time" id="fHora"></div>
+      </div>
+      <div class="field"><label class="fl" for="fNota">Nota (opcional)</label>
+        <input type="text" id="fNota" maxlength="120" placeholder="Ej.: compró TV, llamar el lunes"></div>
+      <div class="field" id="regF"><span class="fl">¿Ya lo registraste?</span><div class="checks" id="fReg"></div></div>
+      <div class="row"><button class="primary" id="save">Guardar venta</button><button class="ghost" id="cancel" hidden>Cancelar</button></div>
+    </section>
+    <section class="card">
+      <h2 id="listT">Ventas del día</h2>
+      <ul class="list" id="list"></ul>
+      <button class="primary" id="goRep" style="width:100%;margin-top:12px">Ver reporte con gráficos (PDF / Excel)</button>
+      <button class="copy" id="copyDay">Copiar reporte del día (para WhatsApp)</button>
+    </section>
+  </div>
+
+  <!-- PENDIENTES -->
+  <div id="vPen" hidden>
+    <section class="card">
+      <h2>Checklist de registro</h2>
+      <p class="note" style="margin:0 0 12px">Marca cada producto cuando ya esté registrado en su sistema. Lo que no marques queda aquí como pendiente.</p>
+      <div class="seg" id="penF"><button data-v="pend">Pendientes</button><button data-v="all">Todo (7 días)</button></div>
+      <ul class="list" id="penList" style="margin-top:12px"></ul>
+    </section>
+  </div>
+
+  <!-- CLIENTES -->
+  <div id="vCli" hidden>
+    <section class="card">
+      <h2>Mis clientes</h2>
+      <div class="seg" id="cliF"><button data-v="hoy">Por contactar</button><button data-v="pros">Prospectos</button><button data-v="reg">Regresarán</button><button data-v="seg">Seguimiento</button><button data-v="vend">Vendidos</button><button data-v="all">Todos</button></div>
+      <div class="field" style="margin:12px 0 0"><label class="fl" for="cliQ">Buscar por nombre, celular o DNI</label><input type="text" id="cliQ" autocomplete="off"></div>
+      <ul class="list" id="cliList" style="margin-top:8px"></ul>
+      <details class="add" id="cliAdd">
+        <summary id="cliT">+ Agregar cliente</summary>
+        <div class="field"><span class="fl">Llenar con foto (IA)</span>
+          <label class="up" id="cUpL"><input type="file" id="cFile" accept="image/*">+ Tomar foto de sus datos</label>
+          <p class="ocr" id="cOcr" role="status">Foto de una nota, su DNI, una captura de WhatsApp o una solicitud: la IA llena los campos. La foto no se guarda.</p></div>
+        <div class="grid2">
+          <div class="field"><label class="fl" for="cNom">Nombre</label><input type="text" id="cNom" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label class="fl" for="cCel">Celular</label><input type="tel" id="cCel" maxlength="12" inputmode="tel" autocomplete="off" placeholder="9 dígitos"></div>
+          <div class="field"><label class="fl" for="cDni">DNI (opcional)</label><input type="text" id="cDni" maxlength="8" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label class="fl" for="cProx">Agendar para el día</label><input type="date" id="cProx"></div>
+          <div class="field"><label class="fl" for="cHora">Hora</label><input type="time" id="cHora"></div>
+          <div class="field"><label class="fl" for="cMot">Motivo</label><input type="text" id="cMot" maxlength="60" placeholder="Ej.: oferta de préstamo"></div>
+        </div>
+        <div class="field"><span class="fl">Interés</span><div class="chips" id="cInt"><button data-v="tarjeta">Tarjeta</button><button data-v="prestamo">Préstamo</button><button data-v="seguro">Seguro</button></div></div>
+        <div class="field"><span class="fl">Estado</span><div class="seg" id="cEst"><button data-v="prospecto">Prospecto</button><button data-v="contactado">Contactado</button><button data-v="regresa">Regresará</button><button data-v="vendido">Vendido</button><button data-v="no">No interesado</button></div></div>
+        <div class="field"><label class="fl" for="cNota">Notas</label><textarea id="cNota" maxlength="400" placeholder="Ej.: tiene oferta de S/ 3,000, prefiere que lo llamen en la tarde"></textarea></div>
+        <div class="row"><button class="primary" id="cSave">Guardar cliente</button><button class="ghost" id="cCancel" hidden>Cancelar</button></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- SIMULADOR -->
+  <div id="vSim" hidden>
+    <section class="card">
+      <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Simulador de préstamo</h2><button class="ghost back" style="min-height:44px">Volver</button></div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="sMonto">Monto (S/)</label><input type="number" id="sMonto" inputmode="decimal" min="0" step="100" value="5000"></div>
+        <div class="field"><label class="fl" for="sTea">TEA (%)</label><input type="number" id="sTea" inputmode="decimal" min="0" step="0.01" value="45"></div>
+      </div>
+      <div class="field"><span class="fl">Plazo</span><div class="seg" id="sPlazoP"><button data-v="6">6</button><button data-v="12">12</button><button data-v="18">18</button><button data-v="24">24</button><button data-v="36">36</button><button data-v="48">48</button></div>
+        <label class="fl" for="sPlazo" style="margin-top:8px">Meses</label><input type="number" id="sPlazo" inputmode="numeric" min="1" max="120" value="12"></div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="sDesg">Desgravamen (% mensual del saldo)</label><input type="number" id="sDesg" inputmode="decimal" min="0" step="0.001" value="0"></div>
+        <div class="field"><label class="fl" for="sFijo">Otros cargos fijos al mes (S/)</label><input type="number" id="sFijo" inputmode="decimal" min="0" step="0.1" value="0"></div>
+      </div>
+      <div class="simres" id="simRes"></div>
+      <button class="copy" id="simCopy">Copiar simulación para el cliente</button>
+      <details class="add"><summary>Ver cronograma de pagos</summary><div class="scroll"><table id="simTab"></table></div></details>
+      <p class="note">Cálculo referencial con cuota fija (método francés). La TEA, los seguros y la cuota final los da el sistema del banco según la evaluación del cliente.</p>
+    </section>
+  </div>
+
+  <!-- REPORTE -->
+  <div id="vRep" hidden>
+    <section class="card">
+      <div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Reporte de ventas</h2><button class="ghost" id="repBack" style="min-height:44px">Volver</button></div>
+      <div class="seg" id="repR" style="margin-top:12px"><button data-v="dia">Día</button><button data-v="semana">Semana</button><button data-v="mes">Mes</button></div>
+      <p class="note" id="repSub" style="font-size:14px"></p>
+      <div class="rt" id="repTiles"></div>
+      <h3 class="rh" id="ch1T">Ventas por hora</h3><div class="chart"><canvas id="ch1" role="img" aria-label="Gráfico de ventas por hora"></canvas></div>
+      <h3 class="rh" id="ch4T">Comparación con días anteriores</h3><div class="chart"><canvas id="ch4" role="img" aria-label="Gráfico de comparación con periodos anteriores"></canvas></div>
+      <h3 class="rh">Productos vendidos</h3><div class="chart"><canvas id="ch2" role="img" aria-label="Gráfico de productos vendidos"></canvas></div>
+      <h3 class="rh">Tarjetas por piso y turno</h3><div class="chart"><canvas id="ch3" role="img" aria-label="Gráfico de tarjetas por piso y turno"></canvas></div>
+      <h3 class="rh">Comparación con el equipo</h3><p class="note" id="eqNote" style="margin-top:0"></p>
+      <div class="scroll"><table id="eqTab"></table></div><div class="chart" id="ch5W"><canvas id="ch5" role="img" aria-label="Gráfico de tarjetas por asesor"></canvas></div>
+      <h3 class="rh">Detalle de ventas</h3><div class="scroll"><table id="repTab"></table></div>
+      <h3 class="rh">Fotos de tickets (<span id="repNF">0</span>)</h3><div class="thumbs" id="repFotos"></div>
+      <label class="ck" style="margin-top:16px"><input type="checkbox" id="repInc" checked>Incluir fotos de tickets en el PDF</label>
+      <div class="row" style="margin-top:12px"><button class="primary" id="dlPdf">Descargar PDF</button><button class="primary" id="dlXls" style="background:#1d7a50">Descargar Excel</button></div>
+      <p class="ocr" id="repMsg" role="status"></p>
+      <p class="note">Los tickets pueden tener datos de clientes: envía el PDF solo a tu supervisor y por el canal que el banco autorice. En el reporte el DNI sale enmascarado.</p>
+    </section>
+  </div>
+
+  <!-- ANÁLISIS -->
+  <div id="vAna" hidden>
+    <section class="card">
+      <h2>Análisis de mis ventas</h2>
+      <p class="note" style="margin:-6px 0 14px">Como una tabla dinámica de Excel: elige cómo agrupar, qué medir y filtra. Arriba te lo explico en simple.</p>
+      <div class="field"><span class="fl">Atajos</span><div class="chips" id="aPreset"><button data-v="piso">Piso × turno</button><button data-v="hora">Mejores horas</button><button data-v="dia">Mejores días</button><button data-v="seg">Seguros</button><button data-v="mes">Meses del año</button><button data-v="monto">Monto por semana</button></div></div>
+      <div class="field"><span class="fl">Periodo</span><div class="seg" id="aPer"><button data-v="hoy">Hoy</button><button data-v="semana">Semana</button><button data-v="mes">Mes</button><button data-v="anio">Año</button><button data-v="todo">Todo</button><button data-v="rango">Fechas</button></div>
+        <div class="grid2" id="aRango" style="margin-top:8px"><div><label class="fl" for="aA">Desde</label><input type="date" id="aA"></div><div><label class="fl" for="aB">Hasta</label><input type="date" id="aB"></div></div></div>
+      <div class="grid3">
+        <div class="field"><label class="fl" for="aFila">Agrupar por</label><select id="aFila"></select></div>
+        <div class="field"><label class="fl" for="aCol">Separar en columnas por</label><select id="aCol"></select></div>
+        <div class="field"><label class="fl" for="aMed">Medir</label><select id="aMed"></select></div>
+      </div>
+      <div class="field"><span class="fl">Filtrar</span>
+        <div class="chips" id="aFP"><button data-v="1">Piso 1</button><button data-v="2">Piso 2</button><button data-v="3">Piso 3</button></div>
+        <div class="chips" id="aFT" style="margin-top:8px"><button data-v="manana">Mañana</button><button data-v="noche">Noche</button></div>
+        <div class="chips" id="aFR" style="margin-top:8px"><button data-v="tarjeta">Con tarjeta</button><button data-v="prestamo">Con préstamo</button><button data-v="seguro">Con seguro</button></div></div>
+      <p class="say" id="aTxt"></p>
+      <div class="chart" style="height:240px"><canvas id="aCh" role="img" aria-label="Gráfico del análisis"></canvas></div>
+      <div class="scroll" style="margin-top:12px"><table id="aTab" class="pivot"></table></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="aXls" style="background:#1d7a50">Descargar Excel</button><button class="ghost" id="aCopy">Copiar resumen</button></div>
+      <p class="ocr" id="aMsg" role="status"></p>
+    </section>
+  </div>
+
+  <!-- HORARIOS -->
+  <div id="vHor" hidden>
+    <section class="card">
+      <div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Horarios del equipo</h2><button class="ghost back" style="min-height:44px">Volver</button></div>
+      <p class="note" id="horSub"></p>
+      <h3 class="rh">Hoy trabajan</h3><div class="rt" id="horHoy"></div>
+      <div class="scroll"><table id="horTab" class="hor"></table></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="horEd">Editar horario</button><button class="ghost" id="horAdd" hidden>+ Agregar asesor</button><button class="ghost" id="horCan" hidden>Cancelar</button></div>
+    </section>
+  </div>
+
+  <!-- MÁS: menú, enlaces, resumen, respaldo -->
+  <div id="vRes" hidden>
+    <section class="card">
+      <h2>Más</h2>
+      <div class="menu" id="masMenu">
+        <button data-go="rep"><b>Reporte</b><span>Gráficos, PDF y Excel</span></button>
+        <button data-go="sim"><b>Simulador</b><span>Cuotas de préstamo</span></button>
+        <button data-go="hor"><b>Horarios</b><span>Turnos y breaks del equipo</span></button>
+        <button id="goAj" type="button"><b>Ajustes</b><span>Meta, equipo, IA y DNI</span></button>
+      </div>
+    </section>
+    <section class="card">
+    <section class="card">
+      <h2>Mis enlaces</h2>
+      <div class="links" id="linkList"></div>
+      <details class="add" id="linkAdd"><summary>+ Agregar enlace</summary>
+        <div class="field"><label class="fl" for="lNom">Nombre</label><input type="text" id="lNom" maxlength="40" placeholder="Ej.: Valorados"></div>
+        <div class="field"><label class="fl" for="lUrl">Dirección (https://…)</label><input type="text" id="lUrl" maxlength="400" inputmode="url" autocomplete="off" placeholder="https://"></div>
+        <button class="primary" id="lSave" style="width:100%">Guardar enlace</button>
+      </details>
+    </section>
+    <section class="card">
+      <h2>Resumen</h2>
+      <button class="primary" id="goRep2" style="width:100%;margin-bottom:12px">Ver reporte con gráficos (PDF / Excel)</button>
+      <div class="seg" id="rRange"><button data-v="semana">Esta semana</button><button data-v="mes">Este mes</button><button data-v="todo">Todo</button></div>
+      <div class="rt" id="rTiles"></div>
+      <div class="scroll"><table id="rTab"></table></div>
+      <button class="copy" id="copyRange">Copiar resumen del periodo</button>
+      <div class="field" style="margin-top:16px"><label class="fl" for="qDni">Buscar venta por DNI, 4 últimos de tarjeta o código de vendedor</label>
+        <input type="text" id="qDni" inputmode="numeric" autocomplete="off" placeholder="Ej.: 1234"></div>
+      <ul class="list" id="qList"></ul>
+      <p class="note">Nunca escribas el número completo de una tarjeta: la app solo guarda sus 4 últimos dígitos.</p>
+    </section>
+    <section class="card">
+      <h2>Respaldo y cuenta</h2>
+      <p class="note" style="margin-top:-6px">Descarga todo (ventas, clientes, fotos y horarios) en un archivo, o trae un respaldo, por ejemplo el del contador anterior.</p>
+      <div class="row"><button class="primary" id="bkExp">Descargar respaldo</button><label class="up" style="margin:0"><input type="file" id="bkFile" accept=".json,application/json">Importar respaldo</label></div>
+      <p class="ocr" id="bkMsg" role="status"></p>
+      <div class="row" style="align-items:center;justify-content:space-between;margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><span class="note" style="margin:0">Sesión: <b id="uName">—</b></span><button class="ghost" id="bkOut" style="min-height:44px">Cerrar sesión</button></div>
+    </section>
+  </div>
+</main>
+
+<nav><button id="tHoy" data-view="hoy">Hoy</button><button id="tPen" data-view="pen">Pendientes<span class="dot" id="penDot" hidden></span></button><button id="tCli" data-view="cli">Clientes<span class="dot" id="cliDot" hidden></span></button><button id="tAna" data-view="ana">Análisis</button><button id="tRes" data-view="res">Más</button></nav>
+<div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+
+<script src="../assets/nube.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
