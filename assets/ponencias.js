@@ -9,7 +9,7 @@ window.PONENCIAS = [
     "fecha": "2026-12-11",
     "fechaTexto": "Diciembre 2026",
     "lugar": "PCM · Secretaría de Integridad Pública y Secretaría de Gobierno y Transformación Digital (virtual)",
-    "resumen": "Ponencia en el encuentro virtual «Innovación cívica por la integridad: soluciones que nacen desde la ciudadanía» (Semana de la Integridad 2026). Presenta el Laboratorio de Innovación Política Digital y Alertas de participación ciudadana (politon.pe/participacion): una web y un boletín diario que avisan dónde, cuándo y cómo participar, con fuente oficial y plazo. Cierra con nuestras propuestas en la Asamblea Metropolitana de Lima: el Calendario Metropolitano Único de Participación y la restitución de la Subgerencia de la Juventud.",
+    "resumen": "Ponencia en el encuentro virtual «Innovación cívica por la integridad: soluciones que nacen desde la ciudadanía» (Semana de la Integridad 2026). Presenta el Laboratorio de Innovación Política Digital y Alertas de participación ciudadana (politon.pe/participacion): una web y un boletín diario que avisan dónde, cuándo y cómo participar, con fuente oficial y plazo. Cierra con enlaces a politon.pe/participacion y al Huecómetro, y una mención a nuestras propuestas de participación ciudadana en la Asamblea Metropolitana de Lima.",
     "etiquetas": [
       "Participación ciudadana",
       "Integridad pública",
@@ -21,7 +21,7 @@ window.PONENCIAS = [
     "diapositivas": 7,
     "videos": 0,
     "ruta": "ciencia-politica/innovacion-civica-integridad/",
-    "pdf": "ciencia-politica/innovacion-civica-integridad/media/innovacion-civica-integridad-v3.pdf",
+    "pdf": "ciencia-politica/innovacion-civica-integridad/media/innovacion-civica-integridad-v4.pdf",
     "portada": "ciencia-politica/innovacion-civica-integridad/diapos/01.jpg",
     "oculto": false,
     "origen": "pdf"
