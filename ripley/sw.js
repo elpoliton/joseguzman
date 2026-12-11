@@ -1,7 +1,7 @@
 /* sw.js — Mi contador Ripley sin conexión. Primero la red (siempre la última versión); si no hay internet, la copia guardada.
    Los datos no pasan por aquí: Firebase los guarda en el celular y los sube al volver el internet. */
-var CACHE = 'contador-ripley-v5';
-var BASE = ['./', 'index.html', 'app.js?v=4', 'app.css?v=4', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'firebase.js?v=1'];
+var CACHE = 'contador-ripley-v6';
+var BASE = ['./', 'index.html', 'app.js?v=5', 'app.css?v=5', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'firebase.js?v=1'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASE); }).catch(function () { })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('contador-ripley-') === 0 && x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {

@@ -35,8 +35,10 @@ const blank=()=>({piso:form?form.piso:savedPiso(),turno:form?form.turno:savedTur
 form=blank();
 let cform={int:[],est:'prospecto',fotos:[]},cUp=0;
 const maskDni=d=>{d=onlyDigits(d);return d?(d.length>4?'••••'+d.slice(-4):'••••'+d):''};
-const verDni=(id,d)=>shown.has(id)&&onlyDigits(d).length>4?onlyDigits(d):maskDni(d);
-const ojo=(id,d)=>onlyDigits(d).length>4?`<button class="rv" data-rv="${esc(id)}" aria-label="${shown.has(id)?'Ocultar':'Ver'} DNI completo">${shown.has(id)?'Ocultar':'Ver'}</button>`:'';
+let verTodoDni=false;try{verTodoDni=localStorage.getItem('ripley-ver-dni')==='1'}catch(e){}
+const verDni=(id,d)=>(verTodoDni||shown.has(id))&&onlyDigits(d).length>4?onlyDigits(d):maskDni(d);
+const repFull=()=>{const x=document.getElementById('repCel');return!!(x&&x.checked)};const dniRep=d=>repFull()?onlyDigits(d):maskDni(d);
+const ojo=(id,d)=>!verTodoDni&&onlyDigits(d).length>4?`<button class="rv" data-rv="${esc(id)}" aria-label="${shown.has(id)?'Ocultar':'Ver'} DNI completo">${shown.has(id)?'Ocultar':'Ver'}</button>`:'';
 const webSeg=()=>cfg.webSeguros||'la web de seguros';
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -239,7 +241,7 @@ function renderPen(){
     :`<p class="empty">${penMode==='pend'?'Todo registrado. ¡Bien!':'Sin ventas con registro en los últimos 7 días.'}</p>`;
 }
 const dupDniTxt=c=>{if(!c.dni||onlyDigits(c.dni).length<4)return'';const n=clientes.filter(x=>x.id!==c.id&&x.dni&&mismoDni(x.dni,c.dni)).length;return n?' · <span class="late">DNI repetido en '+n+' cliente'+(n>1?'s':'')+' más</span>':''};
-function renderCli(){
+function renderCli(){{const b=$('#dniAll');if(b){b.textContent=verTodoDni?'🙈 Ocultar DNI':'👁 Mostrar DNI completos';b.setAttribute('aria-pressed',verTodoDni)}}
   $$('#cliF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cliMode));
   const q=cliQ.trim().toLowerCase(),qd=onlyDigits(q);
   let lst=clientes.filter(c=>cliMode==='all'||(cliMode==='hoy'&&cliDue(c))||(cliMode==='pros'&&(c.est==='prospecto'||c.est==='contactado'))||(cliMode==='reg'&&c.est==='regresa')||(cliMode==='vend'&&c.est==='vendido'));
@@ -394,6 +396,7 @@ $('#penF').onclick=e=>{const b=e.target.closest('button');if(b){penMode=b.datase
 const resetCli=()=>{$$('#cliAdd input.filled,#cliAdd textarea.filled').forEach(i=>i.classList.remove('filled'));cliEdit=null;cform={int:[],est:'prospecto',fotos:[]};cDupMsg('');for(const id of ['cNom','cCel','cDni','cProx','cHora','cMot','cNota'])$('#'+id).value='';const cf=$('#cFecha');if(cf){cf.value=today();cf.max=today()}};
 $('#cliF').onclick=e=>{const b=e.target.closest('button');if(b){cliMode=b.dataset.v;renderCli()}};
 $('#cliQ').addEventListener('input',e=>{cliQ=e.target.value;renderCli()});
+$('#dniAll').onclick=()=>{verTodoDni=!verTodoDni;try{localStorage.setItem('ripley-ver-dni',verTodoDni?'1':'')}catch(e){}render()};
 $('#cInt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;cform.int=cform.int.includes(v)?cform.int.filter(x=>x!==v):[...cform.int,v];renderCli()};
 $('#cEst').onclick=e=>{const b=e.target.closest('button');if(b){cform.est=b.dataset.v;renderCli()}};
 $('#cDni').addEventListener('input',e=>{const d=onlyDigits(e.target.value).slice(0,8);if(d!==e.target.value)e.target.value=d;revisarDni()});
@@ -446,6 +449,102 @@ $('#cFile').onchange=async e=>{
     else $('#cOcr').textContent='Fotos guardadas, pero no se pudieron leer. Llena los datos a mano.'}
   cReading=false;$('#cUpL').style.opacity=''};
 for(const id of ['cNom','cCel','cDni','cNota'])$('#'+id).addEventListener('input',e=>e.target.classList.remove('filled'));
+
+const CHAT_NOIA='Para usar el asistente, pon tu llave de Anthropic en Más › Ajustes (la misma que lee las fotos).';
+const chatOk=()=>!!iaCfg.llave;
+async function chatLLM(msgs,{signal,onText}){
+  const tools=CHAT_TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));
+  const m=msgs.map(x=>({role:x.role,content:x.content}));
+  for(let i=0;i<6;i++){let r;
+    try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':iaCfg.llave,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:iaCfg.modelo||'claude-haiku-5-5',max_tokens:1200,tools,messages:m})})}
+    catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
+    if(!r.ok)throw{code:r.status===401||r.status===403?'not_granted':r.status===429?'rate_limited':'upstream_error'};
+    const j=await r.json(),content=j.content||[],uses=content.filter(c=>c.type==='tool_use');
+    const txt=content.filter(c=>c.type==='text').map(c=>c.text).join('');
+    if(!uses.length||j.stop_reason!=='tool_use'){onText(txt);return txt}
+    if(txt)onText(txt+'\n…');
+    m.push({role:'assistant',content});const res=[];
+    for(const u of uses){const t=CHAT_TOOLS.find(x=>x.name===u.name);let out,err=false;
+      try{out=t?await t.execute(u.input||{}):{error:'Herramienta desconocida'}}catch(e){out={error:String(e&&e.message||e)};err=true}
+      res.push({type:'tool_result',tool_use_id:u.id,content:JSON.stringify(out).slice(0,12000),is_error:err})}
+    m.push({role:'user',content:res})}
+  return 'Me tomó demasiados pasos. Pregúntamelo de otra forma.'}
+
+/* ---------- asistente (chat) ---------- */
+const CHAT_LS='ripley-chat-v1';let chat=[],chatBusy=null;
+try{chat=JSON.parse(localStorage.getItem(CHAT_LS)||'[]').slice(-30)}catch(e){chat=[]}
+const chatSave=()=>{try{localStorage.setItem(CHAT_LS,JSON.stringify(chat.slice(-30)))}catch(e){}};
+function chatSys(){const d=new Date(),q=cfg.alias||'Jose Manuel';
+  return 'Eres el asistente del contador de ventas de '+q+', asesor financiero de Banco Ripley en tienda (Perú). Hoy es '+fmt(today())+' de '+d.getFullYear()+', son las '+h12(pad(d.getHours())+':'+pad(d.getMinutes()))+'. '
+  +'Tu trabajo es que sea más productivo: decirle a quién contactar y en qué orden, cómo va frente a su meta ('+(cfg.meta||5)+' tarjetas por día), qué le falta registrar, redactar mensajes de WhatsApp cortos, cordiales y sin presión para sus clientes, darle speech de venta breve, y preparar resúmenes claros para su supervisor. '
+  +'Productos: tarjeta de crédito Ripley (Silver o Gold; se registran como automáticas o activas), préstamos y Súper Efectivo (automáticos o activos) y seguros que cuentan como KPI: KPI1 seguro del préstamo, KPI2 seguro de tarjeta (S/ 16.90) y KPI3 seguro de vida (S/ 16.90). '
+  +'Usa SIEMPRE las herramientas para leer sus datos reales; no inventes cifras, clientes, tasas ni condiciones del banco. Si te preguntan una tasa, requisito o promoción que no está en los datos, dilo y sugiere confirmarlo en los canales oficiales del banco. '
+  +'Para agendar, anotar o cambiar el estado de un cliente usa la herramienta correspondiente; si hay más de un cliente que coincide, pregunta cuál antes de cambiar nada. Para un WhatsApp a un cliente usa enlace_whatsapp y pon el enlace que te devuelve en tu respuesta. '
+  +'Responde en español peruano, breve, en frases cortas y listas cortas para leer en el celular. Nunca escribas números de tarjeta ni claves.'}
+const findCli=id=>clientes.find(c=>c.id===id);
+const cliOut=c=>{const s=c.seg||[],l=s[s.length-1];return{id:c.id,nombre:c.nombre||'',celular:onlyDigits(c.cel)||'',dni_ultimos4:onlyDigits(c.dni).slice(-4)||'',estado:c.est||'prospecto',
+  interes:(c.int||[]).join(', '),agendado:c.prox?citaTxt(c):'',por_contactar:!!cliDue(c),atrasado:!!(c.prox&&c.prox<today()&&cliDue(c)),motivo:c.motivo||'',nota:(c.nota||'').slice(0,200),
+  ultimo_contacto:l?(SEGT[l.t]||'Nota')+' '+fdt(l.ts)+(l.x?' — '+l.x:''):'',registrado:c.creado?short(dkey(new Date(c.creado))):''}};
+const CHAT_TOOLS=[
+ {name:'resumen_ventas',description:'Cifras reales de ventas del asesor en un periodo: tarjetas (automáticas/activas, Silver/Gold), préstamos (automáticos/activos y monto), seguros KPI, abordajes, efectividad, días trabajados y pendientes de registro.',
+  inputSchema:{type:'object',properties:{periodo:{type:'string',enum:['hoy','semana','mes','todo']}},required:['periodo']},
+  execute({periodo}){const t=today();const r=periodo==='hoy'?[t,t]:rangeOf(periodo==='todo'?'todo':periodo==='semana'?'semana':'mes');const M=metrics(r),s=M.s;
+   return{desde:r[0],hasta:r[1],ventas:M.n,tarjetas:s.t,automaticas:s.a,activas:s.ac,silver:s.sil,gold:s.gol,prestamos:s.p,prestamos_automaticos:s.pa,prestamos_activos:s.pac,monto_prestamos:s.monto,
+    seguro_prestamo:s.k[0],seguro_tarjeta:s.k[1],seguro_vida:s.k[2],abordados:M.ab,efectividad:M.ef==null?null:Math.round(M.ef*100)+'%',dias_trabajados:M.nd2,minutos_break:Math.round(M.brk),pendientes_registro:s.pend,meta_tarjetas_dia:cfg.meta||5}}},
+ {name:'buscar_clientes',description:'Lista los clientes del asesor. filtro: por_contactar (agendados para hoy o atrasados), regresan, prospectos, vendidos, todos. texto opcional para buscar por nombre, celular o DNI.',
+  inputSchema:{type:'object',properties:{filtro:{type:'string',enum:['por_contactar','regresan','prospectos','vendidos','todos']},texto:{type:'string'}},required:['filtro']},
+  execute({filtro,texto}){let L=clientes.filter(c=>filtro==='todos'||(filtro==='por_contactar'&&cliDue(c))||(filtro==='regresan'&&c.est==='regresa')||(filtro==='prospectos'&&(c.est==='prospecto'||c.est==='contactado'||!c.est))||(filtro==='vendidos'&&c.est==='vendido'));
+   const q=String(texto||'').trim().toLowerCase(),qd=onlyDigits(q);if(q)L=clientes.filter(c=>String(c.nombre||'').toLowerCase().includes(q)||(qd.length>=3&&(onlyDigits(c.cel).includes(qd)||onlyDigits(c.dni).includes(qd))));
+   L.sort((a,b)=>((a.prox||'9999')+(a.hora||'')).localeCompare((b.prox||'9999')+(b.hora||'')));return{total:L.length,clientes:L.slice(0,25).map(cliOut)}}},
+ {name:'ventas_pendientes_registro',description:'Ventas que todavía no están marcadas como registradas (Valorados, web de seguros o préstamo).',
+  inputSchema:{type:'object',properties:{}},
+  execute(){const L=ventas.filter(v=>pendOf(v).length).sort((a,b)=>b.ts-a.ts).slice(0,25);return{total:ventas.filter(v=>pendOf(v).length).length,ventas:L.map(v=>({fecha:short(v.fecha),hora:v.hora,tarjeta:v.tarjeta?(v.tarjeta==='auto'?'automática':'activa')+' '+(v.tipo||''):'',prestamo:v.prestamo?soles(v.monto):'',seguros:(v.kpi||[]).map(k=>KPI[k-1]).join(', '),falta:pendOf(v).map(t=>({valorados:'Valorados',seguros:'web de seguros',prestamo:'préstamo'})[t[0]]||t[0]).join(', ')}))}}},
+ {name:'agendar_cliente',description:'Agenda a un cliente para contactarlo un día (y hora opcional). Usa el id que devuelve buscar_clientes.',
+  inputSchema:{type:'object',properties:{cliente_id:{type:'string'},fecha:{type:'string',description:'AAAA-MM-DD'},hora:{type:'string',description:'HH:MM en 24 horas'},motivo:{type:'string'}},required:['cliente_id','fecha']},
+  async execute({cliente_id,fecha,hora,motivo}){const c=findCli(cliente_id);if(!c)throw new Error('No existe ese cliente');if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha||''))throw new Error('Fecha inválida');
+   const h=/^\d{2}:\d{2}$/.test(hora||'')?hora:'';const nc=addSeg({...c,prox:fecha,hora:h,motivo:String(motivo||c.motivo||'').slice(0,60),est:c.est==='vendido'?c.est:(c.est||'prospecto')},'agenda','Agendado por el asistente para '+short(fecha)+(h?' '+h12(h):''));
+   await store.saveCli(nc);chatNote('Agendé a '+(c.nombre||'el cliente')+' para '+citaTxt(nc));return{ok:true,agendado:citaTxt(nc)}}},
+ {name:'anotar_seguimiento',description:'Guarda en el historial del cliente un contacto o nota (whatsapp, llamada, visita o nota).',
+  inputSchema:{type:'object',properties:{cliente_id:{type:'string'},tipo:{type:'string',enum:['whatsapp','llamada','visita','nota']},texto:{type:'string'}},required:['cliente_id','tipo','texto']},
+  async execute({cliente_id,tipo,texto}){const c=findCli(cliente_id);if(!c)throw new Error('No existe ese cliente');const nc=addSeg({...c,ultimo:today()},tipo,texto);if(tipo!=='nota'&&nc.est==='prospecto')nc.est='contactado';
+   await store.saveCli(nc);chatNote('Anoté en el historial de '+(c.nombre||'el cliente'));return{ok:true}}},
+ {name:'cambiar_estado_cliente',description:'Cambia el estado de un cliente.',
+  inputSchema:{type:'object',properties:{cliente_id:{type:'string'},estado:{type:'string',enum:['prospecto','contactado','regresa','vendido','no']}},required:['cliente_id','estado']},
+  async execute({cliente_id,estado}){const c=findCli(cliente_id);if(!c)throw new Error('No existe ese cliente');const E={prospecto:'Prospecto',contactado:'Contactado',regresa:'Regresará',vendido:'Vendido',no:'No interesado'};
+   await store.saveCli(addSeg({...c,est:estado},estado==='vendido'?'vendido':estado==='regresa'?'regresa':'nota','Estado: '+E[estado]+' (asistente)'));chatNote((c.nombre||'Cliente')+' ahora está como «'+E[estado]+'»');return{ok:true}}},
+ {name:'enlace_whatsapp',description:'Devuelve el enlace para abrir WhatsApp con un mensaje ya escrito para un cliente.',
+  inputSchema:{type:'object',properties:{cliente_id:{type:'string'},mensaje:{type:'string'}},required:['cliente_id','mensaje']},
+  execute({cliente_id,mensaje}){const c=findCli(cliente_id);if(!c)throw new Error('No existe ese cliente');const cel=onlyDigits(c.cel);if(cel.length!==9)return{error:'El cliente no tiene celular de 9 dígitos'};
+   return{enlace:'https://wa.me/51'+cel+'?text='+encodeURIComponent(String(mensaje).slice(0,700))}}}
+];
+function chatFmt(t){let h=esc(t);
+  h=h.replace(/https:\/\/wa\.me\/[^\s)<\]]+/g,u=>`<a class="wa" href="${u}" target="_blank" rel="noopener">Abrir WhatsApp</a>`);
+  h=h.replace(/\[([^\]]+)\]\((<a class="wa"[^>]*>)Abrir WhatsApp<\/a>\)/g,(m,txt,a)=>a+txt+'</a>');
+  h=h.replace(/(^|[\s(])(https:\/\/(?!wa\.me)[^\s)<]+)/g,(m,p,u)=>`${p}<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/^[-•]\s+/gm,'• ').replace(/\n/g,'<br>');return h}
+function chatRender(){const L=$('#chatLog');if(!L)return;
+  L.innerHTML=(chat.length?'':`<div class="msg bot">Hola, soy tu asistente. Puedo decirte a quién contactar, cómo vas con tu meta, qué te falta registrar, escribir mensajes de WhatsApp, agendar clientes y armar el resumen para tu supervisor. Toca una sugerencia o escríbeme.</div>`)
+   +chat.map(m=>`<div class="msg ${m.r==='user'?'yo':m.r==='info'?'info':'bot'}">${m.r==='user'?esc(m.t).replace(/\n/g,'<br>'):chatFmt(m.t)}</div>`).join('')
+   +(chatBusy?`<div class="msg bot" id="chatWait">${chatBusy.txt?chatFmt(chatBusy.txt):'Pensando…'}</div>`:'');
+  $('#chatChips').hidden=!!chat.length;$('#chatGo').textContent=chatBusy?'Detener':'Enviar';L.scrollTop=L.scrollHeight}
+function chatNote(t){chat.push({r:'info',t});chatSave();chatRender()}
+async function chatSend(txt){txt=String(txt||'').trim();if(!txt||chatBusy)return;
+  if(!chatOk()){chat.push({r:'user',t:txt},{r:'bot',t:CHAT_NOIA});chatSave();chatRender();return}
+  chat.push({r:'user',t:txt});chatSave();$('#chatIn').value='';chatBusy={ctl:new AbortController(),txt:''};chatRender();
+  const hist=chat.filter(m=>m.r==='user'||m.r==='bot').slice(-14);while(hist.length&&hist[0].r!=='user')hist.shift();
+  const msgs=hist.map((m,i)=>({role:m.r==='user'?'user':'assistant',content:i===0?chatSys()+'\n\n---\n\n'+m.t:m.t}));
+  try{const t=await chatLLM(msgs,{signal:chatBusy.ctl.signal,onText:x=>{if(chatBusy){chatBusy.txt=x;const w=$('#chatWait');if(w)w.innerHTML=chatFmt(x);const L=$('#chatLog');L.scrollTop=L.scrollHeight}}});
+    chat.push({r:'bot',t:t||'(Sin respuesta)'})}
+  catch(e){const c=e&&e.code;if(c!=='cancelled'&&!(e&&e.name==='AbortError'))chat.push({r:'info',t:c==='rate_limited'?'Demasiadas preguntas seguidas. Espera un momento.':c==='not_granted'?CHAT_NOIA:'No pude responder ahora. Intenta de nuevo.'})}
+  chatBusy=null;chatSave();chatRender()}
+$('#chatFab').onclick=()=>{$('#chatP').hidden=false;document.body.style.overflow='hidden';chatRender();setTimeout(()=>$('#chatIn').focus(),50)};
+$('#chatX').onclick=()=>{$('#chatP').hidden=true;document.body.style.overflow=''};
+$('#chatNew').onclick=()=>{if(chatBusy)chatBusy.ctl.abort();chat=[];chatSave();chatRender()};
+$('#chatChips').onclick=e=>{const b=e.target.closest('button');if(b)chatSend(b.textContent)};
+$('#chatF').onsubmit=e=>{e.preventDefault();if(chatBusy){chatBusy.ctl.abort();return}chatSend($('#chatIn').value)};
+$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#chatF').requestSubmit()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chatP').hidden)$('#chatX').click()});
 /* ---------- varios clientes a la vez ---------- */
 const fechaTs=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>=today())return Date.now();return new Date(k+'T12:00:00').getTime()};
 const PROMPT_CLI1='Esta captura o foto tiene datos de UN posible cliente de Banco Ripley (Perú): puede ser una nota escrita a mano, una captura de WhatsApp, su DNI, una solicitud o una tarjeta. '
@@ -664,7 +763,7 @@ function porDia(r){const out=[];const M=metrics(r);for(const k of M.dias){const 
 const cliEstados={prospecto:'Prospecto',contactado:'Contactado',regresa:'Regresará',vendido:'Vendido',no:'No interesado'};
 function cliRows(full){const ord={regresa:1,prospecto:2,contactado:3,vendido:5,no:6};
   return [...clientes].sort((a,b)=>(cliDue(b)-cliDue(a))||((ord[a.est]||4)-(ord[b.est]||4))||String(a.prox||'9').localeCompare(String(b.prox||'9'))).map(c=>{const s=c.seg||[],l=s[s.length-1],cel=onlyDigits(c.cel);
-    return{nom:(c.nombre||'Sin nombre')+(c.dni?' · DNI '+maskDni(c.dni):''),dni:c.dni?maskDni(c.dni):'—',est:cliEstados[c.est]||'Prospecto',int:(c.int||[]).map(i=>({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'})[i]).filter(Boolean).join(', ')||'—',
+    return{nom:(c.nombre||'Sin nombre')+(c.dni?' · DNI '+dniRep(c.dni):''),dni:c.dni?dniRep(c.dni):'—',est:cliEstados[c.est]||'Prospecto',int:(c.int||[]).map(i=>({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'})[i]).filter(Boolean).join(', ')||'—',
       cel:cel?(full?cel:'••••'+cel.slice(-3)):'—',prox:c.prox?citaTxt(c)+(cliDue(c)&&c.prox<today()?' (atrasado)':''):'—',ult:l?(SEGT[l.t]||'Nota')+' · '+short(dkey(new Date(l.ts))):'Sin contacto',n:s.length,mot:c.motivo||''}})}
 function repData(){const r=rangeOf(repMode),pr=prevRange(repMode,r),M=metrics(r),P=metrics(pr),lst=M.lst,s=M.s;
   let c1;if(repMode==='dia'){const hs={};lst.forEach(v=>{const h=+String(v.hora||'0').slice(0,2);hs[h]=(hs[h]||0)+1});
@@ -710,7 +809,7 @@ function drawChart(cv,items,horiz,W,H,dark){
       if(i%skip===0){g.fillStyle=mute;g.textAlign='center';g.font='500 11px Inter, sans-serif';g.fillText(it.l,x+w/2,H-bot+13)}})}}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
 function repRow(v){const prod=[v.tarjeta?('Tarjeta '+(v.tarjeta==='auto'?'automática':'activa')+(TIPO[v.tipo]?' '+TIPO[v.tipo]:'')+(v.ult4?' ••••'+v.ult4:'')):'',v.prestamo?'Préstamo '+(v.ptipo==='activo'?'activo':'automático')+' '+soles(v.monto):''].filter(Boolean).join(' + ');
-  return{fecha:v.fecha,hora:v.hora||'',piso:'Piso '+v.piso,turno:TURNO[v.turno]||'',prod:prod||'—',seg:(v.kpi||[]).map(k=>KPI[k-1]).join(', ')||'—',dni:v.dni?maskDni(v.dni):'',dur:v.dur?mmss(v.dur):'',vend:v.vendedor||'',pend:pendOf(v).length?pendOf(v).length+' pendiente(s)':'Registrado',nota:v.nota||''}}
+  return{fecha:v.fecha,hora:v.hora||'',piso:'Piso '+v.piso,turno:TURNO[v.turno]||'',prod:prod||'—',seg:(v.kpi||[]).map(k=>KPI[k-1]).join(', ')||'—',dni:v.dni?dniRep(v.dni):'',dur:v.dur?mmss(v.dur):'',vend:v.vendedor||'',pend:pendOf(v).length?pendOf(v).length+' pendiente(s)':'Registrado',nota:v.nota||''}}
 function renderRep(){
   $$('#repR button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===repMode));
   const D=repData(),{lst,s,c1,c2,c3,c4,c5,team,tiles,pr}=D;
@@ -815,7 +914,7 @@ $('#dlPdf').onclick=async()=>{const btn=$('#dlPdf');btn.disabled=true;$('#repMsg
         if(k&&k%4===0)page('Fotos (cont.)');const col=k%2,row=Math.floor(k%4/2),bx=14+col*93,by=32+row*128,bw=89,bh=116;
         const rr=Math.min(bw/im.w,bh/im.h),w=im.w*rr,h=im.h*rr;doc.setDrawColor(228,220,238);doc.rect(bx,by,bw,bh);doc.addImage(im.d,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);
         const q=repRow(v);doc.setTextColor(...MUT);doc.setFontSize(7.5);doc.text(doc.splitTextToSize(kind+' · '+short(q.fecha)+' '+q.hora+' · '+q.piso+' · '+q.prod,bw),bx,by+bh+4);k++}}
-    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text('Página '+i+' de '+n+'  ·  Generado '+new Date().toLocaleString('es-PE')+'  ·  El DNI de los clientes va oculto',14,292)}
+    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text('Página '+i+' de '+n+'  ·  Generado '+new Date().toLocaleString('es-PE')+(repFull()?'  ·  Uso interno: contiene DNI y celulares completos':'  ·  El DNI de los clientes va oculto'),14,292)}
     await saveFile(fname('pdf'),doc.output('blob'));
   }catch(e){$('#repMsg').textContent='No se pudo armar el PDF. Revisa tu conexión e intenta de nuevo.'}
   btn.disabled=false};
@@ -835,7 +934,7 @@ $('#dlXls').onclick=async()=>{const btn=$('#dlXls');btn.disabled=true;$('#repMsg
     w0['!cols']=Array(12).fill({wch:13});XLSX.utils.book_append_sheet(wb,w0,repMode==='todo'?'Por día':'Mes por día');
     const data=lst.slice().reverse().map(v=>({Fecha:v.fecha,Hora:v.hora||'',Piso:+v.piso,Turno:TURNO[v.turno]||'',Tarjeta:v.tarjeta?(v.tarjeta==='auto'?'Automática':'Activa'):'',Tipo:TIPO[v.tipo]||'','Últimos 4':v.ult4||'',
       Préstamo:v.prestamo?(v.ptipo==='activo'?'Activo':'Automático'):'','Monto préstamo (S/)':v.prestamo?Number(v.monto)||0:'','KPI 1 Seg. préstamo':(v.kpi||[]).includes(1)?1:0,'KPI 2 Seg. tarjeta':(v.kpi||[]).includes(2)?1:0,'KPI 3 Seg. vida':(v.kpi||[]).includes(3)?1:0,
-      'Tiempo de venta':v.dur?mmss(v.dur):'',DNI:v.dni?maskDni(v.dni):'','Código vendedor':v.vendedor||'','Registro':pendOf(v).length?'Pendiente: '+pendOf(v).map(t=>({valorados:'Valorados',seguros:'Seguros',prestamo:'Préstamo'})[t[0]]).join(', '):'Completo',Nota:v.nota||'',Fotos:(v.fotos||[]).length+(v.fotosK||[]).length}));
+      'Tiempo de venta':v.dur?mmss(v.dur):'',DNI:v.dni?dniRep(v.dni):'','Código vendedor':v.vendedor||'','Registro':pendOf(v).length?'Pendiente: '+pendOf(v).map(t=>({valorados:'Valorados',seguros:'Seguros',prestamo:'Préstamo'})[t[0]]).join(', '):'Completo',Nota:v.nota||'',Fotos:(v.fotos||[]).length+(v.fotosK||[]).length}));
     const w2=XLSX.utils.json_to_sheet(data.length?data:[{Fecha:'Sin ventas en este periodo'}]);w2['!cols']=Object.keys(data[0]||{Fecha:1}).map(k=>({wch:Math.max(10,k.length+2)}));XLSX.utils.book_append_sheet(wb,w2,'Ventas');
     if(D.cl.length){const w4=XLSX.utils.json_to_sheet(D.cl.map(c=>({Cliente:c.nom.replace(/ · DNI .*$/,''),DNI:c.dni,Estado:c.est,Interés:c.int,Celular:c.cel,'Próximo contacto':c.prox,Motivo:c.mot,'Último contacto':c.ult,Seguimientos:c.n})));w4['!cols']=[{wch:26},{wch:12},{wch:14},{wch:20},{wch:14},{wch:22},{wch:24},{wch:20},{wch:12}];XLSX.utils.book_append_sheet(wb,w4,'Clientes')}
     if(team.length){const w3=XLSX.utils.json_to_sheet(team.map((m,i)=>({'#':i+1,Asesor:(m.yo?'Tú · ':'')+m.nom,Código:m.cod,Tarjetas:m.t,Préstamos:m.p,'Monto (S/)':m.m,Seguros:m.s,Ventas:m.n,Abordajes:m.ab,Efectividad:pc(m.ef)})));w3['!cols']=[{wch:4},{wch:24},{wch:12},{wch:10},{wch:10},{wch:12},{wch:10},{wch:10},{wch:10},{wch:12}];XLSX.utils.book_append_sheet(wb,w3,'Equipo')}

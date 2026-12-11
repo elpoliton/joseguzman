@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div id="login" hidden><div class="box">
@@ -124,6 +124,7 @@
       <h2>Mis clientes</h2>
       <div class="seg" id="cliF"><button data-v="hoy">Por contactar</button><button data-v="pros">Prospectos</button><button data-v="reg">Regresarán</button><button data-v="seg">Seguimiento</button><button data-v="vend">Vendidos</button><button data-v="all">Todos</button></div>
       <div class="field" style="margin:12px 0 0"><label class="fl" for="cliQ">Buscar por nombre, celular o DNI</label><input type="text" id="cliQ" autocomplete="off"></div>
+      <button class="ghost-s" id="dniAll" style="margin-top:8px">👁 Mostrar DNI completos</button>
       <ul class="list" id="cliList" style="margin-top:8px"></ul>
       <details class="add" id="lotAdd">
         <summary>+ Varios clientes a la vez (una captura por cliente)</summary>
@@ -202,7 +203,7 @@
       <h3 class="rh">Fotos de tickets y seguros (<span id="repNF">0</span>)</h3><div class="thumbs" id="repFotos"></div>
       <label class="ck" style="margin-top:16px"><input type="checkbox" id="repInc" checked>Incluir fotos de tickets y seguros en el PDF</label>
       <label class="ck" style="margin-top:8px"><input type="checkbox" id="repCli" checked>Incluir la lista de clientes para seguimiento</label>
-      <label class="ck" style="margin-top:8px"><input type="checkbox" id="repCel">Mostrar los celulares completos de los clientes (si no, salen ocultos)</label>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="repCel">Mostrar celulares y DNI completos (información interna; si no, salen ocultos)</label>
       <div class="row" style="margin-top:12px"><button class="primary" id="dlPdf">Descargar PDF</button><button class="primary" id="dlXls" style="background:#1d7a50">Descargar Excel</button></div>
       <p class="ocr" id="repMsg" role="status"></p>
       <p class="note">Los tickets pueden tener datos de clientes: envía el PDF solo a tu supervisor y por el canal que el banco autorice. En el reporte el DNI sale enmascarado.</p>
@@ -288,12 +289,21 @@
   </div>
 </main>
 
+<button id="chatFab" aria-label="Abrir asistente" title="Asistente">💬</button>
+<div id="chatP" role="dialog" aria-modal="true" aria-labelledby="chatH" hidden>
+  <div class="chat-top"><h2 id="chatH">Asistente</h2><button id="chatNew" class="ghost-s">Nueva</button><button id="chatX" class="ghost-s" aria-label="Cerrar asistente">Cerrar</button></div>
+  <div id="chatLog" aria-live="polite"></div>
+  <div class="chips" id="chatChips">
+    <button>¿A quién contacto hoy?</button><button>¿Cómo voy hoy frente a mi meta?</button><button>¿Qué me falta registrar?</button><button>Escribe un WhatsApp para mis clientes que regresarán</button><button>Dame un speech corto para el seguro de vida</button><button>Resumen del mes para mi supervisor</button>
+  </div>
+  <form id="chatF"><textarea id="chatIn" rows="2" placeholder="Pregunta o pide algo: «agenda a Rosa para el lunes 4 pm»" aria-label="Mensaje para el asistente"></textarea><button class="primary" id="chatGo">Enviar</button></form>
+</div>
 <nav><button id="tHoy" data-view="hoy">Hoy</button><button id="tPen" data-view="pen">Pendientes<span class="dot" id="penDot" hidden></span></button><button id="tCli" data-view="cli">Clientes<span class="dot" id="cliDot" hidden></span></button><button id="tAna" data-view="ana">Análisis</button><button id="tRes" data-view="res">Más</button></nav>
 <div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 
 
 <script src="firebase.js?v=1"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

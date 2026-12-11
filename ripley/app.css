@@ -176,3 +176,18 @@ body.compact .hero{padding-bottom:14px}
 .lot input[type=text],.lot input[type=tel]{padding:8px 10px;font-size:15px;margin:0 0 6px;width:100%}
 .lot .lk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:0 0 6px}
 .lot .aviso{margin:4px 0 0;padding:6px 8px;font-size:13px}.lot.off{opacity:.5}
+
+#chatFab{position:fixed;right:max(4vw,14px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:50%;background:var(--hero);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(40,10,70,.35)}
+#chatP{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:0 max(4vw,14px) env(safe-area-inset-bottom)}
+#chatP[hidden]{display:none}
+.chat-top{display:flex;align-items:center;gap:8px;padding:14px 0 8px;border-bottom:1px solid var(--line)}.chat-top h2{margin:0;flex:1}
+.ghost-s{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px}
+#chatLog{flex:1;overflow:auto;padding:12px 0;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.45;font-size:15.5px;white-space:normal;overflow-wrap:anywhere}
+.msg.yo{align-self:flex-end;background:var(--hero);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.bot a{color:var(--vi);font-weight:700}.msg.bot a.wa{display:inline-block;margin:6px 0 2px;background:#1f8a5b;color:#fff;border-radius:10px;padding:7px 12px;text-decoration:none}
+.msg.info{align-self:center;font-size:13px;color:var(--mute);background:none;padding:2px}
+#chatChips{display:flex;gap:6px;overflow-x:auto;padding:6px 0;flex-wrap:nowrap}#chatChips button{white-space:nowrap;flex:none}
+#chatF{display:flex;gap:8px;align-items:flex-end;padding:8px 0 12px}#chatF textarea{flex:1;min-height:52px;max-height:140px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+#chatF .primary{flex:none;padding:0 18px}
