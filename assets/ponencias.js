@@ -137,7 +137,7 @@ window.PONENCIAS = [
     "fecha": "2026-12-04",
     "fechaTexto": "Diciembre 2026",
     "lugar": "IES CERTUS",
-    "resumen": "Exposición final del equipo Los Contables. Una ruta de 5 paradas guía al público: ajustes (desgaste y materiales usados), lo que no es nuestro (elemento 0), para qué se gastó (elemento 9), la escalera de la ganancia (elemento 8) e impuesto, y resultados. Cada diapositiva tiene la idea con su número, la tabla de asientos o del estado financiero que la respalda y la frase «En simple». Video de apertura «¿Cuánto me queda?» y enlaces al informe y a cada hoja del Excel.",
+    "resumen": "Exposición final del equipo Los Contables. Una ruta de 5 paradas guía al público: ajustes (desgaste y materiales usados), lo que no es nuestro (elemento 0), para qué se gastó (elemento 9), la escalera de la ganancia (elemento 8) e impuesto, y resultados explicados con barras de colores. Cada diapositiva tiene la idea con su número, la tabla que la respalda y la frase «En simple». Video de apertura «¿Cuánto me queda?» y enlaces al informe y a cada hoja del Excel.",
     "etiquetas": [
       "PCGE",
       "Elemento 0",
@@ -150,7 +150,7 @@ window.PONENCIAS = [
     "videos": 1,
     "ruta": "dinamica-de-plan-contable/dpc-aa3-politon/",
     "pdf": "dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
-    "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=74cca9b2",
+    "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=971f9273",
     "oculto": false,
     "origen": "pptx"
   }
