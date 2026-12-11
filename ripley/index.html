@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <div id="login" hidden><div class="box">
@@ -73,6 +73,7 @@
         <input type="text" id="fUlt4" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Ej.: 1234" style="max-width:160px"></div>
       <div class="field"><span class="fl">Préstamo</span>
         <div class="chips" id="fPres"><button data-v="1">Vendí préstamo</button></div></div>
+      <div class="field" id="ptipoF"><span class="fl">Tipo de préstamo</span><div class="seg" id="fPtipo"><button data-v="auto">Automático</button><button data-v="activo">Activo</button></div></div>
       <div class="field" id="montoF"><label class="fl" for="fMonto">Monto del préstamo (S/)</label>
         <input type="number" id="fMonto" inputmode="decimal" min="0" step="0.01" placeholder="Ej.: 5000"></div>
       <div class="field"><span class="fl">Seguros vendidos (KPI)</span>
@@ -170,18 +171,26 @@
   <div id="vRep" hidden>
     <section class="card">
       <div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Reporte de ventas</h2><button class="ghost" id="repBack" style="min-height:44px">Volver</button></div>
-      <div class="seg" id="repR" style="margin-top:12px"><button data-v="dia">Día</button><button data-v="semana">Semana</button><button data-v="mes">Mes</button></div>
+      <div class="seg" id="repR" style="margin-top:12px"><button data-v="dia">Día</button><button data-v="semana">Semana</button><button data-v="mes">Mes</button><button data-v="todo">Todo lo trabajado</button></div>
       <p class="note" id="repSub" style="font-size:14px"></p>
+      <div class="say" id="repSay"></div>
       <div class="rt" id="repTiles"></div>
       <h3 class="rh" id="ch1T">Ventas por hora</h3><div class="chart"><canvas id="ch1" role="img" aria-label="Gráfico de ventas por hora"></canvas></div>
       <h3 class="rh" id="ch4T">Comparación con días anteriores</h3><div class="chart"><canvas id="ch4" role="img" aria-label="Gráfico de comparación con periodos anteriores"></canvas></div>
       <h3 class="rh">Productos vendidos</h3><div class="chart"><canvas id="ch2" role="img" aria-label="Gráfico de productos vendidos"></canvas></div>
       <h3 class="rh">Tarjetas por piso y turno</h3><div class="chart"><canvas id="ch3" role="img" aria-label="Gráfico de tarjetas por piso y turno"></canvas></div>
+      <h3 class="rh" id="mesT">Lo que va del mes</h3><p class="note" id="mesSay" style="margin-top:0"></p>
+      <div class="rt" id="mesTiles"></div>
+      <div class="scroll"><table id="mesTab" class="pivot"></table></div>
       <h3 class="rh">Comparación con el equipo</h3><p class="note" id="eqNote" style="margin-top:0"></p>
       <div class="scroll"><table id="eqTab"></table></div><div class="chart" id="ch5W"><canvas id="ch5" role="img" aria-label="Gráfico de tarjetas por asesor"></canvas></div>
       <h3 class="rh">Detalle de ventas</h3><div class="scroll"><table id="repTab"></table></div>
-      <h3 class="rh">Fotos de tickets (<span id="repNF">0</span>)</h3><div class="thumbs" id="repFotos"></div>
-      <label class="ck" style="margin-top:16px"><input type="checkbox" id="repInc" checked>Incluir fotos de tickets en el PDF</label>
+      <h3 class="rh">Clientes para seguimiento (<span id="repNC">0</span>)</h3><p class="note" id="cliSay" style="margin-top:0"></p>
+      <div class="scroll"><table id="cliRep"></table></div>
+      <h3 class="rh">Fotos de tickets y seguros (<span id="repNF">0</span>)</h3><div class="thumbs" id="repFotos"></div>
+      <label class="ck" style="margin-top:16px"><input type="checkbox" id="repInc" checked>Incluir fotos de tickets y seguros en el PDF</label>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="repCli" checked>Incluir la lista de clientes para seguimiento</label>
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="repCel">Mostrar los celulares completos de los clientes (si no, salen ocultos)</label>
       <div class="row" style="margin-top:12px"><button class="primary" id="dlPdf">Descargar PDF</button><button class="primary" id="dlXls" style="background:#1d7a50">Descargar Excel</button></div>
       <p class="ocr" id="repMsg" role="status"></p>
       <p class="note">Los tickets pueden tener datos de clientes: envía el PDF solo a tu supervisor y por el canal que el banco autorice. En el reporte el DNI sale enmascarado.</p>
@@ -273,6 +282,6 @@
 
 
 <script src="firebase.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

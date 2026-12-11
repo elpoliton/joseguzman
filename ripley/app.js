@@ -31,7 +31,7 @@ let iaCfg=leerLS('jg-ripley-ia',{llave:'',modelo:'claude-haiku-5-5'});
 const savedPiso=()=>{try{return +localStorage.getItem('rc-piso')||1}catch(e){return 1}};
 const savedTurno=()=>{try{const t=localStorage.getItem('rc-turno');if(t==='manana'||t==='noche')return t}catch(e){}return new Date().getHours()<15?'manana':'noche'};
 const TURNO={manana:'Mañana',noche:'Noche'};
-const blank=()=>({piso:form?form.piso:savedPiso(),turno:form?form.turno:savedTurno(),tarjeta:'auto',tipo:'silver',prestamo:false,kpi:[],fotos:[],fotosK:[],blobs:[],reg:{}});
+const blank=()=>({piso:form?form.piso:savedPiso(),turno:form?form.turno:savedTurno(),tarjeta:'auto',tipo:'silver',prestamo:false,ptipo:'auto',kpi:[],fotos:[],fotosK:[],blobs:[],reg:{}});
 form=blank();
 let cform={int:[],est:'prospecto'};
 const maskDni=d=>{d=onlyDigits(d);return d?(d.length>4?'••••'+d.slice(-4):'••••'+d):''};
@@ -46,7 +46,7 @@ const setStatus=m=>{$('#status').textContent=m};
 function tasks(v){const t=[];
   if(v.tarjeta)t.push(['valorados','Tarjeta '+(TIPO[v.tipo]||'')+' descargada en Valorados']);
   if((v.kpi||[]).length)t.push(['seguros','Seguros ('+(v.kpi||[]).map(k=>KPI[k-1]).join(', ')+') registrados en '+webSeg()]);
-  if(v.prestamo)t.push(['prestamo','Préstamo de '+soles(v.monto)+' registrado / desembolsado']);
+  if(v.prestamo)t.push(['prestamo','Préstamo '+(v.ptipo==='activo'?'activo':'automático')+' de '+soles(v.monto)+' registrado / desembolsado']);
   return t}
 const pendOf=v=>tasks(v).filter(([k])=>!(v.reg&&v.reg[k]));
 
@@ -141,11 +141,11 @@ function subEquipo(){unsubEq.forEach(f=>{try{f()}catch(e){}});unsubEq=[];equipo=
 
 /* ---------- cálculo ---------- */
 function stats(list){
-  const o={t:0,a:0,ac:0,sil:0,gol:0,p:0,monto:0,k:[0,0,0],piso:{1:0,2:0,3:0},vp:{1:0,2:0,3:0},pend:0,tm:0,tn:0};
+  const o={t:0,a:0,ac:0,sil:0,gol:0,p:0,pa:0,pac:0,monto:0,k:[0,0,0],piso:{1:0,2:0,3:0},vp:{1:0,2:0,3:0},pend:0,tm:0,tn:0};
   for(const v of list){
     if(v.tarjeta){o.t++;v.tarjeta==='auto'?o.a++:o.ac++;v.tipo==='gold'?o.gol++:o.sil++;o.piso[v.piso]=(o.piso[v.piso]||0)+1;if(v.turno==='manana')o.tm++;if(v.turno==='noche')o.tn++}
     (v.kpi||[]).forEach(k=>{if(k>=1&&k<=3)o.k[k-1]++});
-    if(v.prestamo){o.p++;o.monto+=Number(v.monto)||0}
+    if(v.prestamo){o.p++;v.ptipo==='activo'?o.pac++:o.pa++;o.monto+=Number(v.monto)||0}
     o.vp[v.piso]=(o.vp[v.piso]||0)+1;o.pend+=pendOf(v).length}
   return o}
 const ofDay=k=>ventas.filter(v=>v.fecha===k).sort((a,b)=>b.ts-a.ts);
@@ -205,7 +205,7 @@ function cargarFoto(id){getFoto(id).then(d=>{if(!d)return;$$(`img[data-fs="${CSS
 function item(v,opt={}){
   const tags=[];
   if(v.tarjeta)tags.push(`<span class="tag t">Tarjeta ${v.tarjeta==='auto'?'automática':'activa'}${TIPO[v.tipo]?' · '+TIPO[v.tipo]:''}${v.ult4?' · •••• '+esc(v.ult4):''}</span>`);
-  if(v.prestamo)tags.push(`<span class="tag">Préstamo ${esc(soles(v.monto))}</span>`);
+  if(v.prestamo)tags.push(`<span class="tag">Préstamo ${v.ptipo==='activo'?'activo':'automático'} ${esc(soles(v.monto))}</span>`);
   if(v.dur)tags.push(`<span class="tag">⏱ ${esc(mmss(v.dur))}</span>`);
   (v.kpi||[]).forEach(k=>tags.push(`<span class="tag k">KPI ${esc(k)} · ${esc(KPI[k-1]||'')}</span>`));
   const p=pendOf(v).length,tot=tasks(v).length;
@@ -216,7 +216,7 @@ function item(v,opt={}){
 function renderForm(){
   const pr=(sel,fn)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',fn(b.dataset.v)));
   pr('#fPiso',v=>+v===form.piso);pr('#fTurno',v=>v===form.turno);pr('#fTar',v=>v===form.tarjeta);pr('#fTipo',v=>v===form.tipo);
-  pr('#fPres',()=>form.prestamo);pr('#fKpi',v=>form.kpi.includes(+v));
+  pr('#fPres',()=>form.prestamo);pr('#fPtipo',v=>v===form.ptipo);$('#ptipoF').hidden=!form.prestamo;pr('#fKpi',v=>form.kpi.includes(+v));
   $('#tipoF').hidden=!form.tarjeta;$('#montoF').hidden=!form.prestamo;
   $$('#fKpi button').forEach(b=>{const k=+b.dataset.v;b.disabled=(k===1&&!form.prestamo)||(k===2&&!form.tarjeta)});
   $('#kpiHint').textContent=!form.prestamo&&!form.tarjeta?'El seguro de préstamo se activa con un préstamo y el de tarjeta con una tarjeta.':!form.prestamo?'El seguro de préstamo se activa cuando marcas un préstamo.':!form.tarjeta?'El seguro de tarjeta se activa cuando eliges una tarjeta.':'';
@@ -278,7 +278,7 @@ function renderRes(){
 
 /* ---------- reportes ---------- */
 function report(title,lst){const s=stats(lst);
-  return `${title}${cfg.vendedor?'\nCódigo vendedor: '+cfg.vendedor:''}\nTarjetas: ${s.t} (Automáticas ${s.a}, Activas ${s.ac} · Silver ${s.sil}, Gold ${s.gol})\nPréstamos: ${s.p} por ${soles(s.monto)}\nKPI 1 ${KPI[0]}: ${s.k[0]} · KPI 2 ${KPI[1]}: ${s.k[1]} · KPI 3 ${KPI[2]}: ${s.k[2]}\nTarjetas por piso: P1 ${s.piso[1]} · P2 ${s.piso[2]} · P3 ${s.piso[3]}\nTarjetas por turno: Mañana ${s.tm} · Noche ${s.tn}${s.pend?'\nPendientes de registro: '+s.pend:''}`}
+  return `${title}${cfg.vendedor?'\nCódigo vendedor: '+cfg.vendedor:''}\nTarjetas: ${s.t} (Automáticas ${s.a}, Activas ${s.ac} · Silver ${s.sil}, Gold ${s.gol})\nPréstamos: ${s.p} por ${soles(s.monto)} (automáticos ${s.pa}, activos ${s.pac})\nKPI 1 ${KPI[0]}: ${s.k[0]} · KPI 2 ${KPI[1]}: ${s.k[1]} · KPI 3 ${KPI[2]}: ${s.k[2]}\nTarjetas por piso: P1 ${s.piso[1]} · P2 ${s.piso[2]} · P3 ${s.piso[3]}\nTarjetas por turno: Mañana ${s.tm} · Noche ${s.tn}${s.pend?'\nPendientes de registro: '+s.pend:''}`}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copiado, pégalo en WhatsApp')}catch(e){openDlg(`<h2>Copia el texto</h2><textarea style="height:200px">${esc(txt)}</textarea><button class="copy" data-close>Cerrar</button>`)}}
 
 /* ---------- diálogo ---------- */
@@ -306,6 +306,7 @@ segClick('#fTurno',v=>{form.turno=v;try{localStorage.setItem('rc-turno',v)}catch
 $('#fUlt4').addEventListener('input',e=>{const d=onlyDigits(e.target.value).slice(0,4);if(d!==e.target.value)e.target.value=d});
 segClick('#fTar',v=>{form.tarjeta=v;if(!v)form.kpi=form.kpi.filter(k=>k!==2)});
 segClick('#fTipo',v=>{form.tipo=v});
+segClick('#fPtipo',v=>{form.ptipo=v});
 segClick('#fPres',()=>{form.prestamo=!form.prestamo;if(!form.prestamo)form.kpi=form.kpi.filter(k=>k!==1)});
 segClick('#fKpi',v=>{const k=+v;form.kpi=form.kpi.includes(k)?form.kpi.filter(x=>x!==k):[...form.kpi,k].sort()});
 $('#fMonto').addEventListener('change',()=>renderForm());
@@ -362,7 +363,7 @@ $('#save').onclick=async()=>{
   const [hh,mm]=hora.split(':').map(Number);
   const kpi=form.kpi.filter(k=>(k!==1||form.prestamo)&&(k!==2||form.tarjeta));
   const v={id:editId||newId(),fecha,hora,ts:pk(fecha).getTime()+hh*3600000+mm*60000+now.getSeconds()*1000,
-    piso:form.piso,turno:form.turno,tarjeta:form.tarjeta,tipo:form.tarjeta?form.tipo:'',ult4:form.tarjeta&&u4.length===4?u4:'',prestamo:form.prestamo,monto:form.prestamo?Math.round(monto*100)/100:0,kpi,
+    piso:form.piso,turno:form.turno,tarjeta:form.tarjeta,tipo:form.tarjeta?form.tipo:'',ult4:form.tarjeta&&u4.length===4?u4:'',prestamo:form.prestamo,ptipo:form.prestamo?form.ptipo:'',monto:form.prestamo?Math.round(monto*100)/100:0,kpi,
     reg:{...form.reg},dni:dniRaw.length===8&&cfg.dniModo!=='completo'?dniRaw.slice(-4):dniRaw,vendedor:$('#fVend').value.trim().slice(0,20),
     nota:$('#fNota').value.trim().slice(0,120),fotos:form.fotos,fotosK:form.kpi.length?form.fotosK:[],
     dur:!editId&&timer.venta?Math.round((Date.now()-timer.venta)/1000):(old&&old.dur)||0};
@@ -373,7 +374,7 @@ $('#save').onclick=async()=>{
   render()};
 $('#cancel').onclick=()=>{editId=null;form=blank();resetInputs();render()};
 function startEdit(id){const v=ventas.find(x=>x.id===id);if(!v)return;editId=v.id;
-  form={piso:+v.piso||1,turno:v.turno||form.turno,tarjeta:v.tarjeta||'',tipo:v.tipo||'silver',prestamo:!!v.prestamo,kpi:[...(v.kpi||[])],fotos:[...(v.fotos||[])],fotosK:[...(v.fotosK||[])],blobs:[],reg:{...(v.reg||{})}};
+  form={piso:+v.piso||1,turno:v.turno||form.turno,tarjeta:v.tarjeta||'',tipo:v.tipo||'silver',prestamo:!!v.prestamo,ptipo:v.ptipo||'auto',kpi:[...(v.kpi||[])],fotos:[...(v.fotos||[])],fotosK:[...(v.fotosK||[])],blobs:[],reg:{...(v.reg||{})}};
   resetInputs();$('#fNota').value=v.nota||'';$('#fDni').value=onlyDigits(v.dni);$('#fVend').value=v.vendedor||'';
   $('#fFecha').value=v.fecha;$('#fHora').value=v.hora||'';$('#fMonto').value=v.monto||'';$('#fUlt4').value=v.ult4||'';
   day=v.fecha;go('hoy');$('#reg').scrollIntoView({behavior:'smooth'})}
@@ -508,53 +509,92 @@ $('#agList').onclick=clientAction;
 /* ---------- reporte ---------- */
 let repMode='dia',downloads=null;
 const C={vi:'#4a1877',rojo:'#e63a3a',amar:'#f0a92e',lila:'#864c98',verde:'#1d7a50',gris:'#c9bcd8'};
+const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const addD=(k,n)=>{const d=pk(k);d.setDate(d.getDate()+n);return dkey(d)};
+const firstDay=()=>{const f=[...ventas.map(v=>v.fecha),...Object.keys(dias).filter(k=>+(dias[k]||{}).ab)].filter(Boolean).sort()[0];return f||today()};
 function rangeOf(mode){const t=today();
   if(mode==='dia')return[day,day];
+  if(mode==='todo')return[firstDay(),t];
   const d=pk(t);if(mode==='semana'){d.setDate(d.getDate()-((d.getDay()+6)%7));return[dkey(d),t]}
   d.setDate(1);return[dkey(d),t]}
 function prevRange(mode,[a,b]){
+  if(mode==='todo')return null;
   if(mode==='dia'){const prev=ventas.filter(v=>v.fecha<a).map(v=>v.fecha).sort().pop()||addD(a,-1);return[prev,prev]}
   if(mode==='semana')return[addD(a,-7),addD(b,-7)];
-  const d=pk(a);d.setMonth(d.getMonth()-1);const st=dkey(d);const e=pk(b);e.setDate(0);const pe=dkey(new Date(Math.min(pk(addD(st,pk(b).getDate()-1)).getTime(),e.getTime())));return[st,pe]}
-const inR=(k,[a,b])=>k>=a&&k<=b;
+  return monthPrev([a,b])}
+function monthPrev([a,b]){const d=pk(a);d.setMonth(d.getMonth()-1);const st=dkey(d);const fin=new Date(d.getFullYear(),d.getMonth()+1,0);const lim=pk(addD(st,pk(b).getDate()-1));return[st,dkey(lim>fin?fin:lim)]}
+function monthOf(k){const d=pk(k),t=today();const a=dkey(new Date(d.getFullYear(),d.getMonth(),1)),e=dkey(new Date(d.getFullYear(),d.getMonth()+1,0));return[a,e<t?e:t]}
+const inR=(k,r)=>!!r&&k>=r[0]&&k<=r[1];
 const dayAb=k=>Number(dias[k]&&dias[k].ab)||0;
-function metrics(r){const lst=ventas.filter(v=>inR(v.fecha,r)).sort((x,y)=>y.ts-x.ts),s=stats(lst);
-  let ab=0,brk=0,nb=0;for(const [k,o] of Object.entries(dias)){if(!inR(k,r))continue;ab+=Number(o.ab)||0;(o.breaks||[]).forEach(x=>{if(x&&x.f>x.i){brk+=(x.f-x.i)/60000;nb++}})}
+function metrics(r){if(!r)return null;const lst=ventas.filter(v=>inR(v.fecha,r)).sort((x,y)=>y.ts-x.ts),s=stats(lst);
+  let ab=0,brk=0,nb=0;const dT=new Set(lst.map(v=>v.fecha));for(const [k,o] of Object.entries(dias)){if(!inR(k,r))continue;ab+=Number(o.ab)||0;if(+o.ab)dT.add(k);(o.breaks||[]).forEach(x=>{if(x&&x.f>x.i){brk+=(x.f-x.i)/60000;nb++}})}
   const n=lst.length,abE=ab?Math.max(ab,n):0,durs=lst.map(v=>+v.dur).filter(x=>x>0);
-  return{lst,s,n,ab:abE,ef:abE?n/abE:null,seg:s.k[0]+s.k[1]+s.k[2],dur:durs.length?durs.reduce((x,y)=>x+y,0)/durs.length:null,nd:durs.length,brk,nb}}
+  return{lst,s,n,ab:abE,ef:abE?n/abE:null,seg:s.k[0]+s.k[1]+s.k[2],dur:durs.length?durs.reduce((x,y)=>x+y,0)/durs.length:null,nd:durs.length,brk,nb,dias:[...dT].sort(),nd2:dT.size}}
 function repTitle(r){const[a,b]=r||rangeOf(repMode);if(repMode==='dia')return fmt(a).replace(/^./,c=>c.toUpperCase())+' de '+pk(a).getFullYear();
+  if(repMode==='todo')return 'Todo lo trabajado: '+short(a)+'/'+pk(a).getFullYear()+' al '+short(b);
   return (repMode==='semana'?'Semana':'Mes')+': '+short(a)+' al '+short(b)}
-const prevLbl=r=>repMode==='dia'?'vs '+short(r[0]):repMode==='semana'?'vs semana anterior':'vs mes anterior';
+const prevLbl=r=>!r?'':repMode==='dia'?'vs '+short(r[0]):repMode==='semana'?'vs semana anterior':'vs mes anterior';
 function delta(cur,prev,isPct){if(prev==null||cur==null)return null;const d=isPct?Math.round((cur-prev)*100):Math.round((cur-prev)*100)/100;
   return{txt:(d>0?'+':'')+(isPct?d+' pts':(Number.isInteger(d)?d:d.toFixed(0))),cls:d>0?'up':d<0?'down':''}}
+const dSol=(c,p)=>{if(p==null)return null;const d=c-p;return{txt:(d>0?'+':d<0?'-':'')+soles(Math.abs(d)),cls:d>0?'up':d<0?'down':''}};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
 function teamRows(r){return equipo.map(m=>{const o={id:m.id,yo:m.id===myUid,nom:String(m.alias||m.cod||'Asesor').slice(0,30),cod:String(m.cod||'').slice(0,20),t:0,p:0,m:0,s:0,n:0,ab:0};
   const ds=m.dias&&typeof m.dias==='object'?m.dias:{};for(const [k,x] of Object.entries(ds)){if(!inR(k,r)||!x)continue;o.t+=+x.t||0;o.p+=+x.p||0;o.m+=+x.m||0;o.s+=+x.s||0;o.n+=+x.n||0;o.ab+=+x.ab||0}
   o.ef=o.ab?o.n/Math.max(o.ab,o.n):null;return o}).sort((x,y)=>y.t-x.t||y.n-x.n)}
+function tilesOf(M,P,prevTxt,metaDia){const s=M.s,Ps=P&&P.s;const d=(a,b)=>P?delta(a,b):null;return[
+    {v:String(s.t),l:'Tarjetas',sub:'Automáticas '+s.a+' · Activas '+s.ac,d:d(s.t,Ps&&Ps.t)},
+    {v:s.sil+' / '+s.gol,l:'Silver / Gold'},
+    {v:String(s.p),l:'Préstamos',sub:'Automáticos '+s.pa+' · Activos '+s.pac,d:d(s.p,Ps&&Ps.p)},
+    {v:soles(s.monto),l:'Monto en préstamos',d:P?dSol(s.monto,Ps.monto):null},
+    {v:String(M.seg),l:'Seguros (KPI)',sub:'Préstamo '+s.k[0]+' · Tarjeta '+s.k[1]+' · Vida '+s.k[2],d:d(M.seg,P&&P.seg)},
+    {v:M.ef==null?'—':Math.round(M.ef*100)+'%',l:'Efectividad',sub:M.ab?M.n+' ventas de '+M.ab+' clientes abordados':'Sin abordajes registrados',d:P&&M.ef!=null&&P.ef!=null?delta(M.ef,P.ef,true):null},
+    metaDia?{v:Math.round(s.t/Math.max(1,cfg.meta)*100)+'%',l:'Meta del día ('+cfg.meta+' tarjetas)'}:{v:String(M.nd2),l:'Días trabajados',sub:M.nd2?(Math.round(s.t/M.nd2*10)/10)+' tarjetas por día':'',d:d(M.nd2,P&&P.nd2)},
+    {v:M.dur==null?'—':mmss(M.dur),l:'Tiempo promedio por venta',sub:M.nd?pl(M.nd,'venta cronometrada','ventas cronometradas'):'Sin cronómetro'},
+    {v:M.nb?Math.round(M.brk)+' min':'—',l:metaDia?'Break':'Break total',sub:M.nb?pl(M.nb,'salida','salidas')+(metaDia&&M.brk>brkMin()?' · se pasó':''):''}].map(t=>({...t,dl:t.d?prevTxt:''}))}
+function textoPeriodo(M,P,quien,cuando,prevTxt){const s=M.s;if(!M.n&&!M.ab)return cuando+' no hay ventas registradas.';
+  const y2=(a,b)=>[a,b].filter(Boolean).join(' y ');const partes=[];
+  if(s.t)partes.push(pl(s.t,'tarjeta','tarjetas')+(s.a&&s.ac?' ('+y2(s.a+' '+(s.a===1?'automática':'automáticas'),s.ac+' '+(s.ac===1?'activa':'activas'))+')':' '+(s.a?(s.t===1?'automática':'automáticas'):(s.t===1?'activa':'activas'))));
+  if(s.p)partes.push(pl(s.p,'préstamo','préstamos')+(s.pa&&s.pac?' ('+s.pa+' '+(s.pa===1?'automático':'automáticos')+' y '+s.pac+' '+(s.pac===1?'activo':'activos')+')':' '+(s.pa?(s.p===1?'automático':'automáticos'):(s.p===1?'activo':'activos')))+' por '+soles(s.monto));
+  const sg=M.seg;if(sg)partes.push(pl(sg,'seguro','seguros'));
+  let t=cuando+' '+quien+' registró '+pl(M.n,'venta','ventas')+(partes.length?': '+partes.join(', ').replace(/, ([^,]*)$/,' y $1'):'')+'.';
+  if(M.ab)t+=' Abordó a '+pl(M.ab,'cliente','clientes')+', con una efectividad de '+Math.round(M.ef*100)+'%.';
+  if(M.nd2>1)t+=' Trabajó '+pl(M.nd2,'día','días')+', con un promedio de '+(Math.round(s.t/M.nd2*10)/10)+' tarjetas por día.';
+  if(P&&prevTxt){const dt=s.t-P.s.t;t+=' Frente al periodo anterior ('+prevTxt.replace(/^vs /,'')+'): '+(dt===0?'mismas tarjetas':(dt>0?dt+' '+(dt===1?'tarjeta más':'tarjetas más'):(-dt)+' '+(dt===-1?'tarjeta menos':'tarjetas menos')))+(s.monto!==P.s.monto?' y '+(s.monto>P.s.monto?soles(s.monto-P.s.monto)+' más':soles(P.s.monto-s.monto)+' menos')+' en préstamos':'')+'.'}
+  if(s.pend)t+=' Quedan '+pl(s.pend,'registro pendiente','registros pendientes')+' (Valorados, seguros o préstamos).';
+  return t}
+function porDia(r){const out=[];const M=metrics(r);for(const k of M.dias){const L=ventas.filter(v=>v.fecha===k),s=stats(L),ab=dayAb(k),n=L.length;
+    out.push({k,t:s.t,a:s.a,ac:s.ac,p:s.p,pa:s.pa,pac:s.pac,m:s.monto,sg:s.k[0]+s.k[1]+s.k[2],n,ab,ef:ab?Math.round(n/Math.max(ab,n)*100)+'%':'—'})}return out}
+const cliEstados={prospecto:'Prospecto',contactado:'Contactado',regresa:'Regresará',vendido:'Vendido',no:'No interesado'};
+function cliRows(full){const ord={regresa:1,prospecto:2,contactado:3,vendido:5,no:6};
+  return [...clientes].sort((a,b)=>(cliDue(b)-cliDue(a))||((ord[a.est]||4)-(ord[b.est]||4))||String(a.prox||'9').localeCompare(String(b.prox||'9'))).map(c=>{const s=c.seg||[],l=s[s.length-1],cel=onlyDigits(c.cel);
+    return{nom:c.nombre||'Sin nombre',est:cliEstados[c.est]||'Prospecto',int:(c.int||[]).map(i=>({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'})[i]).filter(Boolean).join(', ')||'—',
+      cel:cel?(full?cel:'••••'+cel.slice(-3)):'—',prox:c.prox?citaTxt(c)+(cliDue(c)&&c.prox<today()?' (atrasado)':''):'—',ult:l?(SEGT[l.t]||'Nota')+' · '+short(dkey(new Date(l.ts))):'Sin contacto',n:s.length,mot:c.motivo||''}})}
 function repData(){const r=rangeOf(repMode),pr=prevRange(repMode,r),M=metrics(r),P=metrics(pr),lst=M.lst,s=M.s;
   let c1;if(repMode==='dia'){const hs={};lst.forEach(v=>{const h=+String(v.hora||'0').slice(0,2);hs[h]=(hs[h]||0)+1});
     const ks=Object.keys(hs).map(Number);const a=ks.length?Math.min(...ks,10):10,b=ks.length?Math.max(...ks,20):20;
     c1=[];for(let h=a;h<=b;h++)c1.push({l:(h%12||12)+(h<12?'am':'pm'),v:hs[h]||0,c:C.vi})}
+  else if(repMode==='todo'){const ms={};lst.forEach(v=>{if(v.tarjeta){const k=v.fecha.slice(0,7);ms[k]=(ms[k]||0)+1}});c1=[];
+    for(let d=pk(r[0].slice(0,7)+'-01');dkey(d)<=r[1];d.setMonth(d.getMonth()+1)){const k=dkey(d).slice(0,7);c1.push({l:MESN[d.getMonth()].slice(0,3)+' '+String(d.getFullYear()).slice(2),v:ms[k]||0,c:C.vi})}}
   else{c1=[];for(let k=r[0];k<=r[1];k=addD(k,1)){const d=pk(k);c1.push({l:repMode==='semana'?DIAS[d.getDay()].slice(0,3):String(d.getDate()),v:ventas.filter(v=>v.fecha===k&&v.tarjeta).length,c:C.vi})}}
   let c4=[];
   if(repMode==='dia'){for(let i=6;i>=0;i--){const k=addD(r[0],-i);c4.push({l:DIAS[pk(k).getDay()].slice(0,3)+' '+pk(k).getDate(),v:ventas.filter(v=>v.fecha===k&&v.tarjeta).length,c:i?C.gris:C.vi})}}
   else if(repMode==='semana'){for(let i=5;i>=0;i--){const a=addD(r[0],-7*i),b=i?addD(a,6):r[1];c4.push({l:'sem '+short(a).split(' ')[1],v:ventas.filter(v=>inR(v.fecha,[a,b])&&v.tarjeta).length,c:i?C.gris:C.vi})}}
+  else if(repMode==='todo'){const DL=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];const w=[0,0,0,0,0,0,0];lst.forEach(v=>{if(v.tarjeta)w[(pk(v.fecha).getDay()+6)%7]++});c4=DL.map((l,i)=>({l,v:w[i],c:C.vi}))}
   else{for(let i=5;i>=0;i--){const d=pk(r[0]);d.setMonth(d.getMonth()-i);const a=dkey(d),e=new Date(d.getFullYear(),d.getMonth()+1,0),b=i?dkey(e):r[1];
-    c4.push({l:['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'][d.getMonth()],v:ventas.filter(v=>inR(v.fecha,[a,b])&&v.tarjeta).length,c:i?C.gris:C.vi})}}
-  const c2=[{l:'Tarjetas automáticas',v:s.a,c:C.vi},{l:'Tarjetas activas',v:s.ac,c:C.vi},{l:'Préstamos',v:s.p,c:C.lila},{l:'KPI 1 · Seg. préstamo',v:s.k[0],c:C.amar},{l:'KPI 2 · Seg. tarjeta',v:s.k[1],c:C.amar},{l:'KPI 3 · Seg. vida',v:s.k[2],c:C.amar}];
+    c4.push({l:MESN[d.getMonth()].slice(0,3),v:ventas.filter(v=>inR(v.fecha,[a,b])&&v.tarjeta).length,c:i?C.gris:C.vi})}}
+  const c2=[{l:'Tarjetas automáticas',v:s.a,c:C.vi},{l:'Tarjetas activas',v:s.ac,c:C.vi},{l:'Préstamos automáticos',v:s.pa,c:C.lila},{l:'Préstamos activos',v:s.pac,c:C.lila},{l:'KPI 1 · Seg. préstamo',v:s.k[0],c:C.amar},{l:'KPI 2 · Seg. tarjeta',v:s.k[1],c:C.amar},{l:'KPI 3 · Seg. vida',v:s.k[2],c:C.amar}];
   const c3=[{l:'Piso 1',v:s.piso[1],c:C.vi},{l:'Piso 2',v:s.piso[2],c:C.vi},{l:'Piso 3',v:s.piso[3],c:C.vi},{l:'Turno mañana',v:s.tm,c:C.rojo},{l:'Turno noche',v:s.tn,c:C.lila}];
   const team=teamRows(r),c5=team.map(m=>({l:(m.yo?'Tú · ':'')+m.nom,v:m.t,c:m.yo?C.rojo:C.vi}));
-  const tiles=[
-    {v:String(s.t),l:'Tarjetas',sub:'Auto '+s.a+' · Activas '+s.ac,d:delta(s.t,P.s.t)},
-    {v:s.sil+' / '+s.gol,l:'Silver / Gold'},
-    {v:String(s.p),l:'Préstamos',d:delta(s.p,P.s.p)},
-    {v:soles(s.monto),l:'Monto en préstamos',d:(()=>{const d=s.monto-P.s.monto;return{txt:(d>0?'+':d<0?'-':'')+soles(Math.abs(d)),cls:d>0?'up':d<0?'down':''}})()},
-    {v:String(M.seg),l:'Seguros (KPI)',sub:'K1 '+s.k[0]+' · K2 '+s.k[1]+' · K3 '+s.k[2],d:delta(M.seg,P.seg)},
-    {v:M.ef==null?'—':Math.round(M.ef*100)+'%',l:'Efectividad',sub:M.ab?M.n+' ventas / '+M.ab+' abordajes':'Registra tus abordajes',d:M.ef!=null&&P.ef!=null?delta(M.ef,P.ef,true):null},
-    repMode==='dia'?{v:Math.round(s.t/Math.max(1,cfg.meta)*100)+'%',l:'Meta del día ('+cfg.meta+')'}:{v:String(M.n),l:'Ventas totales',d:delta(M.n,P.n)},
-    {v:M.dur==null?'—':mmss(M.dur),l:'Tiempo promedio por venta',sub:M.nd?M.nd+' ventas cronometradas':'Usa el cronómetro de venta'},
-    {v:M.nb?Math.round(M.brk)+' min':'—',l:repMode==='dia'?'Break':'Break total',sub:M.nb?M.nb+' salida(s)'+(repMode==='dia'&&M.brk>brkMin()?' · se pasó':''):''}];
-  return{r,pr,M,P,lst,s,c1,c2,c3,c4,c5,team,tiles}}
+  const quien=cfg.alias||'Jose Manuel';
+  const cuando=repMode==='dia'?'El '+fmt(r[0]):repMode==='semana'?'Esta semana':repMode==='mes'?'En lo que va de '+MESN[pk(r[0]).getMonth()]:'Desde el '+short(r[0])+'/'+pk(r[0]).getFullYear();
+  // mes acumulado (en día: el mes del día elegido; en semana: el mes actual; en mes/todo: el periodo)
+  const mr=repMode==='todo'?r:monthOf(repMode==='dia'?day:today()),mpr=repMode==='todo'?null:monthPrev(mr),MM=metrics(mr),MP=metrics(mpr);
+  const mesNom=repMode==='todo'?'todo lo trabajado':MESN[pk(mr[0]).getMonth()];
+  return{r,pr,M,P,lst,s,c1,c2,c3,c4,c5,team,quien,
+    tiles:tilesOf(M,P,prevLbl(pr),repMode==='dia'),say:textoPeriodo(M,P,quien,cuando,prevLbl(pr)),
+    mr,mpr,MM,MP,mesNom,mesTiles:tilesOf(MM,MP,repMode==='todo'?'':'vs mismo tramo de '+MESN[pk(mpr?mpr[0]:mr[0]).getMonth()],false),
+    mesSay:textoPeriodo(MM,MP,quien,repMode==='todo'?'En todo lo trabajado':'En lo que va de '+mesNom,mpr?'vs '+MESN[pk(mpr[0]).getMonth()]:''),
+    pd:porDia(mr),cl:cliRows($('#repCel')&&$('#repCel').checked)}}
 function drawChart(cv,items,horiz,W,H,dark){
   const sc=2;cv.width=W*sc;cv.height=H*sc;const g=cv.getContext('2d');g.scale(sc,sc);g.clearRect(0,0,W,H);
   const ink=dark?'#f2ecf8':'#1c0f29',mute=dark?'#b1a3c1':'#6b5d7a',grid=dark?'#352348':'#e9e3f1';
@@ -572,29 +612,40 @@ function drawChart(cv,items,horiz,W,H,dark){
       if(it.v){g.fillStyle=ink;g.textAlign='center';g.font='700 12px Sora, Inter, sans-serif';g.fillText(String(it.v),x+w/2,y-9)}
       if(i%skip===0){g.fillStyle=mute;g.textAlign='center';g.font='500 11px Inter, sans-serif';g.fillText(it.l,x+w/2,H-bot+13)}})}}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
-function repRow(v){const prod=[v.tarjeta?('Tarjeta '+(v.tarjeta==='auto'?'automática':'activa')+(TIPO[v.tipo]?' '+TIPO[v.tipo]:'')+(v.ult4?' ••••'+v.ult4:'')):'',v.prestamo?'Préstamo '+soles(v.monto):''].filter(Boolean).join(' + ');
+function repRow(v){const prod=[v.tarjeta?('Tarjeta '+(v.tarjeta==='auto'?'automática':'activa')+(TIPO[v.tipo]?' '+TIPO[v.tipo]:'')+(v.ult4?' ••••'+v.ult4:'')):'',v.prestamo?'Préstamo '+(v.ptipo==='activo'?'activo':'automático')+' '+soles(v.monto):''].filter(Boolean).join(' + ');
   return{fecha:v.fecha,hora:v.hora||'',piso:'Piso '+v.piso,turno:TURNO[v.turno]||'',prod:prod||'—',seg:(v.kpi||[]).map(k=>KPI[k-1]).join(', ')||'—',dni:v.dni?maskDni(v.dni):'',dur:v.dur?mmss(v.dur):'',vend:v.vendedor||'',pend:pendOf(v).length?pendOf(v).length+' pendiente(s)':'Registrado',nota:v.nota||''}}
 function renderRep(){
   $$('#repR button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===repMode));
-  const D=repData(),{lst,s,c1,c2,c3,c4,c5,team,tiles,pr,M}=D;
-  $('#repSub').textContent=repTitle(D.r)+(cfg.vendedor?' · Código '+cfg.vendedor:'')+' · '+lst.length+' ventas'+(s.pend?' · '+s.pend+' pendientes de registro':'')+' · Comparado '+prevLbl(pr);
-  $('#repTiles').innerHTML=tiles.map(t=>`<div><b>${esc(t.v)}</b><span>${esc(t.l)}</span>${t.sub?`<span>${esc(t.sub)}</span>`:''}${t.d?`<span class="delta ${t.d.cls}">${esc(t.d.txt)} ${esc(prevLbl(pr))}</span>`:''}</div>`).join('');
-  $('#ch1T').textContent=repMode==='dia'?'Ventas por hora':'Tarjetas por día';
-  $('#ch4T').textContent=repMode==='dia'?'Tarjetas: últimos 7 días':repMode==='semana'?'Tarjetas: últimas 6 semanas':'Tarjetas: últimos 6 meses';
+  const D=repData(),{lst,s,c1,c2,c3,c4,c5,team,tiles,pr}=D;
+  $('#repSub').textContent=repTitle(D.r)+(cfg.vendedor?' · Código '+cfg.vendedor:'')+' · '+pl(lst.length,'venta','ventas')+(pr?' · Comparado '+prevLbl(pr):'');
+  $('#repSay').textContent=D.say;
+  const tileH=T=>T.map(t=>`<div><b>${esc(t.v)}</b><span>${esc(t.l)}</span>${t.sub?`<span>${esc(t.sub)}</span>`:''}${t.d?`<span class="delta ${t.d.cls}">${esc(t.d.txt)} ${esc(t.dl)}</span>`:''}</div>`).join('');
+  $('#repTiles').innerHTML=tileH(tiles);
+  $('#ch1T').textContent=repMode==='dia'?'Ventas por hora':repMode==='todo'?'Tarjetas por mes':'Tarjetas por día';
+  $('#ch4T').textContent=repMode==='dia'?'Tarjetas: últimos 7 días':repMode==='semana'?'Tarjetas: últimas 6 semanas':repMode==='todo'?'Tarjetas por día de la semana':'Tarjetas: últimos 6 meses';
   const dk=isDark();for(const [id,it,h] of [['ch1',c1,false],['ch4',c4,false],['ch2',c2,true],['ch3',c3,true],['ch5',c5,true]]){const cv=$('#'+id),r=cv.parentElement.getBoundingClientRect();if(r.width)drawChart(cv,it,h,r.width,r.height,dk)}
+  // mes / por día
+  $('#mesT').textContent=repMode==='todo'?'Detalle por día trabajado':'Lo que va de '+D.mesNom+' ('+pl(D.MM.nd2,'día trabajado','días trabajados')+')';
+  $('#mesSay').textContent=repMode==='dia'||repMode==='semana'?D.mesSay:'';$('#mesTiles').innerHTML=repMode==='dia'||repMode==='semana'?tileH(D.mesTiles):'';
+  $('#mesTab').innerHTML=D.pd.length?`<thead><tr><th>Día</th><th>Tarj.</th><th>Auto</th><th>Activa</th><th>Prést.</th><th>P. auto</th><th>P. activo</th><th>Monto</th><th>Seguros</th><th>Abord.</th><th>Efect.</th></tr></thead><tbody>${D.pd.map(x=>`<tr${x.k===day&&repMode==='dia'?' style="font-weight:700"':''}><td>${esc(short(x.k))}</td><td>${x.t}</td><td>${x.a}</td><td>${x.ac}</td><td>${x.p}</td><td>${x.pa}</td><td>${x.pac}</td><td>${esc(soles(x.m))}</td><td>${x.sg}</td><td>${x.ab||'—'}</td><td>${esc(x.ef)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${D.MM.s.t}</td><td>${D.MM.s.a}</td><td>${D.MM.s.ac}</td><td>${D.MM.s.p}</td><td>${D.MM.s.pa}</td><td>${D.MM.s.pac}</td><td>${esc(soles(D.MM.s.monto))}</td><td>${D.MM.seg}</td><td>${D.MM.ab||'—'}</td><td>${D.MM.ef==null?'—':Math.round(D.MM.ef*100)+'%'}</td></tr></tfoot>`:'<tbody><tr><td class="empty">Aún no hay días trabajados en este mes.</td></tr></tbody>';
   // equipo
   $('#ch5W').hidden=team.length<2;$('#ch5W').style.height=Math.max(120,team.length*34+10)+'px';
   if(!cfg.equipo&&!team.length)$('#eqNote').textContent='Activa «Comparar con mi equipo» en Ajustes. Cuando tus compañeros usen el contador y lo activen, aparecerán aquí con sus totales (sin datos de clientes).';
-  else if(team.length<2)$('#eqNote').textContent='Por ahora solo estás tú. Cuando tus compañeros entren con su código y activen «Comparar con mi equipo», verás el ranking y el total del equipo.';
+  else if(team.length<2)$('#eqNote').textContent='Por ahora solo estás tú. Cuando tus compañeros entren y activen «Comparar con mi equipo», verás el ranking y el total del equipo.';
   else $('#eqNote').textContent='Ranking por tarjetas en el periodo. Cada asesor comparte solo sus totales.';
   if(team.length){const T=team.reduce((a,m)=>({t:a.t+m.t,p:a.p+m.p,m:a.m+m.m,s:a.s+m.s,n:a.n+m.n,ab:a.ab+m.ab}),{t:0,p:0,m:0,s:0,n:0,ab:0});
     $('#eqTab').innerHTML=`<thead><tr><th>#</th><th>Asesor</th><th>Tarj.</th><th>Prést.</th><th>Monto</th><th>Seguros</th><th>Efect.</th></tr></thead><tbody>${team.map((m,i)=>`<tr${m.yo?' style="font-weight:700"':''}><td>${i+1}</td><td>${esc((m.yo?'Tú · ':'')+m.nom)}${m.cod?' <small>('+esc(m.cod)+')</small>':''}</td><td>${m.t}</td><td>${m.p}</td><td>${esc(soles(m.m))}</td><td>${m.s}</td><td>${m.ef==null?'—':Math.round(m.ef*100)+'%'}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>Total equipo</td><td>${T.t}</td><td>${T.p}</td><td>${esc(soles(T.m))}</td><td>${T.s}</td><td>${T.ab?Math.round(T.n/Math.max(T.ab,T.n)*100)+'%':'—'}</td></tr></tfoot>`}
   else $('#eqTab').innerHTML='';
   const rows=lst.map(repRow);
   $('#repTab').innerHTML=rows.length?`<thead><tr><th>Fecha</th><th>Hora</th><th>Piso</th><th>Turno</th><th>Producto</th><th>Seguros</th><th>Tiempo</th><th>DNI</th><th>Registro</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(short(r.fecha))}</td><td>${esc(r.hora)}</td><td>${esc(r.piso)}</td><td>${esc(r.turno)}</td><td>${esc(r.prod)}</td><td>${esc(r.seg)}</td><td>${esc(r.dur)}</td><td>${esc(r.dni)}</td><td>${esc(r.pend)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">Sin ventas en este periodo.</td></tr></tbody>';
-  const fotos=lst.flatMap(v=>[...(v.fotos||[]),...(v.fotosK||[])].filter(f=>f&&(f.fs||safeSrc(f.url))));
-  $('#repNF').textContent=fotos.length;$('#repFotos').innerHTML=thumbs(fotos);
+  // clientes
+  const cl=D.cl,due=clientes.filter(cliDue).length;$('#repNC').textContent=cl.length;
+  $('#cliSay').textContent=cl.length?pl(cl.length,'cliente','clientes')+' en seguimiento: '+pl(due,'toca contactar hoy','tocan contactar hoy o están atrasados')+', '+pl(clientes.filter(c=>c.est==='regresa').length,'regresará','regresarán')+' y '+pl(clientes.filter(c=>c.est==='vendido').length,'ya compró','ya compraron')+'.':'Aún no hay clientes registrados.';
+  $('#cliRep').innerHTML=cl.length?`<thead><tr><th>Cliente</th><th>Estado</th><th>Interés</th><th>Celular</th><th>Próximo contacto</th><th>Último contacto</th><th>Seg.</th></tr></thead><tbody>${cl.map(c=>`<tr><td>${esc(c.nom)}</td><td>${esc(c.est)}</td><td>${esc(c.int)}</td><td>${esc(c.cel)}</td><td>${esc(c.prox)}${c.mot?' <small>· '+esc(c.mot)+'</small>':''}</td><td>${esc(c.ult)}</td><td>${c.n}</td></tr>`).join('')}</tbody>`:'';
+  const fotos=lst.flatMap(v=>[...(v.fotos||[]),...(v.fotosK||[])].filter(fotoOk));
+  $('#repNF').textContent=fotos.length;$('#repFotos').innerHTML=thumbs(fotos.slice(0,60))+(fotos.length>60?`<p class="note">Y ${fotos.length-60} fotos más (todas van en el PDF).</p>`:'');
 }
+$('#repCel').onchange=()=>renderRep();
 addEventListener('resize',()=>{if(view==='rep')renderRep()});
 $('#repR').onclick=e=>{const b=e.target.closest('button');if(b){repMode=b.dataset.v;renderRep()}};
 $('#goRep').onclick=()=>{repMode='dia';go('rep')};$('#goRep2').onclick=()=>{repMode='semana';go('rep')};$('#repBack').onclick=()=>go('hoy');
@@ -610,70 +661,93 @@ async function saveFile(name,data,msgSel='#repMsg'){
 $('#dlPdf').onclick=async()=>{const btn=$('#dlPdf');btn.disabled=true;$('#repMsg').textContent='Armando el PDF…';
   try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf');
     const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),D=repData(),{lst,c1,c2,c3,c4,c5,team,tiles,pr}=D,rows=lst.map(repRow);
-    const V=[74,24,119],INK=[28,15,41],MUT=[107,93,122],UP=[29,122,80],DN=[184,40,63];
+    const V=[74,24,119],INK=[28,15,41],MUT=[107,93,122],UP=[29,122,80],DN=[184,40,63],SOFT=[243,238,250];
+    let y=0;
     const head=(t)=>{doc.setFillColor(...V);doc.rect(0,0,210,24,'F');doc.setFillColor(230,58,58);doc.rect(0,24,105,1.5,'F');doc.setFillColor(240,169,46);doc.rect(105,24,30,1.5,'F');doc.setFillColor(134,76,152);doc.rect(135,24,75,1.5,'F');
       doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(t,14,12);doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-      doc.text(repTitle(D.r)+'  ·  Asesor financiero: '+(cfg.alias||'Jose Manuel Guzmán')+(cfg.vendedor?'  ·  Código '+cfg.vendedor:''),14,19)};
+      doc.text(repTitle(D.r)+'  ·  Asesor financiero: '+(cfg.alias||'Jose Manuel Guzmán')+(cfg.vendedor?'  ·  Código '+cfg.vendedor:''),14,19);y=34};
+    const page=t=>{doc.addPage();head(t)};
+    const need=(h,t)=>{if(y+h>282)page(t||'Reporte de ventas (cont.)')};
+    const sec=(t,h)=>{need((h||20)+8);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t,14,y);y+=4};
+    const para=(t,box)=>{doc.setFont('helvetica','normal');doc.setFontSize(9.6);const L=doc.splitTextToSize(t,box?174:182);const h=L.length*4.6+(box?7:2);need(h);
+      if(box){doc.setFillColor(...SOFT);doc.roundedRect(14,y-1,182,h,2,2,'F');doc.setTextColor(...INK);doc.text(L,18,y+4.5)}else{doc.setTextColor(...MUT);doc.text(L,14,y+3)}y+=h+3};
+    const tilesPdf=T=>{const rowsN=Math.ceil(T.length/3);need(rowsN*25);T.forEach((t,i)=>{const x=14+(i%3)*61,yy=y+Math.floor(i/3)*25;doc.setFillColor(...SOFT);doc.roundedRect(x,yy,58,22,2,2,'F');
+      doc.setTextColor(...V);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(String(t.v),x+4,yy+8);doc.setTextColor(...INK);doc.setFontSize(8.3);doc.text(t.l,x+4,yy+13.2);
+      doc.setFont('helvetica','normal');doc.setFontSize(7.2);if(t.sub){doc.setTextColor(...MUT);doc.text(doc.splitTextToSize(t.sub,52)[0],x+4,yy+17)}
+      if(t.d){doc.setTextColor(...(t.d.cls==='up'?UP:t.d.cls==='down'?DN:MUT));doc.setFont('helvetica','bold');doc.text(doc.splitTextToSize(t.d.txt+' '+t.dl,52)[0],x+4,yy+20.6)}});y+=rowsN*25+2};
+    const chartImg=(it,h,H)=>{const cv=document.createElement('canvas');drawChart(cv,it,h,900,H||300,false);return cv.toDataURL('image/png')};
+    const chart=(t,it,h,H)=>{const hh=182*(H||300)/900;sec(t,hh);doc.addImage(chartImg(it,h,H),'PNG',14,y,182,hh);y+=hh+6};
+    const table=(cols,data,opt={})=>{const th=()=>{doc.setFillColor(...V);doc.rect(14,y-4.5,182,7,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.8);let x=15.5;cols.forEach(([c,w])=>{doc.text(c,x,y);x+=w});y+=7;doc.setFont('helvetica','normal')};
+      need(18);y+=2;th();if(!data.length){doc.setTextColor(...MUT);doc.setFontSize(8.5);doc.text(opt.vacio||'Sin datos.',15.5,y);y+=7;return}
+      data.forEach((r,i)=>{const cells=r.map((c,j)=>doc.splitTextToSize(String(c),cols[j][1]-2));const rh=Math.max(...cells.map(c=>c.length))*3.5+3;
+        if(y+rh>285){page(opt.cont||'Reporte de ventas (cont.)');th()}
+        if(i%2){doc.setFillColor(247,244,251);doc.rect(14,y-4,182,rh,'F')}doc.setFontSize(7.5);let x=15.5;cells.forEach((c,j)=>{doc.setTextColor(...(opt.rojo&&opt.rojo(r,j)?DN:INK));doc.setFont('helvetica',opt.bold&&opt.bold(r)?'bold':'normal');doc.text(c,x,y);x+=cols[j][1]});y+=rh});
+      if(opt.total){doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.setFontSize(7.8);need(7);let x=15.5;opt.total.forEach((c,j)=>{doc.text(String(c),x,y);x+=cols[j][1]});y+=6}y+=4};
+    // 1. resumen
     head('Reporte de ventas — Banco Ripley');
-    tiles.forEach((t,i)=>{const x=14+(i%3)*61,y=31+Math.floor(i/3)*25;doc.setFillColor(243,238,250);doc.roundedRect(x,y,58,22,2,2,'F');
-      doc.setTextColor(...V);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(String(t.v),x+4,y+8);doc.setTextColor(...INK);doc.setFontSize(8.3);doc.text(t.l,x+4,y+13.2);
-      doc.setFont('helvetica','normal');doc.setFontSize(7.2);if(t.sub){doc.setTextColor(...MUT);doc.text(doc.splitTextToSize(t.sub,52)[0],x+4,y+17)}
-      if(t.d){doc.setTextColor(...(t.d.cls==='up'?UP:t.d.cls==='down'?DN:MUT));doc.setFont('helvetica','bold');doc.text(t.d.txt+' '+prevLbl(pr),x+4,y+20.6)}});
-    const chartImg=(it,h,H)=>{const cv=document.createElement('canvas');drawChart(cv,it,h,900,H||(h?300:300),false);return cv.toDataURL('image/png')};
-    let y=112;const sec=(t)=>{doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(t,14,y);y+=3};
-    sec(repMode==='dia'?'Ventas por hora':'Tarjetas por día');doc.addImage(chartImg(c1,false),'PNG',14,y,182,60.7);y+=68;
-    sec(repMode==='dia'?'Tarjetas: últimos 7 días':repMode==='semana'?'Tarjetas: últimas 6 semanas':'Tarjetas: últimos 6 meses');doc.addImage(chartImg(c4,false),'PNG',14,y,182,60.7);
-    doc.addPage();head('Productos, pisos y equipo');y=34;
-    sec('Productos vendidos');doc.addImage(chartImg(c2,true),'PNG',14,y,182,60.7);y+=67;
-    sec('Tarjetas por piso y turno');doc.addImage(chartImg(c3,true),'PNG',14,y,182,60.7);y+=69;
-    sec('Comparación con el equipo');y+=2;
-    if(team.length){const cols=[['#',8],['Asesor',62],['Tarj.',18],['Prést.',18],['Monto',30],['Seguros',20],['Efect.',20]];
-      doc.setFillColor(...V);doc.rect(14,y-4.5,182,7,'F');doc.setTextColor(255,255,255);doc.setFontSize(8);let x=15.5;cols.forEach(([c,w])=>{doc.text(c,x,y);x+=w});y+=7;
-      const T={t:0,p:0,m:0,s:0,n:0,ab:0};
-      team.forEach((m,i)=>{['t','p','m','s','n','ab'].forEach(k=>T[k]+=m[k]);doc.setFont('helvetica',m.yo?'bold':'normal');doc.setTextColor(...INK);x=15.5;
-        [String(i+1),(m.yo?'Tú · ':'')+m.nom,String(m.t),String(m.p),soles(m.m),String(m.s),m.ef==null?'—':Math.round(m.ef*100)+'%'].forEach((c,j)=>{doc.text(doc.splitTextToSize(c,cols[j][1]-2)[0],x,y);x+=cols[j][1]});y+=6.5;if(y>270){doc.addPage();head('Equipo (cont.)');y=36}});
-      doc.setFont('helvetica','bold');x=15.5;['','Total equipo',String(T.t),String(T.p),soles(T.m),String(T.s),T.ab?Math.round(T.n/Math.max(T.ab,T.n)*100)+'%':'—'].forEach((c,j)=>{doc.text(c,x,y);x+=cols[j][1]});y+=6;
-      if(team.length>1&&y<220){doc.addImage(chartImg(c5,true,Math.max(120,team.length*34+10)),'PNG',14,y,182,182*Math.max(120,team.length*34+10)/900)}}
-    else{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(doc.splitTextToSize($('#eqNote').textContent,182),14,y+2)}
-    doc.addPage();head('Detalle de ventas');y=34;
-    const cols=[['Fecha',15],['Hora',10],['Piso',12],['Turno',13],['Producto',50],['Seguros',33],['Tiempo',12],['DNI',14],['Registro',23]];
-    const th=()=>{doc.setFillColor(...V);doc.rect(14,y-4.5,182,7,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);let x=15.5;cols.forEach(([c,w])=>{doc.text(c,x,y);x+=w});y+=7};
-    th();doc.setFont('helvetica','normal');
-    if(!rows.length){doc.setTextColor(...MUT);doc.text('Sin ventas en este periodo.',15.5,y);y+=7}
-    rows.forEach((r,i)=>{const cells=[short(r.fecha),r.hora,r.piso,r.turno,r.prod,r.seg,r.dur,r.dni,r.pend].map((c,j)=>doc.splitTextToSize(String(c),cols[j][1]-2));
-      const lines=Math.max(...cells.map(c=>c.length)),rh=lines*3.6+3;
-      if(y+rh>285){doc.addPage();head('Detalle de ventas (cont.)');y=34;th();doc.setFont('helvetica','normal')}
-      if(i%2){doc.setFillColor(247,244,251);doc.rect(14,y-4,182,rh,'F')}
-      doc.setFontSize(7.6);let x=15.5;cells.forEach((c,j)=>{doc.setTextColor(...(j===8&&r.pend!=='Registrado'?DN:INK));doc.text(c,x,y);x+=cols[j][1]});y+=rh});
-    const fotos=lst.flatMap(v=>[...(v.fotos||[]).map(f=>({f,v,k:'Ticket'})),...(v.fotosK||[]).map(f=>({f,v,k:'Seguro'}))]);
-    if($('#repInc').checked&&fotos.length){$('#repMsg').textContent='Agregando '+fotos.length+' fotos…';doc.addPage();head('Fotos de tickets y seguros');let k=0;
-      for(const {f,v,k:kind} of fotos){const im=await imgData(f.fs?await getFoto(f.fs):f.url,1200);if(!im)continue;
-        if(k&&k%4===0){doc.addPage();head('Fotos (cont.)')}const col=k%2,row=Math.floor(k%4/2),bx=14+col*93,by=32+row*128,bw=89,bh=116;
-        const r=Math.min(bw/im.w,bh/im.h),w=im.w*r,h=im.h*r;doc.setDrawColor(228,220,238);doc.rect(bx,by,bw,bh);doc.addImage(im.d,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);
-        const rr=repRow(v);doc.setTextColor(...MUT);doc.setFontSize(7.5);doc.text(doc.splitTextToSize(kind+' · '+short(rr.fecha)+' '+rr.hora+' · '+rr.piso+' · '+rr.prod,bw),bx,by+bh+4);k++}}
-    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text('Página '+i+' de '+n+'  ·  Generado '+new Date().toLocaleString('es-PE'),14,292)}
+    sec('Resumen en simple',20);para(D.say,true);tilesPdf(tiles);
+    chart(repMode==='dia'?'Ventas por hora':repMode==='todo'?'Tarjetas por mes':'Tarjetas por día',c1,false,270);
+    // 2. mes / por día
+    page(repMode==='todo'?'Detalle por día trabajado':'Lo que va de '+D.mesNom);
+    if(repMode==='dia'||repMode==='semana'){sec('Resumen del mes',20);para(D.mesSay,true);tilesPdf(D.mesTiles)}
+    sec(repMode==='todo'?'Cada día trabajado':'Día por día');
+    table([['Día',18],['Tarj.',13],['Auto',13],['Activa',14],['Prést.',14],['P. auto',15],['P. act.',15],['Monto',25],['Seguros',17],['Abord.',16],['Efect.',22]],
+      D.pd.map(x=>[short(x.k),x.t,x.a,x.ac,x.p,x.pa,x.pac,soles(x.m),x.sg,x.ab||'—',x.ef]),{vacio:'Aún no hay días trabajados.',cont:'Día por día (cont.)',bold:r=>repMode==='dia'&&r[0]===short(day),
+       total:['Total',D.MM.s.t,D.MM.s.a,D.MM.s.ac,D.MM.s.p,D.MM.s.pa,D.MM.s.pac,soles(D.MM.s.monto),D.MM.seg,D.MM.ab||'—',D.MM.ef==null?'—':Math.round(D.MM.ef*100)+'%']});
+    // 3. gráficos de comparación y productos
+    page('Comparación y productos');
+    chart(repMode==='dia'?'Tarjetas: últimos 7 días':repMode==='semana'?'Tarjetas: últimas 6 semanas':repMode==='todo'?'Tarjetas por día de la semana':'Tarjetas: últimos 6 meses',c4,false,250);
+    chart('Productos vendidos',c2,true,300);chart('Tarjetas por piso y turno',c3,true,240);
+    // 4. equipo
+    sec('Comparación con el equipo');
+    if(team.length){const T=team.reduce((a,m)=>({t:a.t+m.t,p:a.p+m.p,m:a.m+m.m,s:a.s+m.s,n:a.n+m.n,ab:a.ab+m.ab}),{t:0,p:0,m:0,s:0,n:0,ab:0});
+      table([['#',8],['Asesor',62],['Tarj.',18],['Prést.',18],['Monto',30],['Seguros',20],['Efect.',20]],team.map((m,i)=>[i+1,(m.yo?'Tú · ':'')+m.nom,m.t,m.p,soles(m.m),m.s,m.ef==null?'—':Math.round(m.ef*100)+'%']),
+        {bold:r=>String(r[1]).startsWith('Tú'),total:['','Total equipo',T.t,T.p,soles(T.m),T.s,T.ab?Math.round(T.n/Math.max(T.ab,T.n)*100)+'%':'—']})}
+    else para($('#eqNote').textContent);
+    // 5. detalle de ventas
+    page('Detalle de ventas');
+    table([['Fecha',15],['Hora',10],['Piso',12],['Turno',13],['Producto',50],['Seguros',33],['Tiempo',12],['DNI',14],['Registro',23]],
+      rows.map(r=>[short(r.fecha),r.hora,r.piso,r.turno,r.prod,r.seg,r.dur,r.dni,r.pend]),{vacio:'Sin ventas en este periodo.',cont:'Detalle de ventas (cont.)',rojo:(r,j)=>j===8&&r[8]!=='Registrado'});
+    // 6. clientes
+    if($('#repCli').checked&&D.cl.length){page('Clientes para seguimiento');para($('#cliSay').textContent,true);
+      table([['Cliente',38],['Estado',20],['Interés',24],['Celular',20],['Próximo contacto',32],['Último contacto',30],['Seg.',8]],D.cl.map(c=>[c.nom,c.est,c.int,c.cel,c.prox+(c.mot?' · '+c.mot:''),c.ult,c.n]),{cont:'Clientes para seguimiento (cont.)',rojo:(r,j)=>j===4&&/atrasado/.test(r[4])})}
+    // 7. fotos
+    const fotos=lst.flatMap(v=>[...(v.fotos||[]).map(f=>({f,v,k:'Ticket'})),...(v.fotosK||[]).map(f=>({f,v,k:'Seguro'}))]).filter(x=>fotoOk(x.f));
+    if($('#repInc').checked&&fotos.length){page('Fotos de tickets y seguros');let k=0,i=0;
+      for(const {f,v,k:kind} of fotos){i++;$('#repMsg').textContent='Agregando fotos… '+i+' de '+fotos.length;const im=await imgData(await fotoData(f),1200);if(!im)continue;
+        if(k&&k%4===0)page('Fotos (cont.)');const col=k%2,row=Math.floor(k%4/2),bx=14+col*93,by=32+row*128,bw=89,bh=116;
+        const rr=Math.min(bw/im.w,bh/im.h),w=im.w*rr,h=im.h*rr;doc.setDrawColor(228,220,238);doc.rect(bx,by,bw,bh);doc.addImage(im.d,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);
+        const q=repRow(v);doc.setTextColor(...MUT);doc.setFontSize(7.5);doc.text(doc.splitTextToSize(kind+' · '+short(q.fecha)+' '+q.hora+' · '+q.piso+' · '+q.prod,bw),bx,by+bh+4);k++}}
+    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text('Página '+i+' de '+n+'  ·  Generado '+new Date().toLocaleString('es-PE')+'  ·  El DNI de los clientes va oculto',14,292)}
     await saveFile(fname('pdf'),doc.output('blob'));
   }catch(e){$('#repMsg').textContent='No se pudo armar el PDF. Revisa tu conexión e intenta de nuevo.'}
   btn.disabled=false};
 $('#dlXls').onclick=async()=>{const btn=$('#dlXls');btn.disabled=true;$('#repMsg').textContent='Armando el Excel…';
   try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','XLSX');
     const D=repData(),{lst,s,M,P,team,pr}=D,wb=XLSX.utils.book_new();
-    const pc=x=>x==null?'':Math.round(x*100)+'%';
-    const res=[['Reporte de ventas — Banco Ripley'],['Periodo',repTitle(D.r)],['Comparado con',repTitle(pr).replace(/^[^:]*: /,'')],['Asesor',cfg.alias||'Jose Manuel Guzmán'],['Código vendedor',cfg.vendedor||''],[],['Indicador','Actual','Anterior'],
-      ['Tarjetas',s.t,P.s.t],['Automáticas',s.a,P.s.a],['Activas',s.ac,P.s.ac],['Silver',s.sil,P.s.sil],['Gold',s.gol,P.s.gol],['Préstamos',s.p,P.s.p],['Monto préstamos (S/)',s.monto,P.s.monto],
-      ['KPI 1 · Seguro de préstamo',s.k[0],P.s.k[0]],['KPI 2 · Seguro de tarjeta',s.k[1],P.s.k[1]],['KPI 3 · Seguro de vida',s.k[2],P.s.k[2]],
-      ['Ventas (registros)',M.n,P.n],['Abordajes',M.ab,P.ab],['Efectividad',pc(M.ef),pc(P.ef)],['Tiempo promedio por venta',M.dur==null?'':mmss(M.dur),P.dur==null?'':mmss(P.dur)],['Minutos de break',Math.round(M.brk),Math.round(P.brk)],
-      ['Tarjetas piso 1',s.piso[1],P.s.piso[1]],['Tarjetas piso 2',s.piso[2],P.s.piso[2]],['Tarjetas piso 3',s.piso[3],P.s.piso[3]],['Tarjetas turno mañana',s.tm,P.s.tm],['Tarjetas turno noche',s.tn,P.s.tn],['Pendientes de registro',s.pend,P.s.pend]];
-    const w1=XLSX.utils.aoa_to_sheet(res);w1['!cols']=[{wch:30},{wch:18},{wch:18}];XLSX.utils.book_append_sheet(wb,w1,'Resumen');
+    const pc=x=>x==null?'':Math.round(x*100)+'%',pv=(f,d='')=>P?f(P):d;
+    const res=[['Reporte de ventas — Banco Ripley'],['Periodo',repTitle(D.r)],['Asesor',cfg.alias||'Jose Manuel Guzmán'],['Código vendedor',cfg.vendedor||''],[],['Resumen en simple'],[D.say],[],['Indicador','Actual',P?'Anterior ('+prevLbl(pr).replace(/^vs /,'')+')':''],
+      ['Tarjetas',s.t,pv(p=>p.s.t)],['Tarjetas automáticas',s.a,pv(p=>p.s.a)],['Tarjetas activas',s.ac,pv(p=>p.s.ac)],['Silver',s.sil,pv(p=>p.s.sil)],['Gold',s.gol,pv(p=>p.s.gol)],
+      ['Préstamos',s.p,pv(p=>p.s.p)],['Préstamos automáticos',s.pa,pv(p=>p.s.pa)],['Préstamos activos',s.pac,pv(p=>p.s.pac)],['Monto préstamos (S/)',s.monto,pv(p=>p.s.monto)],
+      ['KPI 1 · Seguro de préstamo',s.k[0],pv(p=>p.s.k[0])],['KPI 2 · Seguro de tarjeta',s.k[1],pv(p=>p.s.k[1])],['KPI 3 · Seguro de vida',s.k[2],pv(p=>p.s.k[2])],
+      ['Ventas (registros)',M.n,pv(p=>p.n)],['Clientes abordados',M.ab,pv(p=>p.ab)],['Efectividad',pc(M.ef),pv(p=>pc(p.ef))],['Días trabajados',M.nd2,pv(p=>p.nd2)],['Tiempo promedio por venta',M.dur==null?'':mmss(M.dur),pv(p=>p.dur==null?'':mmss(p.dur))],['Minutos de break',Math.round(M.brk),pv(p=>Math.round(p.brk))],
+      ['Tarjetas piso 1',s.piso[1],pv(p=>p.s.piso[1])],['Tarjetas piso 2',s.piso[2],pv(p=>p.s.piso[2])],['Tarjetas piso 3',s.piso[3],pv(p=>p.s.piso[3])],['Tarjetas turno mañana',s.tm,pv(p=>p.s.tm)],['Tarjetas turno noche',s.tn,pv(p=>p.s.tn)],['Pendientes de registro',s.pend,pv(p=>p.s.pend)]];
+    if(repMode==='dia'||repMode==='semana')res.push([],['Lo que va de '+D.mesNom],[D.mesSay]);
+    const w1=XLSX.utils.aoa_to_sheet(res);w1['!cols']=[{wch:34},{wch:22},{wch:22}];XLSX.utils.book_append_sheet(wb,w1,'Resumen');
+    const w0=XLSX.utils.json_to_sheet(D.pd.length?D.pd.map(x=>({Día:x.k,Tarjetas:x.t,'T. automáticas':x.a,'T. activas':x.ac,Préstamos:x.p,'P. automáticos':x.pa,'P. activos':x.pac,'Monto (S/)':x.m,Seguros:x.sg,Ventas:x.n,Abordajes:x.ab,Efectividad:x.ef})):[{Día:'Sin días trabajados'}]);
+    w0['!cols']=Array(12).fill({wch:13});XLSX.utils.book_append_sheet(wb,w0,repMode==='todo'?'Por día':'Mes por día');
     const data=lst.slice().reverse().map(v=>({Fecha:v.fecha,Hora:v.hora||'',Piso:+v.piso,Turno:TURNO[v.turno]||'',Tarjeta:v.tarjeta?(v.tarjeta==='auto'?'Automática':'Activa'):'',Tipo:TIPO[v.tipo]||'','Últimos 4':v.ult4||'',
-      Préstamo:v.prestamo?'Sí':'','Monto préstamo (S/)':v.prestamo?Number(v.monto)||0:'','KPI 1 Seg. préstamo':(v.kpi||[]).includes(1)?1:0,'KPI 2 Seg. tarjeta':(v.kpi||[]).includes(2)?1:0,'KPI 3 Seg. vida':(v.kpi||[]).includes(3)?1:0,
+      Préstamo:v.prestamo?(v.ptipo==='activo'?'Activo':'Automático'):'','Monto préstamo (S/)':v.prestamo?Number(v.monto)||0:'','KPI 1 Seg. préstamo':(v.kpi||[]).includes(1)?1:0,'KPI 2 Seg. tarjeta':(v.kpi||[]).includes(2)?1:0,'KPI 3 Seg. vida':(v.kpi||[]).includes(3)?1:0,
       'Tiempo de venta':v.dur?mmss(v.dur):'',DNI:v.dni?maskDni(v.dni):'','Código vendedor':v.vendedor||'','Registro':pendOf(v).length?'Pendiente: '+pendOf(v).map(t=>({valorados:'Valorados',seguros:'Seguros',prestamo:'Préstamo'})[t[0]]).join(', '):'Completo',Nota:v.nota||'',Fotos:(v.fotos||[]).length+(v.fotosK||[]).length}));
     const w2=XLSX.utils.json_to_sheet(data.length?data:[{Fecha:'Sin ventas en este periodo'}]);w2['!cols']=Object.keys(data[0]||{Fecha:1}).map(k=>({wch:Math.max(10,k.length+2)}));XLSX.utils.book_append_sheet(wb,w2,'Ventas');
+    if(D.cl.length){const w4=XLSX.utils.json_to_sheet(D.cl.map(c=>({Cliente:c.nom,Estado:c.est,Interés:c.int,Celular:c.cel,'Próximo contacto':c.prox,Motivo:c.mot,'Último contacto':c.ult,Seguimientos:c.n})));w4['!cols']=[{wch:26},{wch:14},{wch:20},{wch:14},{wch:22},{wch:24},{wch:20},{wch:12}];XLSX.utils.book_append_sheet(wb,w4,'Clientes')}
     if(team.length){const w3=XLSX.utils.json_to_sheet(team.map((m,i)=>({'#':i+1,Asesor:(m.yo?'Tú · ':'')+m.nom,Código:m.cod,Tarjetas:m.t,Préstamos:m.p,'Monto (S/)':m.m,Seguros:m.s,Ventas:m.n,Abordajes:m.ab,Efectividad:pc(m.ef)})));w3['!cols']=[{wch:4},{wch:24},{wch:12},{wch:10},{wch:10},{wch:12},{wch:10},{wch:10},{wch:10},{wch:12}];XLSX.utils.book_append_sheet(wb,w3,'Equipo')}
     const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await saveFile(fname('xlsx'),new Blob([out]));
   }catch(e){$('#repMsg').textContent='No se pudo armar el Excel. Revisa tu conexión e intenta de nuevo.'}
   btn.disabled=false};
 
+const fotoOk=f=>!!f&&(!!f.fs||!!safeSrc(f.url));
+const fotoData=async f=>f.fs?await getFoto(f.fs):safeSrc(f.url);
 /* ---------- break, cronómetro y abordajes ---------- */
 const brkMin=()=>Math.max(5,Math.min(120,+cfg.brk||45));
 function mmss(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return(h?h+':'+pad(m):m)+':'+pad(x)}
@@ -747,6 +821,7 @@ const DIMS={dia:['Día',v=>[v.fecha]],semana:['Semana',v=>{const d=pk(v.fecha);d
   producto:['Producto',v=>[v.tarjeta?'Tarjeta':null,v.prestamo?'Préstamo':null,(v.kpi||[]).length&&!v.tarjeta&&!v.prestamo?'Solo seguro':null].filter(Boolean)],
   tarjeta:['Tarjeta',v=>[v.tarjeta?(v.tarjeta==='auto'?'Automática':'Activa')+' '+(TIPO[v.tipo]||''):'Sin tarjeta']],
   seguro:['Seguro (KPI)',v=>(v.kpi||[]).length?(v.kpi||[]).map(k=>'KPI '+k+' · '+KPI[k-1]):['Sin seguro']],
+  prestamo:['Préstamo',v=>[v.prestamo?(v.ptipo==='activo'?'Préstamo activo':'Préstamo automático'):'Sin préstamo']],
   registro:['Registro',v=>[pendOf(v).length?'Pendiente':'Completo']]};
 const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],DIASL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MEDS={ventas:['ventas',v=>1],tarjetas:['tarjetas',v=>v.tarjeta?1:0],prestamos:['préstamos',v=>v.prestamo?1:0],monto:['soles en préstamos',v=>v.prestamo?+v.monto||0:0],
