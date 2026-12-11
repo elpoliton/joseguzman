@@ -64,6 +64,8 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 .read{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ac);color:#1c0f29;font-weight:700;margin:8px 0 0 8px}
 .read:disabled{opacity:.6}
 .ocr{font-size:14px;color:var(--mute);margin:6px 0 0;min-height:1em}
+.aviso{font-size:14px;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff4d6,#3d3014);color:light-dark(#6b4a00,#ffd98a);border:1px solid light-dark(#f2c94c,#7a5d1a)}.aviso button{margin-left:6px;font:inherit;font-weight:700;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.tag.dni{background:light-dark(#efe7f7,#3a2950);color:light-dark(#4b1f78,#e4d2ff)}
 input.filled,textarea.filled{border-color:var(--ac);box-shadow:0 0 0 3px light-dark(#fff1c7,#4a3a12)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .primary{flex:1;min-height:52px;border-radius:14px;background:var(--hero);color:#fff;font-weight:700;font-size:17px}

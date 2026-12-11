@@ -33,7 +33,7 @@ const savedTurno=()=>{try{const t=localStorage.getItem('rc-turno');if(t==='manan
 const TURNO={manana:'Mañana',noche:'Noche'};
 const blank=()=>({piso:form?form.piso:savedPiso(),turno:form?form.turno:savedTurno(),tarjeta:'auto',tipo:'silver',prestamo:false,ptipo:'auto',kpi:[],fotos:[],fotosK:[],blobs:[],reg:{}});
 form=blank();
-let cform={int:[],est:'prospecto'};
+let cform={int:[],est:'prospecto',fotos:[]},cUp=0;
 const maskDni=d=>{d=onlyDigits(d);return d?(d.length>4?'••••'+d.slice(-4):'••••'+d):''};
 const verDni=(id,d)=>shown.has(id)&&onlyDigits(d).length>4?onlyDigits(d):maskDni(d);
 const ojo=(id,d)=>onlyDigits(d).length>4?`<button class="rv" data-rv="${esc(id)}" aria-label="${shown.has(id)?'Ocultar':'Ver'} DNI completo">${shown.has(id)?'Ocultar':'Ver'}</button>`:'';
@@ -238,6 +238,7 @@ function renderPen(){
   $('#penList').innerHTML=lst.length?lst.map(v=>item(v,{checks:true,when:short(v.fecha)+' '+v.hora})).join('')
     :`<p class="empty">${penMode==='pend'?'Todo registrado. ¡Bien!':'Sin ventas con registro en los últimos 7 días.'}</p>`;
 }
+const dupDniTxt=c=>{if(!c.dni||onlyDigits(c.dni).length<4)return'';const n=clientes.filter(x=>x.id!==c.id&&x.dni&&mismoDni(x.dni,c.dni)).length;return n?' · <span class="late">DNI repetido en '+n+' cliente'+(n>1?'s':'')+' más</span>':''};
 function renderCli(){
   $$('#cliF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cliMode));
   const q=cliQ.trim().toLowerCase(),qd=onlyDigits(q);
@@ -249,7 +250,8 @@ function renderCli(){
     const cel=onlyDigits(c.cel),wa=cel.length===9?'https://wa.me/51'+cel:'';
     const late=cliDue(c);
     return `<li class="item"><div class="it-top"><span class="hora">${esc(c.nombre||'Sin nombre')}</span><span class="tag${c.est==='vendido'?' ok':c.est==='regresa'?' k':''}">${esc(EST[c.est]||'Prospecto')}</span>${(c.int||[]).map(i=>`<span class="tag k">${esc({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'}[i]||'')}</span>`).join('')}</div>
-      <p class="nota">${esc([cel?'Cel. '+cel:'',c.dni?'DNI '+verDni(c.id,c.dni):''].filter(Boolean).join(' · '))} ${c.dni?ojo(c.id,c.dni):''}</p>
+      <p class="nota"><span class="tag dni">DNI ${c.dni?esc(verDni(c.id,c.dni)):'—'}</span> ${c.dni?ojo(c.id,c.dni):''}${cel?' · Cel. '+esc(cel):''}${dupDniTxt(c)}</p>
+      ${(c.fotos||[]).length?`<div class="thumbs">${thumbs(c.fotos)}</div>`:''}
       ${c.prox?`<p class="nota"><span class="${late?'late':'cita'}">Agendado: ${esc(citaTxt(c))}${c.motivo?' — '+esc(c.motivo):''}</span></p>`:''}
       ${c.nota?`<p class="nota">${esc(c.nota)}</p>`:''}
       ${cliActs(c,true)}</li>`}).join('')
@@ -257,7 +259,7 @@ function renderCli(){
   $$('#cInt button').forEach(b=>b.setAttribute('aria-pressed',cform.int.includes(b.dataset.v)));
   $$('#cEst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cform.est));
   $('#cliT').textContent=cliEdit?'Editar cliente':'+ Agregar cliente';$('#cCancel').hidden=!cliEdit;
-  $('#cSave').textContent=cliEdit?'Guardar cambios':'Guardar cliente';
+  $('#cSave').textContent=cliEdit?'Guardar cambios':'Guardar cliente';renderCFotos();
   if(cliMode==='seg'&&!cliQ.trim())$('#cliList').innerHTML=segList();
 }
 function renderRes(){
@@ -389,34 +391,59 @@ $('#penList').onchange=async e=>{const c=e.target.closest('[data-ck]');if(!c)ret
 $('#penF').onclick=e=>{const b=e.target.closest('button');if(b){penMode=b.dataset.v;renderPen()}};
 
 /* ---------- clientes ---------- */
-const resetCli=()=>{$$('#cliAdd input.filled,#cliAdd textarea.filled').forEach(i=>i.classList.remove('filled'));cliEdit=null;cform={int:[],est:'prospecto'};for(const id of ['cNom','cCel','cDni','cProx','cHora','cMot','cNota'])$('#'+id).value=''};
+const resetCli=()=>{$$('#cliAdd input.filled,#cliAdd textarea.filled').forEach(i=>i.classList.remove('filled'));cliEdit=null;cform={int:[],est:'prospecto',fotos:[]};cDupMsg('');for(const id of ['cNom','cCel','cDni','cProx','cHora','cMot','cNota'])$('#'+id).value=''};
 $('#cliF').onclick=e=>{const b=e.target.closest('button');if(b){cliMode=b.dataset.v;renderCli()}};
 $('#cliQ').addEventListener('input',e=>{cliQ=e.target.value;renderCli()});
 $('#cInt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;cform.int=cform.int.includes(v)?cform.int.filter(x=>x!==v):[...cform.int,v];renderCli()};
 $('#cEst').onclick=e=>{const b=e.target.closest('button');if(b){cform.est=b.dataset.v;renderCli()}};
-$('#cDni').addEventListener('input',e=>{const d=onlyDigits(e.target.value).slice(0,8);if(d!==e.target.value)e.target.value=d});
+$('#cDni').addEventListener('input',e=>{const d=onlyDigits(e.target.value).slice(0,8);if(d!==e.target.value)e.target.value=d;revisarDni()});
 let cReading=false;
+const fileHash=async f=>{try{const d=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());return Array.from(new Uint8Array(d).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return''}};
+function mismoDni(a,b){a=onlyDigits(a);b=onlyDigits(b);if(a.length<4||b.length<4)return false;return a.length===8&&b.length===8?a===b:a.slice(-4)===b.slice(-4)}
+const otroConDni=d=>clientes.find(c=>c.id!==cliEdit&&c.dni&&mismoDni(c.dni,d));
+const nomC=c=>esc(c.nombre||'Sin nombre')+(c.dni?' (DNI '+esc(maskDni(c.dni))+')':'');
+function cDupMsg(h){const el=$('#cDup');if(!el)return;el.innerHTML=h;el.hidden=!h}
+function revisarDni(){const d=onlyDigits($('#cDni').value),o=d.length===8?otroConDni(d):null;
+  const msgs=[...(cDupFotos||[])];if(o)msgs.unshift(`Ojo: ya tienes registrado a ${nomC(o)} con este mismo DNI. <button data-ver="${esc(o.id)}">Ver ese cliente</button>`);
+  cDupMsg(msgs.join('<br>'));return o}
+let cDupFotos=[];
+function renderCFotos(){const el=$('#cFotos');if(!el)return;el.innerHTML=thumbs(cform.fotos,true,'rmc')+Array.from({length:cUp},()=>'<div class="th up">Subiendo…</div>').join('')}
+$('#cFotos').onclick=e=>{const b=e.target.closest('[data-rmc]');if(!b)return;cform.fotos.splice(+b.dataset.rmc,1);renderCFotos()};
+$('#cDup').onclick=e=>{const b=e.target.closest('[data-ver]');if(!b)return;const c=clientes.find(x=>x.id===b.dataset.ver);if(!c)return;cliMode='all';cliQ=c.nombre||onlyDigits(c.cel)||'';$('#cliQ').value=cliQ;renderCli();$('#cliList').scrollIntoView({behavior:'smooth'})};
 $('#cFile').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!sampler){$('#cOcr').textContent='Para leer fotos con IA, pon tu llave de Anthropic en Más › Ajustes.';return}
-  if(cReading)return;cReading=true;$('#cUpL').style.opacity='.5';$('#cOcr').textContent='Leyendo la foto… (puede tardar unos segundos)';
-  try{const blob=await compress(f,1600,.8);
-    const prompt='Esta foto tiene datos de un posible cliente de Banco Ripley (Perú): puede ser una nota escrita a mano, una captura de WhatsApp, un DNI, una solicitud o una tarjeta. '
+  const files=[...e.target.files].slice(0,8);e.target.value='';if(!files.length)return;
+  cDupFotos=[];const blobs=[];
+  for(const f of files){const h=await fileHash(f);
+    if(h&&cform.fotos.some(p=>p&&p.h===h)){cDupFotos.push('Una de las fotos ya estaba en este cliente: no la agregué dos veces.');continue}
+    const o=h&&clientes.find(c=>c.id!==cliEdit&&(c.fotos||[]).some(p=>p&&p.h===h));
+    if(o)cDupFotos.push(`Aviso: esa foto ya está guardada en ${nomC(o)}. <button data-ver="${esc(o.id)}">Ver ese cliente</button>`);
+    cUp++;renderCFotos();
+    try{const b=await compress(f,1600,.8);const p=await store.photo(b);if(h)p.h=h;cform.fotos.push(p);blobs.push(b)}catch(x){toast('No se pudo subir la foto')}
+    cUp--;renderCFotos()}
+  revisarDni();if(cDupFotos.length)toast('Revisa el aviso: hay una foto repetida');
+  if(!blobs.length)return;
+  if(!sampler){$('#cOcr').textContent='Fotos guardadas. '+'Para leer fotos con IA, pon tu llave de Anthropic en Más › Ajustes.';return}
+  if(cReading)return;cReading=true;$('#cUpL').style.opacity='.5';$('#cOcr').textContent='Leyendo '+(blobs.length>1?'las '+blobs.length+' fotos':'la foto')+'… (puede tardar unos segundos)';
+  try{
+    const prompt='Estas fotos tienen datos de un posible cliente de Banco Ripley (Perú): pueden ser una nota escrita a mano, una captura de WhatsApp, su DNI, una solicitud o una tarjeta. Si son varias, combina la información de todas. '
       +'Extrae SOLO lo que se lea con claridad, sin inventar: nombre completo, celular peruano (9 dígitos, empieza con 9), DNI (8 dígitos), en qué productos está interesado (tarjeta, préstamo o seguro, si se menciona) y una nota breve con otros datos útiles (monto de oferta, horario para llamar). '
       +'Ignora números de tarjeta, claves y códigos. Responde únicamente con JSON: {"nombre": string o null, "celular": string o null, "dni": string o null, "interes": ["tarjeta"|"prestamo"|"seguro"], "nota": string o null}.';
-    const r=await sampler.json(prompt,{images:[blob]})||{};const got=[];
+    const r=await sampler.json(prompt,{images:blobs.slice(0,4)})||{};const got=[];
     const fillC=(id,v)=>{const el=$('#'+id);el.value=v;el.classList.add('filled')};
-    if(typeof r.nombre==='string'&&r.nombre.trim()){fillC('cNom',r.nombre.trim().slice(0,60));got.push('nombre')}
-    let cel=onlyDigits(r.celular).replace(/^51(?=9\d{8}$)/,'');if(cel.length===9){fillC('cCel',cel);got.push('celular')}
-    const dni=onlyDigits(r.dni);if(dni.length===8){fillC('cDni',dni);got.push('DNI')}
+    if(typeof r.nombre==='string'&&r.nombre.trim()&&!$('#cNom').value.trim()){fillC('cNom',r.nombre.trim().slice(0,60));got.push('nombre')}
+    let cel=onlyDigits(r.celular).replace(/^51(?=9\d{8}$)/,'');if(cel.length===9&&!$('#cCel').value.trim()){fillC('cCel',cel);got.push('celular')}
+    const dni=onlyDigits(r.dni);if(dni.length===8){const prev=onlyDigits($('#cDni').value);
+      if(prev&&prev!==dni&&!(prev.length===4&&dni.endsWith(prev)))cDupFotos.push('La foto trae otro DNI (••••'+dni.slice(-4)+') distinto al que ya está escrito. Revisa cuál es el correcto.');
+      else{fillC('cDni',dni);got.push('DNI ••••'+dni.slice(-4))}}
     const ints=Array.isArray(r.interes)?r.interes.map(String).filter(x=>['tarjeta','prestamo','seguro'].includes(x)):[];
     if(ints.length){cform.int=[...new Set([...cform.int,...ints])];got.push('interés');renderCli()}
-    if(typeof r.nota==='string'&&r.nota.trim()){const n=$('#cNota');n.value=(n.value?n.value+'\n':'')+r.nota.trim().slice(0,300);n.classList.add('filled');got.push('nota')}
-    $('#cOcr').textContent=got.length?'Leído: '+got.join(', ')+'. Revisa antes de guardar.':'No se leyeron datos claros. Llénalos a mano.';
+    if(typeof r.nota==='string'&&r.nota.trim()){const n=$('#cNota');const t=r.nota.trim().slice(0,300);if(!n.value.includes(t)){n.value=(n.value?n.value+'\n':'')+t;n.classList.add('filled');got.push('nota')}}
+    $('#cOcr').textContent=got.length?'Leído: '+got.join(', ')+'. Revisa antes de guardar.':'Fotos guardadas. No se leyeron datos nuevos: complétalos a mano.';
+    if(revisarDni())toast('Ojo: ese DNI ya está en otro cliente');
   }catch(x){const c=x&&x.code;
     if(['not_granted','sampling_disabled','images_unavailable','not_declared','capability_disabled','capability_removed'].includes(c)){$('#cOcr').textContent='Tu llave de Anthropic no funciona: revísala en Ajustes.'}
-    else if(c==='rate_limited')$('#cOcr').textContent='Demasiadas lecturas seguidas. Intenta en un momento.';
-    else $('#cOcr').textContent='No se pudo leer la foto. Intenta de nuevo o llénalo a mano.'}
+    else if(c==='rate_limited')$('#cOcr').textContent='Fotos guardadas. Demasiadas lecturas seguidas: intenta en un momento.';
+    else $('#cOcr').textContent='Fotos guardadas, pero no se pudieron leer. Llena los datos a mano.'}
   cReading=false;$('#cUpL').style.opacity=''};
 for(const id of ['cNom','cCel','cDni','cNota'])$('#'+id).addEventListener('input',e=>e.target.classList.remove('filled'));
 $('#cSave').onclick=async()=>{
@@ -425,15 +452,17 @@ $('#cSave').onclick=async()=>{
   if(cel&&cel.length!==9){toast('El celular debe tener 9 dígitos');return}
   const old=cliEdit&&clientes.find(c=>c.id===cliEdit);const dr=onlyDigits($('#cDni').value);
   const c={...(old||{}),seg:old?(old.seg||[]):[{ts:Date.now(),t:'alta',x:'Cliente registrado'}],id:cliEdit||newId(),nombre,cel,dni:dr.length===8&&cfg.dniModo!=='completo'?dr.slice(-4):dr,prox:$('#cProx').value||'',hora:/^\d{2}:\d{2}$/.test($('#cHora').value)?$('#cHora').value:'',motivo:$('#cMot').value.trim().slice(0,60),
-    int:cform.int,est:cform.est,nota:$('#cNota').value.trim().slice(0,400),creado:old?old.creado:Date.now()};
-  try{await store.saveCli(c);toast(cliEdit?'Cliente actualizado':'Cliente guardado');resetCli();$('#cliAdd').open=false}
+    int:cform.int,est:cform.est,nota:$('#cNota').value.trim().slice(0,400),fotos:cform.fotos.filter(Boolean),creado:old?old.creado:Date.now()};
+  if(cUp){toast('Espera a que terminen de subir las fotos');return}
+  const dup=dr.length>=4?otroConDni(dr):null;
+  try{await store.saveCli(c);toast(dup?'Guardado. Ojo: '+(dup.nombre||'otro cliente')+' tiene el mismo DNI':cliEdit?'Cliente actualizado':'Cliente guardado');resetCli();$('#cliAdd').open=false}
   catch(x){toast('No se pudo guardar el cliente')}
   render()};
 $('#cCancel').onclick=()=>{resetCli();$('#cliAdd').open=false;renderCli()};
 $('#cliList').onclick=async e=>{
   if(await clientAction(e))return;
   const ce=e.target.closest('[data-ce]'),cd=e.target.closest('[data-cd]'),cv=e.target.closest('[data-cv]');
-  if(ce){const c=clientes.find(x=>x.id===ce.dataset.ce);if(!c)return;cliEdit=c.id;cform={int:[...(c.int||[])],est:c.est||'prospecto'};
+  if(ce){const c=clientes.find(x=>x.id===ce.dataset.ce);if(!c)return;cliEdit=c.id;cform={int:[...(c.int||[])],est:c.est||'prospecto',fotos:[...(c.fotos||[])]};cDupMsg('');
     $('#cNom').value=c.nombre||'';$('#cCel').value=c.cel||'';$('#cDni').value=c.dni||'';$('#cProx').value=c.prox||'';$('#cHora').value=c.hora||'';$('#cMot').value=c.motivo||'';$('#cNota').value=c.nota||'';
     $('#cliAdd').open=true;renderCli();$('#cliAdd').scrollIntoView({behavior:'smooth'})}
   if(cd){const id=cd.dataset.cd;confirmDlg('¿Eliminar este cliente?',()=>store.delCli(id))}
@@ -567,7 +596,7 @@ function porDia(r){const out=[];const M=metrics(r);for(const k of M.dias){const 
 const cliEstados={prospecto:'Prospecto',contactado:'Contactado',regresa:'Regresará',vendido:'Vendido',no:'No interesado'};
 function cliRows(full){const ord={regresa:1,prospecto:2,contactado:3,vendido:5,no:6};
   return [...clientes].sort((a,b)=>(cliDue(b)-cliDue(a))||((ord[a.est]||4)-(ord[b.est]||4))||String(a.prox||'9').localeCompare(String(b.prox||'9'))).map(c=>{const s=c.seg||[],l=s[s.length-1],cel=onlyDigits(c.cel);
-    return{nom:c.nombre||'Sin nombre',est:cliEstados[c.est]||'Prospecto',int:(c.int||[]).map(i=>({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'})[i]).filter(Boolean).join(', ')||'—',
+    return{nom:(c.nombre||'Sin nombre')+(c.dni?' · DNI '+maskDni(c.dni):''),dni:c.dni?maskDni(c.dni):'—',est:cliEstados[c.est]||'Prospecto',int:(c.int||[]).map(i=>({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'})[i]).filter(Boolean).join(', ')||'—',
       cel:cel?(full?cel:'••••'+cel.slice(-3)):'—',prox:c.prox?citaTxt(c)+(cliDue(c)&&c.prox<today()?' (atrasado)':''):'—',ult:l?(SEGT[l.t]||'Nota')+' · '+short(dkey(new Date(l.ts))):'Sin contacto',n:s.length,mot:c.motivo||''}})}
 function repData(){const r=rangeOf(repMode),pr=prevRange(repMode,r),M=metrics(r),P=metrics(pr),lst=M.lst,s=M.s;
   let c1;if(repMode==='dia'){const hs={};lst.forEach(v=>{const h=+String(v.hora||'0').slice(0,2);hs[h]=(hs[h]||0)+1});
@@ -740,7 +769,7 @@ $('#dlXls').onclick=async()=>{const btn=$('#dlXls');btn.disabled=true;$('#repMsg
       Préstamo:v.prestamo?(v.ptipo==='activo'?'Activo':'Automático'):'','Monto préstamo (S/)':v.prestamo?Number(v.monto)||0:'','KPI 1 Seg. préstamo':(v.kpi||[]).includes(1)?1:0,'KPI 2 Seg. tarjeta':(v.kpi||[]).includes(2)?1:0,'KPI 3 Seg. vida':(v.kpi||[]).includes(3)?1:0,
       'Tiempo de venta':v.dur?mmss(v.dur):'',DNI:v.dni?maskDni(v.dni):'','Código vendedor':v.vendedor||'','Registro':pendOf(v).length?'Pendiente: '+pendOf(v).map(t=>({valorados:'Valorados',seguros:'Seguros',prestamo:'Préstamo'})[t[0]]).join(', '):'Completo',Nota:v.nota||'',Fotos:(v.fotos||[]).length+(v.fotosK||[]).length}));
     const w2=XLSX.utils.json_to_sheet(data.length?data:[{Fecha:'Sin ventas en este periodo'}]);w2['!cols']=Object.keys(data[0]||{Fecha:1}).map(k=>({wch:Math.max(10,k.length+2)}));XLSX.utils.book_append_sheet(wb,w2,'Ventas');
-    if(D.cl.length){const w4=XLSX.utils.json_to_sheet(D.cl.map(c=>({Cliente:c.nom,Estado:c.est,Interés:c.int,Celular:c.cel,'Próximo contacto':c.prox,Motivo:c.mot,'Último contacto':c.ult,Seguimientos:c.n})));w4['!cols']=[{wch:26},{wch:14},{wch:20},{wch:14},{wch:22},{wch:24},{wch:20},{wch:12}];XLSX.utils.book_append_sheet(wb,w4,'Clientes')}
+    if(D.cl.length){const w4=XLSX.utils.json_to_sheet(D.cl.map(c=>({Cliente:c.nom.replace(/ · DNI .*$/,''),DNI:c.dni,Estado:c.est,Interés:c.int,Celular:c.cel,'Próximo contacto':c.prox,Motivo:c.mot,'Último contacto':c.ult,Seguimientos:c.n})));w4['!cols']=[{wch:26},{wch:12},{wch:14},{wch:20},{wch:14},{wch:22},{wch:24},{wch:20},{wch:12}];XLSX.utils.book_append_sheet(wb,w4,'Clientes')}
     if(team.length){const w3=XLSX.utils.json_to_sheet(team.map((m,i)=>({'#':i+1,Asesor:(m.yo?'Tú · ':'')+m.nom,Código:m.cod,Tarjetas:m.t,Préstamos:m.p,'Monto (S/)':m.m,Seguros:m.s,Ventas:m.n,Abordajes:m.ab,Efectividad:pc(m.ef)})));w3['!cols']=[{wch:4},{wch:24},{wch:12},{wch:10},{wch:10},{wch:12},{wch:10},{wch:10},{wch:10},{wch:12}];XLSX.utils.book_append_sheet(wb,w3,'Equipo')}
     const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await saveFile(fname('xlsx'),new Blob([out]));
   }catch(e){$('#repMsg').textContent='No se pudo armar el Excel. Revisa tu conexión e intenta de nuevo.'}
@@ -810,7 +839,7 @@ function segList(){
   const L=[...clientes].sort((a,b)=>((last(b)||{}).ts||b.creado||0)-((last(a)||{}).ts||a.creado||0));
   const wk=Date.now()-7*864e5,contact=clientes.filter(c=>(c.seg||[]).some(e=>e.ts>wk&&['whatsapp','llamada','visita'].includes(e.t))).length;
   return `<p class="note" style="margin:4px 0 8px">${clientes.length} clientes · ${contact} contactados en los últimos 7 días · ${clientes.filter(c=>c.est==='vendido').length} vendidos</p>`+
-    (L.length?L.map(c=>{const l=last(c);return `<li class="item"><div class="it-top"><span class="hora">${esc(c.nombre||'Sin nombre')}</span><span class="tag${c.est==='vendido'?' ok':c.est==='regresa'?' k':''}">${esc(EST[c.est]||'Prospecto')}</span><span class="tag">${(c.seg||[]).length} seguimiento(s)</span></div>
+    (L.length?L.map(c=>{const l=last(c);return `<li class="item"><div class="it-top"><span class="hora">${esc(c.nombre||'Sin nombre')}</span><span class="tag${c.est==='vendido'?' ok':c.est==='regresa'?' k':''}">${esc(EST[c.est]||'Prospecto')}</span><span class="tag">${(c.seg||[]).length} seguimiento(s)</span>${c.dni?`<span class="tag dni">DNI ${esc(maskDni(c.dni))}</span>`:''}</div>
       <p class="nota">${l?'Último: '+esc(SEGT[l.t]||'Nota')+' · '+esc(fdt(l.ts))+(l.x?' — '+esc(l.x):''):'Sin seguimiento aún'}</p>${c.prox?`<p class="nota"><span class="${cliDue(c)?'late':'cita'}">Próximo: ${esc(citaTxt(c))}</span></p>`:''}
       <div class="acts"><button data-ch="${esc(c.id)}">Ver historial</button>${waLink(c)?`<a class="wa" href="${esc(waLink(c))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></li>`}).join(''):'<p class="empty">Aún no tienes clientes.</p>')}
 
@@ -905,7 +934,7 @@ $('#horTab').addEventListener('click',e=>{const b=e.target.closest('[data-hx]');
 
 /* ---------- respaldo ---------- */
 $('#bkExp').onclick=async()=>{$('#bkMsg').textContent='Preparando respaldo…';
-  try{const fotos={};for(const v of ventas)for(const f of [...(v.fotos||[]),...(v.fotosK||[])])if(f&&f.fs&&!fotos[f.fs]){const d=await getFoto(f.fs);if(d)fotos[f.fs]=d}
+  try{const fotos={};for(const v of [...ventas,...clientes.map(c=>({fotos:c.fotos}))])for(const f of [...(v.fotos||[]),...(v.fotosK||[])])if(f&&f.fs&&!fotos[f.fs]){const d=await getFoto(f.fs);if(d)fotos[f.fs]=d}
     const {horario:_h,...c}=cfg;const data={app:'contador-ripley',version:1,creado:new Date().toISOString(),cfg:c,ventas,clientes,dias,horario,fotos};
     await saveFile('Respaldo-contador-ripley-'+today()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}),'#bkMsg')}catch(e){$('#bkMsg').textContent='No se pudo armar el respaldo.'}};
 $('#bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!store)return;
@@ -916,7 +945,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
     const toFoto=async p=>{if(!p)return null;const d=p.fs?Fo[p.fs]:(typeof p.url==='string'&&p.url.startsWith('data:image/')?p.url:(p.d||''));if(!d||!String(d).startsWith('data:image/'))return null;return await store.photo(await (await fetch(d)).blob())};
     try{for(const v of V){if(!v||!v.id||!v.fecha)continue;const nv={...v,fotos:[],fotosK:[]};for(const p of v.fotos||[]){const x=await toFoto(p);if(x)nv.fotos.push(x)}for(const p of v.fotosK||[]){const x=await toFoto(p);if(x)nv.fotosK.push(x)}
         await store.save(nv);n++;$('#bkMsg').textContent='Importando… '+n+' de '+tot}
-      for(const c of Cl){if(!c||!c.id)continue;await store.saveCli(c);n++;$('#bkMsg').textContent='Importando… '+n+' de '+tot}
+      for(const c of Cl){if(!c||!c.id)continue;const nc={...c,fotos:[]};for(const p of c.fotos||[]){const x=await toFoto(p);if(x)nc.fotos.push(p.h?{...x,h:p.h}:x)}await store.saveCli(nc);n++;$('#bkMsg').textContent='Importando… '+n+' de '+tot}
       for(const [k,d] of Object.entries(Dd))if(/^\d{4}-\d{2}-\d{2}$/.test(k))await store.saveDia(k,d);
       if(o.cfg&&typeof o.cfg==='object'){const c={...cfg};['meta','vendedor','webSeguros','brk','alias','links','dniModo'].forEach(k=>{if(o.cfg[k]!=null&&!(k==='vendedor'&&cfg.vendedor))c[k]=o.cfg[k]});await store.saveCfg(c)}
       syncEquipo(true);$('#bkMsg').textContent='Listo: importé '+n+' registros.'}catch(x){$('#bkMsg').textContent='Se detuvo la importación en '+n+' de '+tot+'. Puedes volver a intentarlo.'}}};

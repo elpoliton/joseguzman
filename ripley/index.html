@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div id="login" hidden><div class="box">
@@ -127,9 +127,11 @@
       <ul class="list" id="cliList" style="margin-top:8px"></ul>
       <details class="add" id="cliAdd">
         <summary id="cliT">+ Agregar cliente</summary>
-        <div class="field"><span class="fl">Llenar con foto (IA)</span>
-          <label class="up" id="cUpL"><input type="file" id="cFile" accept="image/*">+ Tomar foto de sus datos</label>
-          <p class="ocr" id="cOcr" role="status">Foto de una nota, su DNI, una captura de WhatsApp o una solicitud: la IA llena los campos. La foto no se guarda.</p></div>
+        <div class="field"><span class="fl">Fotos del cliente</span>
+          <label class="up" id="cUpL"><input type="file" id="cFile" accept="image/*" multiple>+ Agregar fotos (puedes elegir varias)</label>
+          <div class="thumbs" id="cFotos"></div>
+          <p class="ocr" id="cOcr" role="status">Su DNI, una nota, una captura de WhatsApp o una solicitud. Las fotos se guardan con el cliente y la IA llena los campos.</p>
+          <p class="aviso" id="cDup" role="alert" hidden></p></div>
         <div class="grid2">
           <div class="field"><label class="fl" for="cNom">Nombre</label><input type="text" id="cNom" maxlength="60" autocomplete="off"></div>
           <div class="field"><label class="fl" for="cCel">Celular</label><input type="tel" id="cCel" maxlength="12" inputmode="tel" autocomplete="off" placeholder="9 dígitos"></div>
@@ -282,6 +284,6 @@
 
 
 <script src="firebase.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
