@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-11",
- "total": 401,
+ "total": 402,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -4955,6 +4955,19 @@
    "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v4.pdf",
    "huella": "26a1f2aae76e",
    "bytes": 125514
+  },
+  {
+   "id": "af76f710fcf5",
+   "espacio": "Ponencias",
+   "curso": "Ciencia Política",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "Innovación cívica por la integridad: Alertas de participación ciudadana",
+   "autor": null,
+   "paginas": 7,
+   "url": "ponencias/ciencia-politica/innovacion-civica-integridad/media/innovacion-civica-integridad-v3.pdf",
+   "huella": "9d149ec31abc",
+   "bytes": 933708
   },
   {
    "id": "378d1730a37c",
