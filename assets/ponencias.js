@@ -1,6 +1,32 @@
 /* ponencias.js — catálogo de politon.pe/joseguzman. Lo edita el panel /admin (o a mano). Debe seguir siendo JSON válido entre los corchetes. */
 window.PONENCIAS = [
   {
+    "id": "innovacion-civica-integridad",
+    "titulo": "Innovación cívica por la integridad: Alertas de participación ciudadana",
+    "subtitulo": "Laboratorio de Innovación Política Digital · Semana de la Integridad 2026",
+    "categoria": "Ciencia Política",
+    "subcategoria": "Innovación cívica",
+    "fecha": "2026-12-11",
+    "fechaTexto": "Diciembre 2026",
+    "lugar": "PCM · Secretaría de Integridad Pública y Secretaría de Gobierno y Transformación Digital (virtual)",
+    "resumen": "Ponencia en el encuentro virtual «Innovación cívica por la integridad: soluciones que nacen desde la ciudadanía» (Semana de la Integridad 2026). Presenta el Laboratorio de Innovación Política Digital y Alertas de participación ciudadana (politon.pe/participacion): una web y un boletín diario que avisan dónde, cuándo y cómo participar, con fuente oficial y plazo. Cierra con nuestras propuestas en la Asamblea Metropolitana de Lima: el Calendario Metropolitano Único de Participación y la restitución de la Subgerencia de la Juventud.",
+    "etiquetas": [
+      "Participación ciudadana",
+      "Integridad pública",
+      "Tecnología cívica",
+      "Gobierno abierto",
+      "Transparencia",
+      "Asamblea Metropolitana de Lima"
+    ],
+    "diapositivas": 7,
+    "videos": 0,
+    "ruta": "ciencia-politica/innovacion-civica-integridad/",
+    "pdf": "ciencia-politica/innovacion-civica-integridad/media/innovacion-civica-integridad-v3.pdf",
+    "portada": "ciencia-politica/innovacion-civica-integridad/diapos/01.jpg",
+    "oculto": false,
+    "origen": "pdf"
+  },
+  {
     "id": "sustentacion-tesis-fdcp",
     "titulo": "Sustentación de tesis: rendición de cuentas en la FDCP-UNMSM",
     "subtitulo": "Percepción de los estudiantes sobre la rendición de cuentas de sus autoridades (2024)",
