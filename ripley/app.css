@@ -171,3 +171,8 @@ table.hor select,table.hor input{min-height:38px;font-size:14px;padding:0 4px;wi
 body.compact .hero .dayrow,body.compact .hero .big,body.compact .hero .meta,body.compact .hero .hb,body.compact .hero .efx,body.compact .hero .tiles,body.compact .hero .pisos{display:none}
 body.compact .hero{padding-bottom:14px}
 #aPer button,#repR button,#rRange button{flex:1 0 auto}
+
+.lot{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:start}.lot .th{width:72px;height:96px;margin:0}.lot .th img{width:100%;height:100%;object-fit:cover}
+.lot input[type=text],.lot input[type=tel]{padding:8px 10px;font-size:15px;margin:0 0 6px;width:100%}
+.lot .lk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:0 0 6px}
+.lot .aviso{margin:4px 0 0;padding:6px 8px;font-size:13px}.lot.off{opacity:.5}

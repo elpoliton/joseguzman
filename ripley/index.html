@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <div id="login" hidden><div class="box">
@@ -125,6 +125,15 @@
       <div class="seg" id="cliF"><button data-v="hoy">Por contactar</button><button data-v="pros">Prospectos</button><button data-v="reg">Regresarán</button><button data-v="seg">Seguimiento</button><button data-v="vend">Vendidos</button><button data-v="all">Todos</button></div>
       <div class="field" style="margin:12px 0 0"><label class="fl" for="cliQ">Buscar por nombre, celular o DNI</label><input type="text" id="cliQ" autocomplete="off"></div>
       <ul class="list" id="cliList" style="margin-top:8px"></ul>
+      <details class="add" id="lotAdd">
+        <summary>+ Varios clientes a la vez (una captura por cliente)</summary>
+        <p class="note" style="margin:8px 0 0">Elige varias capturas: cada foto es un cliente distinto. La IA lee cada una y tú revisas antes de guardar.</p>
+        <div class="field"><label class="fl" for="lotFecha">Fecha de registro (si son capturas de otro día, elige ese día)</label><input type="date" id="lotFecha"></div>
+        <label class="up" id="lotUpL"><input type="file" id="lotFile" accept="image/*" multiple>+ Elegir capturas (hasta 20)</label>
+        <p class="ocr" id="lotMsg" role="status"></p>
+        <ul class="list" id="lotList"></ul>
+        <div class="row" id="lotActs" hidden><button class="primary" id="lotSave">Guardar clientes</button><button class="ghost" id="lotClear">Descartar</button></div>
+      </details>
       <details class="add" id="cliAdd">
         <summary id="cliT">+ Agregar cliente</summary>
         <div class="field"><span class="fl">Fotos del cliente</span>
@@ -136,6 +145,7 @@
           <div class="field"><label class="fl" for="cNom">Nombre</label><input type="text" id="cNom" maxlength="60" autocomplete="off"></div>
           <div class="field"><label class="fl" for="cCel">Celular</label><input type="tel" id="cCel" maxlength="12" inputmode="tel" autocomplete="off" placeholder="9 dígitos"></div>
           <div class="field"><label class="fl" for="cDni">DNI (opcional)</label><input type="text" id="cDni" maxlength="8" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label class="fl" for="cFecha">Fecha de registro</label><input type="date" id="cFecha"></div>
           <div class="field"><label class="fl" for="cProx">Agendar para el día</label><input type="date" id="cProx"></div>
           <div class="field"><label class="fl" for="cHora">Hora</label><input type="time" id="cHora"></div>
           <div class="field"><label class="fl" for="cMot">Motivo</label><input type="text" id="cMot" maxlength="60" placeholder="Ej.: oferta de préstamo"></div>
@@ -284,6 +294,6 @@
 
 
 <script src="firebase.js?v=1"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -250,7 +250,7 @@ function renderCli(){
     const cel=onlyDigits(c.cel),wa=cel.length===9?'https://wa.me/51'+cel:'';
     const late=cliDue(c);
     return `<li class="item"><div class="it-top"><span class="hora">${esc(c.nombre||'Sin nombre')}</span><span class="tag${c.est==='vendido'?' ok':c.est==='regresa'?' k':''}">${esc(EST[c.est]||'Prospecto')}</span>${(c.int||[]).map(i=>`<span class="tag k">${esc({tarjeta:'Tarjeta',prestamo:'Préstamo',seguro:'Seguro'}[i]||'')}</span>`).join('')}</div>
-      <p class="nota"><span class="tag dni">DNI ${c.dni?esc(verDni(c.id,c.dni)):'—'}</span> ${c.dni?ojo(c.id,c.dni):''}${cel?' · Cel. '+esc(cel):''}${dupDniTxt(c)}</p>
+      <p class="nota"><span class="tag dni">DNI ${c.dni?esc(verDni(c.id,c.dni)):'—'}</span> ${c.dni?ojo(c.id,c.dni):''}${cel?' · Cel. '+esc(cel):''}${c.creado&&dkey(new Date(c.creado))!==today()?' · Registrado '+esc(short(dkey(new Date(c.creado)))):''}${dupDniTxt(c)}</p>
       ${(c.fotos||[]).length?`<div class="thumbs">${thumbs(c.fotos)}</div>`:''}
       ${c.prox?`<p class="nota"><span class="${late?'late':'cita'}">Agendado: ${esc(citaTxt(c))}${c.motivo?' — '+esc(c.motivo):''}</span></p>`:''}
       ${c.nota?`<p class="nota">${esc(c.nota)}</p>`:''}
@@ -391,7 +391,7 @@ $('#penList').onchange=async e=>{const c=e.target.closest('[data-ck]');if(!c)ret
 $('#penF').onclick=e=>{const b=e.target.closest('button');if(b){penMode=b.dataset.v;renderPen()}};
 
 /* ---------- clientes ---------- */
-const resetCli=()=>{$$('#cliAdd input.filled,#cliAdd textarea.filled').forEach(i=>i.classList.remove('filled'));cliEdit=null;cform={int:[],est:'prospecto',fotos:[]};cDupMsg('');for(const id of ['cNom','cCel','cDni','cProx','cHora','cMot','cNota'])$('#'+id).value=''};
+const resetCli=()=>{$$('#cliAdd input.filled,#cliAdd textarea.filled').forEach(i=>i.classList.remove('filled'));cliEdit=null;cform={int:[],est:'prospecto',fotos:[]};cDupMsg('');for(const id of ['cNom','cCel','cDni','cProx','cHora','cMot','cNota'])$('#'+id).value='';const cf=$('#cFecha');if(cf){cf.value=today();cf.max=today()}};
 $('#cliF').onclick=e=>{const b=e.target.closest('button');if(b){cliMode=b.dataset.v;renderCli()}};
 $('#cliQ').addEventListener('input',e=>{cliQ=e.target.value;renderCli()});
 $('#cInt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;cform.int=cform.int.includes(v)?cform.int.filter(x=>x!==v):[...cform.int,v];renderCli()};
@@ -446,6 +446,73 @@ $('#cFile').onchange=async e=>{
     else $('#cOcr').textContent='Fotos guardadas, pero no se pudieron leer. Llena los datos a mano.'}
   cReading=false;$('#cUpL').style.opacity=''};
 for(const id of ['cNom','cCel','cDni','cNota'])$('#'+id).addEventListener('input',e=>e.target.classList.remove('filled'));
+/* ---------- varios clientes a la vez ---------- */
+const fechaTs=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>=today())return Date.now();return new Date(k+'T12:00:00').getTime()};
+const PROMPT_CLI1='Esta captura o foto tiene datos de UN posible cliente de Banco Ripley (Perú): puede ser una nota escrita a mano, una captura de WhatsApp, su DNI, una solicitud o una tarjeta. '
+  +'Extrae SOLO lo que se lea con claridad, sin inventar: nombre completo, celular peruano (9 dígitos, empieza con 9), DNI (8 dígitos), en qué productos está interesado (tarjeta, préstamo o seguro, si se menciona) y una nota breve con otros datos útiles (monto de oferta, horario para llamar, lo que pidió). '
+  +'Ignora números de tarjeta, claves y códigos. Responde únicamente con JSON: {"nombre": string o null, "celular": string o null, "dni": string o null, "interes": ["tarjeta"|"prestamo"|"seguro"], "nota": string o null}.';
+let lote=[],lotBusy=false;
+function lotAv(r){const a=[...r.av],d=onlyDigits(r.dni);
+  if(d.length>=4){const o=clientes.find(c=>c.dni&&mismoDni(c.dni,d));if(o)a.push('Ya tienes a '+nomC(o)+' con este DNI.');
+    if(lote.some(x=>x!==r&&x.inc&&mismoDni(x.dni,d)))a.push('Este DNI se repite en otra captura de esta lista.')}
+  return a}
+function lotAvHtml(r){const a=lotAv(r);return a.length?`<p class="aviso">${a.join('<br>')}</p>`:''}
+function renderLote(){const el=$('#lotList');if(!el)return;
+  el.innerHTML=lote.map(r=>`<li class="item lot${r.inc?'':' off'}" data-lk="${esc(r.k)}"><div class="thumbs" style="margin:0">${r.fotos.length?thumbs(r.fotos):'<div class="th up">'+(r.leyendo?'Leyendo…':'Sin foto')+'</div>'}</div>
+    <div><label class="lk"><input type="checkbox" data-lf="inc"${r.inc?' checked':''}> Guardar este cliente${r.leyendo?' · leyendo…':''}</label>
+    <input type="text" data-lf="nombre" placeholder="Nombre" maxlength="60" value="${esc(r.nombre)}" aria-label="Nombre">
+    <input type="tel" data-lf="cel" placeholder="Celular (9 dígitos)" maxlength="12" inputmode="tel" value="${esc(r.cel)}" aria-label="Celular">
+    <input type="text" data-lf="dni" placeholder="DNI" maxlength="8" inputmode="numeric" value="${esc(r.dni)}" aria-label="DNI">
+    ${r.nota?`<p class="nota" style="margin:0">${esc(r.nota)}</p>`:''}<div data-lav>${lotAvHtml(r)}</div></div></li>`).join('');
+  $('#lotActs').hidden=!lote.length;const n=lote.filter(r=>r.inc).length;$('#lotSave').textContent=n?'Guardar '+n+' cliente'+(n>1?'s':''):'Guardar clientes'}
+const lotFix=()=>{$$('#lotList [data-lk]').forEach(li=>{const r=lote.find(x=>x.k===li.dataset.lk);if(r)li.querySelector('[data-lav]').innerHTML=lotAvHtml(r)})};
+$('#lotList').addEventListener('input',e=>{const f=e.target.dataset.lf,li=e.target.closest('[data-lk]');if(!f||!li)return;const r=lote.find(x=>x.k===li.dataset.lk);if(!r)return;
+  if(f==='inc'){r.inc=e.target.checked;li.classList.toggle('off',!r.inc);const n=lote.filter(x=>x.inc).length;$('#lotSave').textContent=n?'Guardar '+n+' cliente'+(n>1?'s':''):'Guardar clientes'}
+  else{let v=e.target.value;if(f==='dni'){v=onlyDigits(v).slice(0,8);if(v!==e.target.value)e.target.value=v}r[f]=v}
+  lotFix()});
+$('#lotFile').onchange=async e=>{
+  const files=[...e.target.files].slice(0,20);e.target.value='';if(!files.length)return;
+  if(lotBusy){toast('Espera a que termine la lectura anterior');return}
+  lotBusy=true;$('#lotUpL').style.opacity='.5';const fd=$('#lotFecha');if(fd&&!fd.value)fd.value=today();
+  let ia=!!sampler,i=0,rep=0;
+  for(const f of files){i++;$('#lotMsg').textContent='Leyendo captura '+i+' de '+files.length+'…';
+    const h=await fileHash(f);
+    if(h&&lote.some(r=>r.fotos.some(p=>p&&p.h===h))){rep++;continue}
+    const r={k:newId(),inc:true,nombre:'',cel:'',dni:'',nota:'',int:[],fotos:[],av:[],leyendo:true};
+    const o=h&&clientes.find(c=>(c.fotos||[]).some(p=>p&&p.h===h));
+    if(o)r.av.push('Esta misma captura ya está guardada en '+nomC(o)+'.');
+    lote.push(r);renderLote();
+    try{const b=await compress(f,1600,.8);const p=await store.photo(b);if(h)p.h=h;r.fotos=[p];renderLote();
+      if(ia){try{const x=await sampler.json(PROMPT_CLI1,{images:[b]})||{};
+          if(typeof x.nombre==='string')r.nombre=x.nombre.trim().slice(0,60);
+          const cel=onlyDigits(x.celular).replace(/^51(?=9\d{8}$)/,'');if(cel.length===9)r.cel=cel;
+          const d=onlyDigits(x.dni);if(d.length===8)r.dni=d;
+          r.int=Array.isArray(x.interes)?x.interes.map(String).filter(v=>['tarjeta','prestamo','seguro'].includes(v)):[];
+          if(typeof x.nota==='string')r.nota=x.nota.trim().slice(0,300);
+          if(!r.nombre&&!r.cel&&!r.dni)r.av.push('No se leyeron datos claros: llénalos a mano.')}
+        catch(x){const c=x&&x.code;if(['not_granted','sampling_disabled','images_unavailable','not_declared','capability_disabled','capability_removed'].includes(c))ia=false;
+          r.av.push(c==='rate_limited'?'Demasiadas lecturas seguidas: llénalo a mano.':'No se pudo leer: llénalo a mano.')}}
+    }catch(x){r.av.push('No se pudo subir la foto.')}
+    r.leyendo=false;renderLote()}
+  lotBusy=false;$('#lotUpL').style.opacity='';
+  $('#lotMsg').textContent=(ia?'Listo. Revisa cada cliente y pulsa «Guardar».':'Fotos listas. La lectura con IA no está disponible: escribe los datos de cada uno.')+(rep?' Omití '+rep+' captura'+(rep>1?'s':'')+' repetida'+(rep>1?'s':'')+' en esta lista.':'');
+  if(rep)toast('Había capturas repetidas: solo dejé una')};
+$('#lotClear').onclick=()=>{if(lotBusy)return;lote=[];renderLote();$('#lotMsg').textContent=''};
+$('#lotSave').onclick=async()=>{
+  if(lotBusy){toast('Espera a que terminen de leerse las capturas');return}
+  const rows=lote.filter(r=>r.inc);if(!rows.length){toast('Marca al menos un cliente');return}
+  for(const r of rows){const cel=onlyDigits(r.cel).replace(/^51(?=\d{9}$)/,'');
+    if(!r.nombre.trim()&&!cel){toast('Falta nombre o celular en una captura (o desmárcala)');return}
+    if(cel&&cel.length!==9){toast('Revisa el celular de '+(r.nombre||'una captura')+': deben ser 9 dígitos');return}}
+  const fk=$('#lotFecha').value||today(),ts=fechaTs(fk),otro=fk<today();let n=0;$('#lotSave').disabled=true;
+  for(const r of rows){const cel=onlyDigits(r.cel).replace(/^51(?=\d{9}$)/,''),dr=onlyDigits(r.dni);
+    const c={id:newId(),nombre:r.nombre.trim().slice(0,60),cel,dni:dr.length===8&&cfg.dniModo!=='completo'?dr.slice(-4):dr,prox:'',hora:'',motivo:'',int:r.int,est:'prospecto',nota:r.nota,fotos:r.fotos,creado:ts,
+      seg:[{ts,t:'alta',x:'Cliente registrado'+(otro?' (captura del '+short(fk)+')':'')}]};
+    try{await store.saveCli(c);n++;lote=lote.filter(x=>x!==r)}catch(x){}}
+  $('#lotSave').disabled=false;renderLote();render();
+  $('#lotMsg').textContent=n===rows.length?'Guardé '+n+' cliente'+(n>1?'s':'')+'.':'Guardé '+n+' de '+rows.length+'. Los que quedan en la lista no se guardaron: intenta de nuevo.';
+  toast('Guardé '+n+' cliente'+(n>1?'s':''));if(!lote.length)$('#lotAdd').open=false};
+{const f=$('#lotFecha');if(f){f.value=today();f.max=today()}const g=$('#cFecha');if(g){g.value=today();g.max=today()}}
 $('#cSave').onclick=async()=>{
   const nombre=$('#cNom').value.trim().slice(0,60),cel=onlyDigits($('#cCel').value).replace(/^51(?=\d{9}$)/,'');
   if(!nombre&&!cel){toast('Escribe al menos nombre o celular');return}
@@ -453,6 +520,7 @@ $('#cSave').onclick=async()=>{
   const old=cliEdit&&clientes.find(c=>c.id===cliEdit);const dr=onlyDigits($('#cDni').value);
   const c={...(old||{}),seg:old?(old.seg||[]):[{ts:Date.now(),t:'alta',x:'Cliente registrado'}],id:cliEdit||newId(),nombre,cel,dni:dr.length===8&&cfg.dniModo!=='completo'?dr.slice(-4):dr,prox:$('#cProx').value||'',hora:/^\d{2}:\d{2}$/.test($('#cHora').value)?$('#cHora').value:'',motivo:$('#cMot').value.trim().slice(0,60),
     int:cform.int,est:cform.est,nota:$('#cNota').value.trim().slice(0,400),fotos:cform.fotos.filter(Boolean),creado:old?old.creado:Date.now()};
+  {const fk=$('#cFecha').value;if(/^\d{4}-\d{2}-\d{2}$/.test(fk)&&fk!==(old&&old.creado?dkey(new Date(old.creado)):today())){c.creado=fechaTs(fk);if(c.seg[0]&&c.seg[0].t==='alta')c.seg=[{...c.seg[0],ts:c.creado},...c.seg.slice(1)]}}
   if(cUp){toast('Espera a que terminen de subir las fotos');return}
   const dup=dr.length>=4?otroConDni(dr):null;
   try{await store.saveCli(c);toast(dup?'Guardado. Ojo: '+(dup.nombre||'otro cliente')+' tiene el mismo DNI':cliEdit?'Cliente actualizado':'Cliente guardado');resetCli();$('#cliAdd').open=false}
@@ -463,7 +531,7 @@ $('#cliList').onclick=async e=>{
   if(await clientAction(e))return;
   const ce=e.target.closest('[data-ce]'),cd=e.target.closest('[data-cd]'),cv=e.target.closest('[data-cv]');
   if(ce){const c=clientes.find(x=>x.id===ce.dataset.ce);if(!c)return;cliEdit=c.id;cform={int:[...(c.int||[])],est:c.est||'prospecto',fotos:[...(c.fotos||[])]};cDupMsg('');
-    $('#cNom').value=c.nombre||'';$('#cCel').value=c.cel||'';$('#cDni').value=c.dni||'';$('#cProx').value=c.prox||'';$('#cHora').value=c.hora||'';$('#cMot').value=c.motivo||'';$('#cNota').value=c.nota||'';
+    $('#cFecha').value=c.creado?dkey(new Date(c.creado)):today();$('#cNom').value=c.nombre||'';$('#cCel').value=c.cel||'';$('#cDni').value=c.dni||'';$('#cProx').value=c.prox||'';$('#cHora').value=c.hora||'';$('#cMot').value=c.motivo||'';$('#cNota').value=c.nota||'';
     $('#cliAdd').open=true;renderCli();$('#cliAdd').scrollIntoView({behavior:'smooth'})}
   if(cd){const id=cd.dataset.cd;confirmDlg('¿Eliminar este cliente?',()=>store.delCli(id))}
   if(cv){const c=clientes.find(x=>x.id===cv.dataset.cv);if(!c)return;try{await store.saveCli(addSeg({...c,est:'vendido'},'vendido','Marcado como vendido'));toast('¡Marcado como vendido!')}catch(x){toast('No se pudo guardar')}}};
