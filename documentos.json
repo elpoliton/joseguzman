@@ -4944,7 +4944,7 @@
    "bytes": 1209361
   },
   {
-   "id": "99d4fea65198",
+   "id": "873c0ddfdc00",
    "espacio": "Contabilidad",
    "curso": "Dinámica del Plan Contable",
    "tipo": "entrega",
@@ -4952,9 +4952,9 @@
    "titulo": "AA3 · Guía de exposición",
    "autor": null,
    "paginas": null,
-   "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v3.pdf",
-   "huella": "c9e29d87e1be",
-   "bytes": 124959
+   "url": "contabilidad/curso/materiales/aa3-guia-exposicion-v4.pdf",
+   "huella": "26a1f2aae76e",
+   "bytes": 125514
   },
   {
    "id": "378d1730a37c",
@@ -5031,8 +5031,8 @@
    "autor": null,
    "paginas": 19,
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
-   "huella": "5d1bb10def30",
-   "bytes": 10206626
+   "huella": "3e9cf4a6f2ea",
+   "bytes": 10199452
   },
   {
    "id": "5f3a2f2e3bae",
