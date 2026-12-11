@@ -614,6 +614,49 @@ window.EJERCICIOS = [
     ]
   },
   {
+    id: 'logistica-integral-9-0', fecha: '11/12/26', libroF51: 1, tema: 'Elementos 9 y 0: destino y consignación', subido: '11/12/26',
+    empresa: 'Logística Integral S.A.C.', periodo: 'Diciembre 2026',
+    enunciado: 'La empresa Logística Integral S.A.C. opera bajo un modelo de alta eficiencia. Como analista contable, te enfrentas a dos situaciones simultáneas. Situación A (elemento 9): se recibieron servicios públicos que deben clasificarse entre gastos administrativos y de ventas para calcular la rentabilidad de cada área: recibo de luz S/ 200 + IGV y recibo de teléfono S/ 100 + IGV; distribución del gasto: 60 % administración y 40 % ventas. Situación B (elemento 0): la empresa recibió mercadería en consignación de un proveedor por S/ 15,000, con responsabilidad de custodia sin que exista todavía transferencia de propiedad. Se pide: (1) los asientos del gasto y el asiento de destino (elemento 9) según el porcentaje de distribución; (2) el asiento de cuentas de orden (elemento 0) por la mercadería recibida en consignación; (3) explicar en una frase por qué la mercadería en consignación no se registra en el elemento 6 o 2, sino en el elemento 0.',
+    explicacion: 'Luz 200 + IGV 36 = 236 y teléfono 100 + IGV 18 = 118: gasto por naturaleza (63) de 300 y crédito fiscal de 54. Destino: 300 × 60 % = 180 a la 94 (administración) y 300 × 40 % = 120 a la 95 (ventas), contra la 791 por 300. Consignación: 09 al debe y 06 al haber por 15,000. Respuesta (3): la mercadería sigue siendo del proveedor, porque no hubo compra ni transferencia de propiedad; por eso no es gasto (elemento 6) ni existencia de la empresa (elemento 2), y solo se controla en cuentas de orden (elemento 0) por la responsabilidad de custodiarla.',
+    asientos: [
+      {
+        titulo: 'Recibo de luz', doc: 'Recibo de luz', fecha: '11/12/26', glosa: 'Por el recibo de luz del mes',
+        solucion: [
+          { lado: 'debe', cuentas: ['6361', '636', '63'], monto: 200, nota: 'La energía eléctrica es un servicio básico prestado por terceros: gasto por naturaleza (63), al debe.' },
+          { lado: 'debe', cuentas: ['40111', '4011', '401', '40'], monto: 36, nota: 'IGV 18 % de 200 = 36: crédito fiscal, al debe.' },
+          { lado: 'haber', cuentas: ['4212', '421', '42'], monto: 236, nota: 'Se debe el recibo a la empresa de luz: cuenta por pagar, al haber.' }
+        ],
+        explicacion: 'Primero se registra el gasto por naturaleza (qué se gastó): energía eléctrica.'
+      },
+      {
+        titulo: 'Recibo de teléfono', doc: 'Recibo de teléfono', fecha: '11/12/26', glosa: 'Por el recibo de teléfono del mes',
+        solucion: [
+          { lado: 'debe', cuentas: ['6364', '636', '63'], monto: 100, nota: 'El teléfono es un servicio básico: gasto por naturaleza (63), al debe.' },
+          { lado: 'debe', cuentas: ['40111', '4011', '401', '40'], monto: 18, nota: 'IGV 18 % de 100 = 18: crédito fiscal, al debe.' },
+          { lado: 'haber', cuentas: ['4212', '421', '42'], monto: 118, nota: 'Se debe el recibo a la empresa de telefonía: cuenta por pagar, al haber.' }
+        ],
+        explicacion: 'Total de servicios básicos: 200 + 100 = S/ 300 (sin IGV, porque el IGV no es gasto).'
+      },
+      {
+        titulo: 'Destino al elemento 9', doc: 'Tabla de distribución', fecha: '11/12/26', glosa: 'Por el destino de los servicios básicos: 60 % administración y 40 % ventas',
+        solucion: [
+          { lado: 'debe', cuentas: ['94', '941'], detalle: 'Gastos administrativos', monto: 180, nota: '300 × 60 % = 180: la parte del gasto que usó el área de administración.' },
+          { lado: 'debe', cuentas: ['95', '951'], detalle: 'Gastos de ventas', monto: 120, nota: '300 × 40 % = 120: la parte del gasto que usó el área de ventas.' },
+          { lado: 'haber', cuentas: ['791', '79'], monto: 300, nota: 'La 791 es la contrapartida del destino: permite ver el mismo gasto por función sin contarlo dos veces.' }
+        ],
+        explicacion: 'El elemento 6 dice qué se gastó; el elemento 9, para qué. Así se calcula la rentabilidad de cada área. El IGV no se distribuye.'
+      },
+      {
+        titulo: 'Mercadería en consignación', doc: 'Guía de remisión del proveedor', fecha: '11/12/26', glosa: 'Por la mercadería recibida en consignación del proveedor, bajo custodia',
+        solucion: [
+          { lado: 'debe', cuentas: ['09', '091'], detalle: 'Acreedoras por contra', monto: 15000, nota: 'Contracuenta de la 06: toda cuenta de orden se registra en pareja.' },
+          { lado: 'haber', cuentas: ['06', '061'], detalle: 'Bienes y valores recibidos (en consignación)', monto: 15000, nota: 'Registra los bienes de terceros que la empresa custodia: no son suyos.' }
+        ],
+        explicacion: 'La mercadería sigue siendo del proveedor: no hubo compra ni transferencia de propiedad, así que no es gasto (elemento 6) ni existencia (elemento 2); solo se controla en cuentas de orden (elemento 0) por la responsabilidad de custodiarla. No cambia el activo, el pasivo ni el resultado.'
+      }
+    ]
+  },
+  {
     id: 'elemento8-primavera', fecha: '31/12/25', libroF51: 1, reemplazaPropio: 'Primavera', tema: 'Cierre: elemento 8 completo', subido: '04/12/26',
     empresa: 'Comercial Primavera S.A.C.', periodo: 'Ejercicio 2025',
     enunciado: 'La empresa Comercial Primavera S.A.C., dedicada a la compra y venta de artículos de oficina, presenta al 31 de diciembre de 2025 los siguientes saldos: 601 Compras de mercaderías S/ 60,000; 611 Variación de mercaderías S/ 5,000 (acreedor); 701 Ventas de mercaderías S/ 100,000; 62 Gastos de personal S/ 12,000; 63 Servicios prestados por terceros S/ 8,000; 64 Gastos por tributos S/ 2,000; 65 Otros gastos de gestión S/ 3,000; 67 Gastos financieros S/ 1,000; 75 Otros ingresos de gestión S/ 2,000. Se solicita: (1) determinar el margen comercial; (2) elaborar los asientos contables correspondientes al elemento 8; (3) determinar el resultado antes de impuestos; (4) calcular el impuesto a la renta de manera referencial.',
