@@ -89,11 +89,18 @@ function useLocal(){lsLoad();store=local;myUid='local';setStatus('Solo en este c
 let F=null,base=null;
 const TEAM=c=>F.db.collection('equipos').doc(String(c).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30));
 async function init(){
-  $('#gIn').onclick=async()=>{$('#lMsg').textContent='Abriendo Google…';try{await RipleyNube.entrar()}catch(e){$('#lMsg').textContent=RipleyNube.mensajeError(e)}};
+  const lm=t=>{$('#lMsg').textContent=t};const tryIn=async(t,f)=>{lm(t);try{await f()}catch(e){lm(RipleyNube.mensajeError(e))}};
+  $('#gIn').onclick=()=>tryIn('Abriendo Google…',()=>RipleyNube.entrar('google'));
+  $('#mIn').onclick=()=>tryIn('Abriendo Microsoft…',()=>RipleyNube.entrar('microsoft'));
+  const eDat=()=>({m:$('#eMail').value.trim(),p:$('#ePass').value});
+  const eOk=(m,p,needP=true)=>{if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){lm('Escribe un correo válido.');$('#eMail').focus();return false}if(needP&&p.length<6){lm('La contraseña debe tener al menos 6 caracteres.');$('#ePass').focus();return false}return true};
+  $('#eForm').onsubmit=e=>{e.preventDefault();const{m,p}=eDat();if(eOk(m,p))tryIn('Entrando…',()=>RipleyNube.entrarCorreo(m,p))};
+  $('#eNew').onclick=()=>{const{m,p}=eDat();if(eOk(m,p))tryIn('Creando tu cuenta…',()=>RipleyNube.crearCuenta(m,p))};
+  $('#eOlv').onclick=()=>{const{m}=eDat();if(eOk(m,'',false))tryIn('Enviando…',async()=>{await RipleyNube.recuperar(m);lm('Te envié un correo a '+m+' para cambiar tu contraseña. Revisa también la carpeta de spam.')})};
   $('#gLocal').onclick=()=>{escribirLS('jg-ripley-modo','local');useLocal()};
   if(leerLS('jg-ripley-modo','')==='local'){useLocal();return}
   if(!window.RipleyNube){$('#lMsg').textContent='No se pudo cargar la conexión. Revisa el internet.';return}
-  if(!RipleyNube.configurado()){$('#lMsg').textContent=RipleyNube.mensajeError({code:'sin-config'});$('#gIn').disabled=true;return}
+  if(!RipleyNube.configurado()){$('#lMsg').textContent=RipleyNube.mensajeError({code:'sin-config'});['gIn','mIn','eIn','eNew','eOlv'].forEach(i=>{$('#'+i).disabled=true});return}
   try{F=await RipleyNube.cargar();try{await F.db.enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){$('#lMsg').textContent='Sin conexión con la base de datos. Puedes usar la app solo en este celular.';return}
   let started=false;
   F.auth.onAuthStateChanged(u=>{

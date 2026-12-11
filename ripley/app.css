@@ -191,3 +191,11 @@ body.compact .hero{padding-bottom:14px}
 #chatChips{display:flex;gap:6px;overflow-x:auto;padding:6px 0;flex-wrap:nowrap}#chatChips button{white-space:nowrap;flex:none}
 #chatF{display:flex;gap:8px;align-items:flex-end;padding:8px 0 12px}#chatF textarea{flex:1;min-height:52px;max-height:140px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
 #chatF .primary{flex:none;padding:0 18px}
+
+#login .g+.g{margin-top:10px}#login .ms{background:#2f2f2f;color:#fff}
+#login .mail{margin-top:14px;text-align:left;background:rgba(255,255,255,.1);border-radius:14px;padding:4px 14px}
+#login .mail summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+#login .mail form{display:grid;gap:6px;padding:4px 0 12px}#login .mail label{font-size:14px;opacity:.9}
+#login .mail input{min-height:48px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#1c0f29;font-size:16px}
+#login .mail .g{margin-top:8px}#login .erow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#login .erow button{color:#fff;text-decoration:underline;min-height:44px;font-size:14px}

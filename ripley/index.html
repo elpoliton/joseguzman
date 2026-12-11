@@ -14,13 +14,22 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 <div id="login" hidden><div class="box">
   <h1>Mi contador</h1>
-  <p>Tus ventas, clientes y reportes en un solo lugar. Entra con tu cuenta de Google para guardarlo en la nube y verlo en cualquier equipo.</p>
-  <button class="g" id="gIn">Entrar con Google</button>
+  <p>Tus ventas, clientes y reportes en un solo lugar. Entra con tu cuenta para guardarlo en la nube y verlo en cualquier equipo.</p>
+  <button class="g" id="gIn">Entrar con Google (Gmail)</button>
+  <button class="g ms" id="mIn">Entrar con Hotmail u Outlook</button>
+  <details class="mail" id="eBox"><summary>Entrar con otro correo y contraseña</summary>
+    <form id="eForm" novalidate>
+      <label for="eMail">Correo</label><input type="email" id="eMail" autocomplete="username" inputmode="email" placeholder="tucorreo@hotmail.com">
+      <label for="ePass">Contraseña (mínimo 6 caracteres)</label><input type="password" id="ePass" autocomplete="current-password">
+      <button class="g" id="eIn" type="submit">Entrar</button>
+      <div class="erow"><button type="button" id="eNew">Crear cuenta nueva</button><button type="button" id="eOlv">Olvidé mi contraseña</button></div>
+    </form>
+  </details>
   <button class="l" id="gLocal">Usar sin cuenta (solo en este celular)</button>
   <p id="lMsg" role="status"></p>
 </div></div>
@@ -303,7 +312,7 @@
 <div id="toast" role="status"></div>
 
 
-<script src="firebase.js?v=1"></script>
-<script src="app.js?v=5"></script>
+<script src="firebase.js?v=2"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
