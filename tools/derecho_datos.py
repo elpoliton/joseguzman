@@ -22,6 +22,7 @@ CURSOS.append(dict(
     sumilla='Desarrolla habilidades para resolver conflictos desde la perspectiva autocompositiva y heterocompositiva: teoría del conflicto, su estructura, su resolución y una visión general de la legislación nacional y comparada.',
     unidades=['El conflicto y la negociación', 'La conciliación extrajudicial y el arbitraje'],
     resumen='Negociación, conciliación extrajudicial y arbitraje: 16 sesiones con sus diapositivas, orientaciones y lecturas.',
+    ponencias=['aspectos-generales-arbitraje'],
     sesiones=[
         S(1, 'El conflicto', 'Control de lectura', '31/10/2026', 1, 'sesion-01.pdf', 'orientacion-01', ['teoria-conflicto']),
         S(2, 'La autonomía privada y los mecanismos de solución de conflictos', 'Control de lectura: autonomía privada y solución de conflictos', '31/10/2026', 1, 'sesion-02.pdf', 'orientacion-02', ['leyva', 'palacios']),

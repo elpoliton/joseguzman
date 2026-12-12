@@ -256,5 +256,30 @@ window.PONENCIAS = [
     "portada": "participacion-ciudadana/la-ruta-del-poder-local/diapos/01.jpg?v=4def6700",
     "oculto": false,
     "origen": "pdf"
+  },
+  {
+    "id": "aspectos-generales-arbitraje",
+    "titulo": "Aspectos generales del arbitraje en el Perú",
+    "subtitulo": "Mecanismos Alternativos de Resolución de Conflictos · UCV",
+    "categoria": "Derecho",
+    "subcategoria": "Mecanismos alternativos",
+    "fecha": "2026-12-12",
+    "fechaTexto": "Diciembre 2026",
+    "lugar": "Universidad César Vallejo, campus San Juan de Lurigancho",
+    "resumen": "Exposición en equipo del curso de Mecanismos Alternativos de Resolución de Conflictos: concepto del arbitraje y diferencias con otros métodos, fundamentos y características, clases con un caso hipotético, elementos esenciales y el laudo, naturaleza jurídica y marco legal (Constitución, D. Leg. N.° 1071 y el caso Cantuarias), y una valoración crítica. Trabajo en equipo de 7 integrantes.",
+    "etiquetas": [
+      "Arbitraje",
+      "MARC",
+      "Laudo arbitral",
+      "D. Leg. 1071",
+      "Derecho"
+    ],
+    "diapositivas": 22,
+    "videos": 0,
+    "ruta": "mecanismos-alternativos/aspectos-generales-arbitraje/",
+    "pdf": "mecanismos-alternativos/aspectos-generales-arbitraje/media/aspectos-generales-arbitraje-v2.pdf",
+    "portada": "mecanismos-alternativos/aspectos-generales-arbitraje/diapos/01.jpg?v=a2c97c4e",
+    "oculto": false,
+    "origen": "pptx"
   }
 ];
