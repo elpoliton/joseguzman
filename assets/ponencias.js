@@ -284,16 +284,17 @@ window.PONENCIAS = [
   },
   {
     "id": "gi-estudios-parlamentarios-electorales",
-    "titulo": "Formemos el Grupo de Investigación en Estudios Parlamentarios y Electorales",
+    "titulo": "Grupo de Investigación en Estudios Parlamentarios y Electorales (POLITON)",
     "subtitulo": "Invitación a docentes y compañeros de la Maestría · FDCP-UNMSM",
     "categoria": "Ciencia Política",
     "subcategoria": "Estudios parlamentarios y electorales",
     "fecha": "2026-12-12",
     "fechaTexto": "Diciembre 2026",
     "lugar": "Maestría en Estudios Parlamentarios y Electorales, Facultad de Derecho y Ciencia Política, UNMSM",
-    "resumen": "Convocatoria para conformar un grupo de investigación de San Marcos sobre el Congreso, los procesos electorales y la representación política, según la Directiva aprobada por la R.R. N.° 014914-2024-R/UNMSM. Explica por qué es el momento (el primer Congreso bicameral en más de 30 años), qué es un grupo de investigación y qué significa cada categoría (A a D según el puntaje), sus tres líneas, las redes del mundo con las que puede conectarse (los grupos de Estudios Legislativos y GIPSAL de ALACIP, los comités RC08 y RC23 de IPSA, el Standing Group on Parliaments del ECPR, la sección de Estudios Legislativos de APSA, el Electoral Integrity Project y PELA-USAL), qué gana quien se suma, quiénes pueden integrarlo, los registros que se piden, opciones de nombre y la ruta hasta la resolución rectoral.",
+    "resumen": "Convocatoria para conformar el Grupo de Investigación en Estudios Parlamentarios y Electorales (POLITON) de San Marcos, según la Directiva aprobada por la R.R. N.° 014914-2024-R/UNMSM. Explica por qué es el momento (el primer Congreso bicameral en más de 30 años), qué es un grupo de investigación y qué significa cada categoría (A a D), sus tres líneas, las redes del mundo con las que puede conectarse (ALACIP, IPSA, ECPR, APSA, Electoral Integrity Project y PELA-USAL), qué gana quien se suma, quiénes pueden integrarlo, los registros que se piden, por qué se llamará POLITON (la trayectoria de POLITON – Fortaleciendo la Democracia en participación, transparencia y rendición de cuentas en la FDCP) y la ruta hasta la resolución rectoral.",
     "etiquetas": [
       "Grupo de investigación",
+      "POLITON",
       "Estudios parlamentarios",
       "Estudios electorales",
       "Congreso bicameral",
@@ -304,8 +305,8 @@ window.PONENCIAS = [
     "diapositivas": 12,
     "videos": 0,
     "ruta": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/",
-    "pdf": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/media/gi-estudios-parlamentarios-electorales-v2.pdf",
-    "portada": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/diapos/01.jpg?v=9a19c991",
+    "pdf": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/media/gi-estudios-parlamentarios-electorales-v3.pdf",
+    "portada": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/diapos/01.jpg?v=be494ec4",
     "oculto": false,
     "origen": "pdf"
   }

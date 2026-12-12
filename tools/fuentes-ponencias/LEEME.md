@@ -10,4 +10,4 @@ Algunas ponencias se diseñan en HTML (escenario de 1600×900 px, una `<section 
 5. **El conversor borra la carpeta de la ponencia**: antes de correrlo, respalda los PDF anteriores de `media/` y vuelve a copiarlos después.
 
 ## Ponencias con fuente aquí
-- `gi-estudios-parlamentarios-electorales/`: «Formemos el Grupo de Investigación en Estudios Parlamentarios y Electorales» (v1: 10 diapositivas; v2: 12, suma categorías y redes internacionales).
+- `gi-estudios-parlamentarios-electorales/`: «Formemos el Grupo de Investigación en Estudios Parlamentarios y Electorales» (v1: 10 diapositivas; v2: 12, suma categorías y redes internacionales; v3: nombre POLITON, por qué se llama así y contacto).
