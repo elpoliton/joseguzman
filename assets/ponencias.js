@@ -281,5 +281,31 @@ window.PONENCIAS = [
     "portada": "mecanismos-alternativos/aspectos-generales-arbitraje/diapos/01.jpg?v=a2c97c4e",
     "oculto": false,
     "origen": "pptx"
+  },
+  {
+    "id": "gi-estudios-parlamentarios-electorales",
+    "titulo": "Formemos el Grupo de Investigación en Estudios Parlamentarios y Electorales",
+    "subtitulo": "Invitación a docentes y compañeros de la Maestría · FDCP-UNMSM",
+    "categoria": "Ciencia Política",
+    "subcategoria": "Estudios parlamentarios y electorales",
+    "fecha": "2026-12-12",
+    "fechaTexto": "Diciembre 2026",
+    "lugar": "Maestría en Estudios Parlamentarios y Electorales, Facultad de Derecho y Ciencia Política, UNMSM",
+    "resumen": "Convocatoria para conformar un grupo de investigación de San Marcos sobre el Congreso, los procesos electorales y la representación política, según la Directiva aprobada por la R.R. N.° 014914-2024-R/UNMSM. Explica por qué es el momento (el primer Congreso bicameral en más de 30 años), qué es un grupo de investigación, sus tres líneas (Congreso y desempeño legislativo; sistemas electorales y partidos; integridad electoral y datos abiertos), qué gana quien se suma, quiénes pueden integrarlo, los registros que se piden (ORCID, Google Scholar y CTI Vitae), opciones de nombre y la ruta hasta la resolución rectoral.",
+    "etiquetas": [
+      "Grupo de investigación",
+      "Estudios parlamentarios",
+      "Estudios electorales",
+      "Congreso bicameral",
+      "UNMSM",
+      "Maestría"
+    ],
+    "diapositivas": 10,
+    "videos": 0,
+    "ruta": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/",
+    "pdf": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/media/gi-estudios-parlamentarios-electorales-v1.pdf",
+    "portada": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/diapos/01.jpg?v=9a19c991",
+    "oculto": false,
+    "origen": "pdf"
   }
 ];
