@@ -43,7 +43,7 @@ window.ACTIVIDADES = [
       'Audiencias vecinales y CCLD: mapear y usar estos espacios.', 'Consejos de Participación Juvenil.', 'Iniciativa ciudadana y Ley N.° 26300: impulsar proyectos de ordenanza.',
       'Los equipos convirtieron problemas del barrio (residuos, áreas verdes, cuidado infantil) en propuestas para presentar a la municipalidad.'],
     media: { video: 'video-taller.mp4', fotos: ['taller-1.jpg', 'taller-2.jpg', 'taller-3.jpg', 'taller-4.jpg'], afiches: ['afiche-taller.jpg', 'afiche-festival.jpg', 'afiche-talleres.jpg'] },
-    certificados: ['fiiu11-tallerista'], instagram: ['Devuj1PkdNB']
+    certificados: ['fiiu11-tallerista'], instagram: ['Devuj1PkdNB'], ponencia: 'la-ruta-del-poder-local'
   },
   {
     id: 'premio-lider-politico-juvenil-2025', inicio: '2025-05-29', tipo: 'Logro', rol: 'Reconocido',

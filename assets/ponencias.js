@@ -179,5 +179,82 @@ window.PONENCIAS = [
     "portada": "dinamica-de-plan-contable/dpc-aa3-politon/diapos/01.jpg?v=971f9273",
     "oculto": false,
     "origen": "pptx"
+  },
+  {
+    "id": "percepcion-rendicion-cuentas-alacip",
+    "titulo": "Percepción de los estudiantes sobre la rendición de cuentas de las autoridades universitarias",
+    "subtitulo": "XIII Congreso Latinoamericano de Ciencia Política (ALACIP)",
+    "categoria": "Ciencia Política",
+    "subcategoria": "Gobernanza universitaria",
+    "fecha": "2026-07-21",
+    "fechaTexto": "Julio 2026",
+    "lugar": "ALACIP, SAAP y Universidad Torcuato Di Tella, Buenos Aires",
+    "resumen": "Mi investigación de licenciatura sobre cómo perciben los estudiantes la rendición de cuentas de las autoridades de la FDCP-UNMSM (2024): una revisión sistemática de 80 estudios (PRISMA 2020) sobre cómo se definen la gobernanza y la accountability universitaria, y los hallazgos sobre responsabilidad, difusión y transparencia, con conclusiones y recomendaciones.",
+    "etiquetas": [
+      "Rendición de cuentas",
+      "Gobernanza universitaria",
+      "Accountability",
+      "Transparencia",
+      "UNMSM",
+      "ALACIP"
+    ],
+    "diapositivas": 15,
+    "videos": 0,
+    "ruta": "gobernanza-universitaria/percepcion-rendicion-cuentas-alacip/",
+    "pdf": "gobernanza-universitaria/percepcion-rendicion-cuentas-alacip/media/percepcion-rendicion-cuentas-alacip-v1.pdf",
+    "portada": "gobernanza-universitaria/percepcion-rendicion-cuentas-alacip/diapos/01.jpg?v=ac21e053",
+    "oculto": false,
+    "origen": "pdf"
+  },
+  {
+    "id": "rendicion-cuentas-centro-federado-fdcp",
+    "titulo": "Evaluación de la rendición de cuentas del Centro Federado de la FDCP-UNMSM",
+    "subtitulo": "XII Congreso Iberoamericano de Investigación sobre Gobernanza Universitaria (CIIGUE 2024)",
+    "categoria": "Ciencia Política",
+    "subcategoria": "Gobernanza universitaria",
+    "fecha": "2024-11-20",
+    "fechaTexto": "Noviembre 2024",
+    "lugar": "Centro Cultural San Marcos, Lima",
+    "resumen": "Cómo rinde cuentas el Centro Federado de la Facultad de Derecho y Ciencia Política de San Marcos: marco del Estatuto y la Ley Universitaria, revisión de sus publicaciones en Facebook (tipos, periodicidad y accesibilidad) y conclusiones, como la necesidad de un reglamento de rendición de cuentas para las organizaciones estudiantiles.",
+    "etiquetas": [
+      "Rendición de cuentas",
+      "Centro Federado",
+      "Gobernanza universitaria",
+      "Transparencia",
+      "UNMSM"
+    ],
+    "diapositivas": 16,
+    "videos": 0,
+    "ruta": "gobernanza-universitaria/rendicion-cuentas-centro-federado-fdcp/",
+    "pdf": "gobernanza-universitaria/rendicion-cuentas-centro-federado-fdcp/media/rendicion-cuentas-centro-federado-fdcp-v1.pdf",
+    "portada": "gobernanza-universitaria/rendicion-cuentas-centro-federado-fdcp/diapos/01.jpg?v=4049f96d",
+    "oculto": false,
+    "origen": "pdf"
+  },
+  {
+    "id": "la-ruta-del-poder-local",
+    "titulo": "La ruta del poder local",
+    "subtitulo": "Herramientas ciudadanas para incidir en las decisiones del barrio",
+    "categoria": "Ciencia Política",
+    "subcategoria": "Participación ciudadana",
+    "fecha": "2026-10-21",
+    "fechaTexto": "Octubre 2026",
+    "lugar": "FIIU 11 «El poder de lo local», MALI, Lima",
+    "resumen": "El taller que dirigí en el 11.° Festival Internacional de Intervenciones Urbanas: quién decide en el distrito, cómo pasar del reclamo a la propuesta y la caja de herramientas ciudadanas (acceso a la información, presupuesto participativo, audiencias vecinales, CCLD, consejos de juventud e iniciativa ciudadana por la Ley N.° 26300), con una comparación entre Perú, México y Brasil.",
+    "etiquetas": [
+      "Participación ciudadana",
+      "Poder local",
+      "Presupuesto participativo",
+      "CCLD",
+      "Ley 26300",
+      "FIIU 11"
+    ],
+    "diapositivas": 22,
+    "videos": 0,
+    "ruta": "participacion-ciudadana/la-ruta-del-poder-local/",
+    "pdf": "participacion-ciudadana/la-ruta-del-poder-local/media/la-ruta-del-poder-local-v1.pdf",
+    "portada": "participacion-ciudadana/la-ruta-del-poder-local/diapos/01.jpg?v=4def6700",
+    "oculto": false,
+    "origen": "pdf"
   }
 ];
