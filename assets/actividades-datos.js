@@ -11,12 +11,13 @@
    CERTIFICADOS: archivo PDF en actividades/certificados/ con su vista <nombre>.jpg y <nombre>-p.jpg (pdftoppm). */
 window.ACTIVIDADES = [
   {
-    id: 'congreso-modelo-up-2026', inicio: '2026-12-14', fin: '2026-12-16', tipo: 'Congreso', rol: 'Participante',
+    id: 'congreso-modelo-up-2026', inicio: '2026-12-14', fin: '2026-12-16', tipo: 'Congreso', rol: 'Diputado por Puno · Bancada Progresista',
     titulo: 'Congreso Modelo UP 2026',
     lugar: 'Universidad del Pacífico, Lima', organiza: 'Facultad de Derecho de la Universidad del Pacífico y Círculo de Derecho Constitucional UP',
     resumen: 'Primera edición de esta simulación legislativa para estudiantes de Derecho, Ciencia Política, Economía y carreras afines, con el nuevo Congreso bicameral: Cámara de Diputados, Senado y Conferencia Bicameral.',
     puntos: ['Etapa preliminar: proyectos de ley y conclusiones de investigación (2 al 27 de noviembre) y consolidación de proyectos (30 de noviembre al 11 de diciembre).',
-      'Etapa presencial: instalación de la Legislatura, comisiones y plenos (14 y 15 de diciembre), y plenos finales, clausura y premiación (16 de diciembre).'],
+      'Etapa presencial: instalación de la Legislatura, comisiones y plenos (14 y 15 de diciembre), y plenos finales, clausura y premiación (16 de diciembre).',
+      'Mi rol: diputado por Puno de la Bancada Progresista (código público Individual 14), en la Comisión de Constitución y Reglamento, comisión principal del caso de la Ley Marco de Descentralización y Gobierno Territorial.'],
     enlaces: [['Sitio del Congreso Modelo UP', 'https://congresomodelo.up.edu.pe/']]
   },
   {
