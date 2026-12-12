@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-12",
- "total": 402,
+ "total": 405,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5046,6 +5046,45 @@
    "url": "ponencias/dinamica-de-plan-contable/dpc-aa3-politon/media/dpc-aa3-politon.pdf",
    "huella": "3e9cf4a6f2ea",
    "bytes": 10199452
+  },
+  {
+   "id": "9ad162d60019",
+   "espacio": "Ponencias",
+   "curso": "Ciencia Política",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "Percepción de los estudiantes sobre la rendición de cuentas de las autoridades universitarias",
+   "autor": null,
+   "paginas": 15,
+   "url": "ponencias/gobernanza-universitaria/percepcion-rendicion-cuentas-alacip/media/percepcion-rendicion-cuentas-alacip-v1.pdf",
+   "huella": "d6359eef1a69",
+   "bytes": 3859124
+  },
+  {
+   "id": "0e2f12044daf",
+   "espacio": "Ponencias",
+   "curso": "Ciencia Política",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "Evaluación de la rendición de cuentas del Centro Federado de la FDCP-UNMSM",
+   "autor": null,
+   "paginas": 16,
+   "url": "ponencias/gobernanza-universitaria/rendicion-cuentas-centro-federado-fdcp/media/rendicion-cuentas-centro-federado-fdcp-v1.pdf",
+   "huella": "ae1c56056f11",
+   "bytes": 2748314
+  },
+  {
+   "id": "139971e5a265",
+   "espacio": "Ponencias",
+   "curso": "Ciencia Política",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "La ruta del poder local",
+   "autor": null,
+   "paginas": 22,
+   "url": "ponencias/participacion-ciudadana/la-ruta-del-poder-local/media/la-ruta-del-poder-local-v1.pdf",
+   "huella": "124910155a91",
+   "bytes": 6777274
   },
   {
    "id": "5f3a2f2e3bae",
