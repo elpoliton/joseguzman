@@ -291,7 +291,7 @@ window.PONENCIAS = [
     "fecha": "2026-12-12",
     "fechaTexto": "Diciembre 2026",
     "lugar": "Maestría en Estudios Parlamentarios y Electorales, Facultad de Derecho y Ciencia Política, UNMSM",
-    "resumen": "Convocatoria para conformar el Grupo de Investigación en Estudios Parlamentarios y Electorales (POLITON) de San Marcos, según la Directiva aprobada por la R.R. N.° 014914-2024-R/UNMSM. Explica por qué es el momento (el primer Congreso bicameral en más de 30 años), qué es un grupo de investigación y qué significa cada categoría (A a D), sus tres líneas, las redes del mundo con las que puede conectarse (ALACIP, IPSA, ECPR, APSA, Electoral Integrity Project y PELA-USAL), qué gana quien se suma, quiénes pueden integrarlo, los registros que se piden, por qué se llamará POLITON (la trayectoria de POLITON – Fortaleciendo la Democracia en participación, transparencia y rendición de cuentas en la FDCP) y la ruta hasta la resolución rectoral.",
+    "resumen": "Convocatoria para conformar el Grupo de Investigación en Estudios Parlamentarios y Electorales (POLITON) de San Marcos, según la Directiva aprobada por la R.R. N.° 014914-2024-R/UNMSM. Explica por qué es el momento (el primer Congreso bicameral en más de 30 años), qué es un grupo de investigación y qué significa cada categoría, sus tres líneas, las redes del mundo con las que puede conectarse, los proyectos que puede lanzar (revista académica, observatorio del Congreso, barómetro juvenil, libro colectivo, semillero de tesis, seminario, clínica legislativa e índice de parlamento abierto), los servicios que puede brindar (opiniones sobre proyectos de ley, encuestas, evaluación de leyes, datos, observación electoral y capacitación), quiénes pueden integrarlo, por qué se llamará POLITON (grupo de estudio de la FDCP reconocido por resolución decanal desde 2018) y la ruta hasta la resolución rectoral.",
     "etiquetas": [
       "Grupo de investigación",
       "POLITON",
@@ -302,10 +302,10 @@ window.PONENCIAS = [
       "UNMSM",
       "Maestría"
     ],
-    "diapositivas": 12,
+    "diapositivas": 14,
     "videos": 0,
     "ruta": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/",
-    "pdf": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/media/gi-estudios-parlamentarios-electorales-v3.pdf",
+    "pdf": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/media/gi-estudios-parlamentarios-electorales-v4.pdf",
     "portada": "estudios-parlamentarios-y-electorales/gi-estudios-parlamentarios-electorales/diapos/01.jpg?v=be494ec4",
     "oculto": false,
     "origen": "pdf"
