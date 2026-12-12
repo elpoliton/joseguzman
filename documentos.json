@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-12",
- "total": 405,
+ "total": 406,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5085,6 +5085,19 @@
    "url": "ponencias/participacion-ciudadana/la-ruta-del-poder-local/media/la-ruta-del-poder-local-v1.pdf",
    "huella": "124910155a91",
    "bytes": 6777274
+  },
+  {
+   "id": "0ac388840c16",
+   "espacio": "Ponencias",
+   "curso": "Derecho",
+   "tipo": "ponencia",
+   "sesion": null,
+   "titulo": "Aspectos generales del arbitraje en el Perú",
+   "autor": null,
+   "paginas": 22,
+   "url": "ponencias/mecanismos-alternativos/aspectos-generales-arbitraje/media/aspectos-generales-arbitraje-v2.pdf",
+   "huella": "ed22c7e8edfa",
+   "bytes": 360037
   },
   {
    "id": "5f3a2f2e3bae",
