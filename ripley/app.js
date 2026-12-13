@@ -655,7 +655,7 @@ function ajustes(){
   <p class="note" style="margin:0 0 16px">Todos los del equipo escriben el mismo código. Con el código también comparten los horarios.</p>
   <div class="field"><label class="fl" for="wS">Nombre de la web donde registras los seguros</label><input type="text" id="wS" maxlength="40" autocomplete="off" placeholder="Por definir"></div>
   <div class="field"><span class="fl">DNI de clientes</span><div class="seg" id="dM"><button data-v="completo">Guardar completo (se ve oculto)</button><button data-v="ult4">Solo 4 últimos</button></div>
-  <p class="note">Completo: en pantalla sale ••••1234 y lo ves entero con «Ver» por 15 segundos. Los reportes siempre lo ocultan.</p></div>
+  <p class="note">Completo: en pantalla sale ••••1234 y lo ves entero con «Ver» por 15 segundos. Los reportes lo ocultan, salvo que marques «Mostrar celulares y DNI completos».</p></div>
   <h3 class="rh">Lectura de fotos con IA</h3>
   <div class="field"><label class="fl" for="iK">Llave de la API de Anthropic</label><input type="password" id="iK" autocomplete="off" placeholder="sk-ant-…">
   <p class="note">Se guarda solo en este celular, nunca en la nube. Se crea en console.anthropic.com → API keys (ponle un límite de gasto).</p></div>
