@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   var CONFIG = {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyAIOuBiOenxFei7NGEecEU_o0xH6TnddO8',
+    authDomain: 'contador-ripley.firebaseapp.com',
+    projectId: 'contador-ripley',
+    storageBucket: 'contador-ripley.firebasestorage.app',
+    messagingSenderId: '490499593549',
+    appId: '1:490499593549:web:22fe31318a454fdcea1304'
   };
   var V = '10.12.5', BASE = 'https://www.gstatic.com/firebasejs/' + V + '/';
   var listo = null;
