@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="es" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1024">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruta 2031">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Ruta 2031 | Centro de mando de José Manuel Guzmán Valverde</title>
+<!--
+  RUTA 2031 | Centro de mando político de José Manuel Guzmán Valverde
+  BUILD v3 (01-11-2026)
+
+  Changelog
+  v3  Sincronización en tiempo real (Google + Firestore de organizador-politon): sin respaldos manuales,
+      se actualiza al instante entre celular y computadora, funciona sin conexión.
+      UX: barra inferior en celular con menú «Más», registro rápido con botones de cantidad,
+      Deshacer al borrar, panel «Primeros pasos», estado de sincronización
+      visible, instalable en el celular (manifest) y área segura en iPhone.
+  v2  Módulo «Poder»: ley de la semana de «Las 48 leyes del poder» (R. Greene), redacción propia,
+      con modos Aplicar / Adaptar (versión ética) / Defensa, autoevaluación 1-5, notas,
+      biblioteca filtrable, leyes dominadas, racha y tarjeta en Mando.
+      Guardado en el navegador (localStorage) fuera de Claude; recordatorio de respaldo; noindex.
+      Publicado en politon.pe/ruta2031.
+  v1  Primera versión.
+      - Cronómetro a las Elecciones Generales (13-abr-2031, 7:00 de Lima) y a la ERM 2030 (6-oct-2030).
+      - FODA editable + estrategias cruzadas + decisión de ruta A/B/C.
+      - 41 hitos con fechas legales (Ley 28094 modificada por las Leyes 31981, 32058 y 32245; LOE; Ley 26864).
+      - Índice semanal de avance (ISA): 70 % indicadores con meta de la fase + 30 % objetivos cumplidos.
+      - Metas acumuladas con ritmo necesario frente a ritmo real y proyección de llegada.
+      - Indicadores de estado con historial, bitácora, checklist de requisitos y respaldo JSON.
+
+  Persistencia: window.storage en Claude; en politon.pe localStorage + Firestore (apps/ruta2031/usuarios/{uid}).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0A1024;
+  --tinta:#111A36;
+  --tinta-2:#16213F;
+  --linea:#26335E;
+  --linea-2:#3A4A80;
+  --oro:#D8B45A;
+  --oro-claro:#EFD795;
+  --marfil:#EEE8D8;
+  --gris:#9AA3BF;
+  --verde:#3DBE8B;
+  --ambar:#E9A23B;
+  --rojo:#E5534B;
+  --celeste:#7FB2F0;
+  --r-hero:22px;
+  --r-panel:14px;
+  --r-ctrl:10px;
+  --f-disp:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-text:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--marfil);font:400 16px/1.5 var(--f-text);-webkit-font-smoothing:antialiased}
+body.sin-scroll{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--oro-claro)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,16,36,.95);border-bottom:1px solid var(--linea)}
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
+  .top{background:rgba(10,16,36,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+.top-row{display:flex;align-items:center;gap:12px;padding:10px 16px 6px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:30px;height:30px;flex:none}
+.brand-txt{min-width:0}
+.brand-name{display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--f-disp);font-weight:800;font-stretch:108%;font-size:17px;letter-spacing:-.01em;line-height:1.15}
+.build{font-family:var(--f-text);font-stretch:100%;font-weight:500;font-size:10px;letter-spacing:0;border:1px solid var(--linea-2);border-radius:999px;padding:0 6px;color:var(--oro-claro)}
+.brand-sub{font-size:12px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{margin-left:auto;text-align:right;line-height:1.2;flex:none}
+.mini b{display:block;white-space:nowrap;font-family:var(--f-disp);font-stretch:88%;font-weight:700;font-size:14px}
+.guardado{font-size:11px;color:var(--gris)}
+.guardado.verde{color:#7FE0B6}.guardado.ambar{color:#F4C77A}.guardado.rojo{color:#F3A09A}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 10px;max-width:1080px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 10px 10px;color:var(--gris);font-weight:500;font-size:15px;cursor:pointer}
+.tab:hover{color:var(--marfil)}
+.tab[aria-current="page"]{color:var(--marfil);border-bottom-color:var(--oro)}
+
+/* Hero: el cronómetro con casilleros de voto */
+.hero{position:relative;overflow:hidden;border:1px solid var(--linea);border-radius:var(--r-hero);background:var(--tinta);margin:16px 0 0;padding:22px 18px 20px}
+.hero[hidden]{display:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative}
+.hero-lead{margin:0 0 10px;font-family:var(--f-disp);font-stretch:112%;font-weight:700;font-size:18px;color:var(--oro-claro)}
+.cajas{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.cajas-d{display:flex;gap:clamp(5px,1.8vw,12px)}
+.caja{width:clamp(48px,14.5vw,92px);height:clamp(64px,19vw,118px);display:grid;place-items:center;border:2px solid var(--oro);border-radius:8px;background:rgba(10,16,36,.6);font-family:var(--f-disp);font-weight:900;font-stretch:72%;font-size:clamp(40px,12.5vw,86px);line-height:1;color:var(--marfil)}
+.cajas-uni{font-family:var(--f-disp);font-stretch:110%;font-weight:800;font-size:clamp(20px,5.5vw,30px);padding-bottom:4px}
+.reloj{margin:12px 0 0;font-family:var(--f-disp);font-stretch:95%;font-weight:700;font-size:clamp(20px,5.6vw,28px)}
+.reloj span{font-family:var(--f-text);font-weight:400;font-size:.6em;color:var(--gris);margin:0 10px 0 3px}
+.hero-meta{margin:4px 0 0;max-width:62ch}
+.trayecto{margin-top:16px;max-width:560px}
+.hero-sub{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--gris)}
+.hero-sub b{color:var(--marfil);font-weight:600}
+
+/* Estructura */
+main{padding-bottom:120px}
+.cargando{color:var(--gris);padding:40px 0}
+.view-title{font-family:var(--f-disp);font-stretch:118%;font-weight:900;font-size:clamp(28px,7.4vw,44px);line-height:1.04;letter-spacing:-.015em;margin:26px 0 6px}
+.view-lead{color:var(--gris);margin:0 0 8px;max-width:70ch}
+.sec-title{font-family:var(--f-disp);font-stretch:112%;font-weight:800;font-size:22px;line-height:1.2;margin:30px 0 4px}
+.grid{display:grid;gap:14px;margin:14px 0}
+@media (min-width:900px){.grid.dos{grid-template-columns:1fr 1fr}}
+.panel{background:var(--tinta);border:1px solid var(--linea);border-radius:var(--r-panel);padding:16px}
+.panel h2{font-family:var(--f-disp);font-stretch:110%;font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.005em;margin:0}
+.panel-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.panel-cab .btn,.panel-cab .chip{flex:none;white-space:nowrap}
+.desc{color:var(--gris);font-size:14px;margin:4px 0 12px;max-width:66ch}
+.dato{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--gris);margin:12px 0 6px}
+.dato b{color:var(--marfil);white-space:nowrap}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acciones.fin{justify-content:flex-end}
+.vacio{color:var(--gris);font-size:14px;padding:8px 0;list-style:none}
+.aviso{border-color:rgba(216,180,90,.55)}
+.aviso p{max-width:70ch}
+
+/* Controles */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--r-ctrl);border:1px solid var(--linea);background:var(--tinta-2);color:var(--marfil);font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--linea-2)}
+.btn.pri{background:var(--oro);border-color:var(--oro);color:#1A1405;font-weight:600}
+.btn.pri:hover{background:var(--oro-claro);border-color:var(--oro-claro)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}
+.btn.ghost{background:transparent}
+.btn.peligro{border-color:rgba(229,83,75,.6);color:#F3A09A;background:rgba(229,83,75,.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--gris);cursor:pointer;padding:0}
+.icon-btn:hover{border-color:var(--linea);color:var(--marfil)}
+.icon-btn svg{width:18px;height:18px}
+.in{width:100%;min-height:42px;padding:8px 12px;border-radius:var(--r-ctrl);border:1px solid var(--linea);background:var(--noche);color:var(--marfil)}
+.in:focus{border-color:var(--oro);outline:none;box-shadow:0 0 0 3px rgba(216,180,90,.2)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.45}
+select.in{appearance:auto}
+label.f{display:block;font-size:13px;color:var(--gris);margin:0 0 4px}
+.fila{display:grid;gap:10px}
+@media (min-width:560px){.fila.dos{grid-template-columns:1fr 1fr}.fila.tres{grid-template-columns:repeat(3,1fr)}}
+.fila.par{grid-template-columns:1fr 1fr;align-items:end}
+.check label{display:flex;align-items:center;gap:8px;min-height:42px}
+@media (min-width:560px){.check label{margin-top:21px}}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--oro)}
+.error{color:#F3A09A;min-height:1.3em;font-size:14px;margin:10px 0 0}
+
+/* Semáforo */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;padding:2px 10px;border-radius:999px;border:1px solid var(--linea);white-space:nowrap;flex:none}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.verde{color:#7FE0B6;border-color:rgba(61,190,139,.45)}
+.chip.ambar{color:#F4C77A;border-color:rgba(233,162,59,.5)}
+.chip.rojo{color:#F3A09A;border-color:rgba(229,83,75,.5)}
+.chip.gris{color:var(--gris)}
+.chip.oro{color:var(--oro-claro);border-color:rgba(216,180,90,.5)}
+.chip.celeste{color:var(--celeste);border-color:rgba(127,178,240,.5)}
+.bar{height:8px;border-radius:99px;background:#1C2748;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:inherit;background:var(--oro)}
+.bar>i.verde{background:var(--verde)}.bar>i.ambar{background:var(--ambar)}.bar>i.rojo{background:var(--rojo)}.bar>i.gris{background:var(--linea-2)}
+
+/* Listas y la marca de aspa */
+.lista{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(38,51,94,.8)}
+.lista>.item:first-child{border-top:0}
+.item-body{min-width:0;flex:1}
+.item-t{font-weight:500;line-height:1.35}
+.item.hecho .item-t{color:var(--gris);text-decoration:line-through;text-decoration-color:rgba(154,163,191,.55)}
+.item-m{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--gris);margin-top:4px}
+.item-n{font-size:13px;color:var(--gris);margin:6px 0 0;max-width:70ch}
+.item-acc{display:flex;gap:2px;flex:none;align-items:center}
+.vencida{color:#F3A09A}
+.crit{font-size:12px;font-weight:600;color:#1A1405;background:var(--oro);border-radius:4px;padding:0 6px}
+.aspa{flex:none;width:28px;height:28px;margin-top:-2px;padding:0;border:2px solid var(--linea-2);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.aspa:hover{border-color:var(--oro)}
+.aspa svg{width:18px;height:18px;fill:none;stroke:var(--oro);stroke-width:3;stroke-linecap:round;opacity:0}
+.aspa[aria-checked="true"]{border-color:var(--oro);background:rgba(216,180,90,.08)}
+.aspa[aria-checked="true"] svg{opacity:1}
+.aspa.recien svg path{stroke-dasharray:18;stroke-dashoffset:18;animation:trazo .26s ease-out forwards}
+.aspa.recien svg path+path{animation-delay:.14s}
+@keyframes trazo{to{stroke-dashoffset:0}}
+.obj-in{min-height:36px;padding:6px 10px}
+.item .obj-in{margin-top:-4px}
+
+/* Alertas */
+.alertas{display:grid;gap:8px;margin-top:14px}
+.alerta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;border:1px solid var(--linea);font-size:14px}
+.alerta.rojo{border-color:rgba(229,83,75,.5);background:rgba(229,83,75,.07)}
+.alerta.ambar{border-color:rgba(233,162,59,.5);background:rgba(233,162,59,.07)}
+.alerta.oro{border-color:rgba(216,180,90,.5);background:rgba(216,180,90,.06)}
+
+/* Índice semanal */
+.isa{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.isa-txt p{margin:8px 0 0;font-size:14px;color:var(--gris);line-height:1.6}
+.isa-txt b{color:var(--marfil)}
+.ring{width:108px;height:108px;flex:none}
+.ring-bg{fill:none;stroke:#1C2748;stroke-width:9}
+.ring-fg{fill:none;stroke-width:9;stroke-linecap:round;stroke:var(--linea-2)}
+.ring-fg.verde{stroke:var(--verde)}.ring-fg.ambar{stroke:var(--ambar)}.ring-fg.rojo{stroke:var(--rojo)}
+.ring-v{font-family:var(--f-disp);font-weight:900;font-size:30px;fill:var(--marfil)}
+.semnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.kpi{padding:12px 0;border-top:1px solid rgba(38,51,94,.8)}
+.lista>.kpi:first-child{border-top:0}
+.kpi-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kpi-nom{font-weight:500}
+.kpi-num{font-size:14px;color:var(--gris);margin:2px 0 8px}
+.kpi-num b{font-family:var(--f-disp);font-stretch:92%;font-weight:800;font-size:21px;color:var(--marfil)}
+.kpi-num em{font-style:normal;color:var(--marfil);margin-left:8px}
+details.mas{margin-top:12px}
+details.mas summary{cursor:pointer;color:var(--oro-claro);font-size:14px;padding:4px 0}
+.tipo{margin:6px 0 0;padding-left:20px}
+.tipo li{margin:4px 0}
+.chart{width:100%;height:auto;display:block;margin-top:6px}
+.umbral{stroke:var(--oro);stroke-dasharray:4 4;stroke-width:1;opacity:.75}
+.b-verde{fill:var(--verde)}.b-ambar{fill:var(--ambar)}.b-rojo{fill:var(--rojo)}.b-gris{fill:var(--linea-2)}
+.eje{font-size:10px;fill:var(--gris);font-family:var(--f-text)}
+
+/* Metas */
+.mm{padding:10px 0;border-top:1px solid rgba(38,51,94,.8)}
+.lista>.mm:first-child{border-top:0}
+.mm-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:6px}
+.mm-num{font-size:13px;color:var(--gris);margin-top:4px}
+.meta-num{margin:6px 0 10px}
+.meta-num b{font-family:var(--f-disp);font-weight:900;font-stretch:88%;font-size:32px;line-height:1}
+.meta-num span{color:var(--gris)}
+.meta-plazo{font-size:13px;color:var(--gris);margin:8px 0 2px}
+.meta-l{margin:6px 0 0;padding-left:18px;font-size:14px}
+.meta-l li{margin:3px 0}
+.resultado{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}
+.resultado b{font-family:var(--f-disp);font-weight:900;font-stretch:90%;font-size:34px;color:var(--oro-claro)}
+.resultado small{flex-basis:100%;color:var(--gris);font-size:13px}
+.spark{width:100%;height:40px;margin-top:10px;display:block}
+.spark polyline{fill:none;stroke:var(--celeste);stroke-width:2;stroke-linejoin:round}
+
+/* Hitos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filtro{border:1px solid var(--linea);background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer;color:var(--gris)}
+.filtro[aria-pressed="true"]{background:var(--marfil);border-color:var(--marfil);color:var(--noche);font-weight:500}
+.fases{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:fase -1}
+.fase{counter-increment:fase}
+.fase.actual{border-color:rgba(216,180,90,.65)}
+.fase-cab{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fase-num::before{content:"Fase " counter(fase);font-family:var(--f-disp);font-stretch:112%;font-weight:800;font-size:14px;color:var(--oro)}
+.fase-tag{margin:0;font-family:var(--f-disp);font-stretch:112%;font-weight:800;font-size:14px;color:var(--oro)}
+.fase-nom{font-family:var(--f-disp);font-stretch:110%;font-weight:800;font-size:22px;line-height:1.15;margin:4px 0 0}
+
+/* FODA */
+.foda{display:grid;gap:14px;margin:14px 0}
+@media (min-width:760px){.foda{grid-template-columns:1fr 1fr}}
+.cuad-cab{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.cuad-letra{font-family:var(--f-disp);font-weight:900;font-stretch:125%;font-size:54px;line-height:.9;min-width:46px;color:var(--oro)}
+.cuad.neg .cuad-letra{color:var(--marfil)}
+@supports (-webkit-text-stroke:1px black){.cuad.neg .cuad-letra{color:transparent;-webkit-text-stroke:1.5px var(--marfil)}}
+.cuad.est .cuad-letra{font-size:34px;min-width:58px}
+.item.edit{display:block}
+.rutas{display:grid;gap:14px;margin:14px 0}
+@media (min-width:900px){.rutas{grid-template-columns:repeat(3,1fr)}}
+.ruta{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:var(--r-panel);padding:16px;background:var(--tinta)}
+.ruta.elegida{border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.ruta-cab{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ruta-letra{font-family:var(--f-disp);font-weight:900;font-stretch:125%;font-size:38px;line-height:1;color:var(--oro)}
+.ruta h3{font-family:var(--f-disp);font-stretch:108%;font-weight:800;font-size:18px;line-height:1.2;margin:0}
+.ruta p{margin:4px 0 0;font-size:15px}
+.ruta h4{font-size:13px;color:var(--gris);font-weight:600;margin:14px 0 4px}
+.pc{margin:0;padding-left:18px;font-size:14px}
+.pc li{margin:3px 0}
+.ruta .btn{margin-top:auto;align-self:flex-start}
+.ruta .pc:last-of-type{margin-bottom:16px}
+.linea-t{list-style:none;margin:12px 0;padding:0 0 0 2px;border-left:2px solid var(--oro)}
+.linea-t li{position:relative;padding:3px 0 10px 18px}
+.linea-t li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--tinta);border:2px solid var(--oro)}
+.ruta-sel{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--linea);font-size:14px}
+.tg-grid{display:grid;gap:10px;margin-top:12px}
+@media (min-width:560px){.tg-grid{grid-template-columns:1fr 1fr}}
+
+/* Botón flotante, hoja de registro y avisos */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + var(--safe-b));z-index:30;height:54px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--oro);color:#1A1405;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer}
+.fab:hover{background:var(--oro-claro)}
+.fab svg{width:22px;height:22px}
+.velo{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.72);display:none;align-items:flex-end;justify-content:center}
+.velo.abierto{display:flex}
+.hoja{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--tinta);border:1px solid var(--linea);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + var(--safe-b))}
+.hoja h2{font-family:var(--f-disp);font-stretch:112%;font-weight:800;font-size:22px;margin:0 0 12px}
+@media (min-width:640px){.velo{align-items:center}.hoja{border-radius:18px}}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);z-index:50;background:var(--marfil);color:var(--noche);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.ver{opacity:1}
+.pie{color:var(--gris);font-size:13px;border-top:1px solid var(--linea);margin-top:30px;padding:18px 0 0;max-width:80ch}
+.sec-title{scroll-margin-top:120px}
+.ley-cab{display:flex;align-items:center;gap:14px}
+.ley-num{font-family:var(--f-disp);font-weight:900;font-stretch:72%;font-size:64px;line-height:.9;color:var(--oro);min-width:58px;text-align:center;border:2px solid var(--oro);border-radius:8px;padding:6px 4px}
+.ley-t{font-family:var(--f-disp);font-stretch:108%;font-weight:800;font-size:22px;line-height:1.15;margin:2px 0 0}
+.ley-p{margin:8px 0 0;font-size:15px;max-width:66ch}
+.ley-p b{color:var(--oro-claro);font-weight:600}
+.ley-reto{margin-top:12px;padding:12px;border-radius:10px;border:1px dashed rgba(216,180,90,.55);background:rgba(216,180,90,.05)}
+.ley-reto b{font-size:13px;color:var(--oro-claro)}.ley-reto p{margin:4px 0 0}
+.cal{display:flex;gap:8px}
+.cal-b{width:44px;height:44px;border-radius:10px;border:1px solid var(--linea-2);background:transparent;color:var(--marfil);font-weight:600;cursor:pointer}
+.cal-b[aria-checked="true"]{background:var(--oro);border-color:var(--oro);color:#1A1405}
+.panel.ancho{grid-column:1/-1}
+.item-n b{color:var(--marfil);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v3: estado de sincronización, barra inferior, registro rápido */
+.guardado{background:none;border:0;padding:6px 0;font-family:inherit;cursor:pointer;text-align:right}
+.guardado:hover{text-decoration:underline}
+.bnav{display:none}
+.mas{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + var(--safe-b));z-index:45;min-width:190px;background:var(--tinta);border:1px solid var(--linea);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.mas[hidden]{display:none}
+.mas button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;color:var(--marfil);font-size:16px;padding:12px 14px;min-height:44px;cursor:pointer}
+.mas button[aria-current="page"]{background:rgba(216,180,90,.14);color:var(--oro-claro)}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.04);color:var(--marfil);font-size:15px;font-weight:600;cursor:pointer}
+.qchip:active{background:rgba(216,180,90,.2)}
+.toast.act{pointer-events:auto}
+.toast-undo{margin-left:12px;background:none;border:0;color:#7A5A06;font-weight:700;text-decoration:underline;font-size:14px;cursor:pointer;padding:6px 2px}
+.primeros{margin-top:14px;border-color:rgba(216,180,90,.45)}
+.pasos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;counter-reset:p}
+.pasos li{counter-increment:p;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.pasos li span::before{content:counter(p);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:var(--oro);color:#1A1405;font-size:12px;font-weight:700}
+@media (max-width:719px){
+  .tabs{display:none}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,16,36,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--linea);padding-bottom:var(--safe-b)}
+  .bnav button{background:none;border:0;color:var(--gris);font-size:11px;font-weight:500;padding:8px 2px 7px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+  .bnav button[aria-current="page"]{color:var(--oro-claro)}
+  .bnav svg{width:22px;height:22px}
+  .fab{bottom:calc(68px + var(--safe-b))}
+  .toast{bottom:calc(132px + var(--safe-b))}
+  .pie{padding-bottom:calc(90px + var(--safe-b))}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="#D8B45A" stroke-width="2.5"/><path d="M10 10L22 22M22 10L10 22" stroke="#EFD795" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="brand-txt">
+        <div class="brand-name">Ruta 2031 <span class="build">BUILD v3</span></div>
+        <div class="brand-sub">José Manuel Guzmán Valverde</div>
+      </div>
+    </div>
+    <div class="mini" aria-label="Tiempo para las Elecciones Generales">
+      <b class="num" id="miniCount">—</b>
+      <button type="button" class="guardado" id="guardado" data-act="chip" aria-live="polite">Cargando…</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+</header>
+
+<div class="wrap">
+  <section class="hero" id="hero" aria-labelledby="heroLead">
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="hero-lead" id="heroLead">Faltan</p>
+      <div class="cajas" aria-hidden="true"><div class="cajas-d num" id="cajas"></div><span class="cajas-uni">días</span></div>
+      <p class="sr" id="heroSR"></p>
+      <p class="reloj num" aria-hidden="true"><b id="cH">00</b><span>h</span><b id="cM">00</b><span>min</span><b id="cS">00</b><span>s</span></p>
+      <p class="hero-meta" id="heroMeta">para las Elecciones Generales.</p>
+      <div class="trayecto">
+        <div class="dato"><span>Camino recorrido</span><b class="num" id="trPct">0 %</b></div>
+        <div class="bar"><i id="trBar" style="width:0"></i></div>
+      </div>
+      <div class="hero-sub">
+        <span>Regionales y Municipales (SJL): <b class="num" id="ermD">—</b></span>
+        <span>Semanas para las Generales: <b class="num" id="egW">—</b></span>
+        <span>Partido: <b id="heroPartido">por definir</b></span>
+      </div>
+    </div>
+  </section>
+
+  <main id="app"><p class="cargando">Cargando tu tablero…</p></main>
+
+  <footer class="pie">
+    <p>Reglas verificadas a septiembre de 2026: Ley 28094 modificada por las Leyes 31981, 32058 y 32245; Ley Orgánica de Elecciones; Ley 26864; Resolución 0051-2024-JNE; acuerdo del Pleno del JNE del 12-mar-2026 sobre la valla. Las fechas de 2029–2031 se calculan con la regla general vigente: confírmalas con cada cronograma del JNE, porque el Congreso aprueba excepciones con frecuencia.</p>
+    <p>Ruta 2031, BUILD v3.</p>
+  </footer>
+</div>
+
+<nav class="bnav" id="bnav" aria-label="Navegación principal"></nav>
+<div class="mas" id="mas" hidden role="menu" aria-label="Más secciones"></div>
+
+<button type="button" class="fab" data-act="log-new" aria-label="Registrar actividad">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  Registrar
+</button>
+
+<div class="velo" id="velo" aria-hidden="true">
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="dlgTitulo">
+    <h2 id="dlgTitulo">Registrar actividad</h2>
+    <div class="fila">
+      <div class="fila dos">
+        <div><label class="f" for="d_f">Fecha</label><input class="in" id="d_f" type="date"></div>
+        <div><label class="f" for="d_k">Indicador</label><select class="in" id="d_k"></select></div>
+      </div>
+      <div><label class="f" for="d_n">Cantidad <span id="d_u"></span></label><input class="in num" id="d_n" type="number" min="0" step="any" inputmode="decimal"><div class="qchips" id="d_q" aria-label="Sumar rápido"></div></div>
+      <div><label class="f" for="d_t">Nota</label><input class="in" id="d_t" placeholder="Dónde, con quién y qué resultó"></div>
+    </div>
+    <p class="error" id="d_err" role="alert"></p>
+    <div class="acciones fin">
+      <button type="button" class="btn ghost" data-act="dlg-cancel">Cancelar</button>
+      <button type="button" class="btn pri" data-act="dlg-save">Guardar actividad</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const BUILD = 'v3';
+const STORE_KEY = 'ruta2031:estado';
+
+/* ---------- Adaptador de persistencia ----------
+   En Claude usa window.storage. En politon.pe usa localStorage: los datos viven solo en ese navegador.
+   Con la nube activa, esta copia local es el caché que permite abrir la página sin conexión. */
+const Store = (() => {
+  const cs = !!(window.storage && typeof window.storage.get === 'function' && typeof window.storage.set === 'function');
+  let ls = null;
+  if(!cs){ try{ const t = '__ruta2031'; window.localStorage.setItem(t, '1'); window.localStorage.removeItem(t); ls = window.localStorage; }catch(e){ ls = null; } }
+  return {
+    ok: cs || !!ls,
+    modo: cs ? 'claude' : ls ? 'navegador' : 'ninguno',
+    async load(){
+      try{
+        if(cs){ const r = await window.storage.get(STORE_KEY, false); return r && r.value ? JSON.parse(r.value) : null; }
+        if(ls){ const v = ls.getItem(STORE_KEY); return v ? JSON.parse(v) : null; }
+      }catch(e){}
+      return null;
+    },
+    async save(data){
+      try{
+        if(cs){ const r = await window.storage.set(STORE_KEY, JSON.stringify(data), false); return !!r; }
+        if(ls){ ls.setItem(STORE_KEY, JSON.stringify(data)); return true; }
+      }catch(e){ console.error('No se pudo guardar', e); }
+      return false;
+    }
+  };
+})();
+
+/* ---------- Utilidades ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+const nf = new Intl.NumberFormat('es-PE', {maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:1});
+const fmt = n => nf.format(Math.round(+n || 0));
+const pad2 = n => String(n).padStart(2, '0');
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const dfLong = new Intl.DateTimeFormat('es-PE', {day:'numeric', month:'long', year:'numeric'});
+const dfShort = new Intl.DateTimeFormat('es-PE', {day:'numeric', month:'short', year:'numeric'});
+const dfDM = new Intl.DateTimeFormat('es-PE', {day:'numeric', month:'short'});
+function toISO(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseISO(s){ const p = String(s).slice(0, 10).split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1, 12, 0, 0); }
+function todayISO(){ return toISO(new Date()); }
+function addDays(d, n){ const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function daysBetween(a, b){ return Math.round((parseISO(toISO(b)) - parseISO(toISO(a))) / 864e5); }
+function fdate(s){ return s ? dfShort.format(parseISO(s)) : ''; }
+function flong(s){ return s ? dfLong.format(parseISO(s)) : ''; }
+function relDays(s){
+  const n = daysBetween(new Date(), parseISO(s));
+  if(n === 0) return 'hoy';
+  if(n === 1) return 'mañana';
+  if(n > 1) return 'en ' + fmt(n) + ' días';
+  if(n === -1) return 'venció ayer';
+  return 'venció hace ' + fmt(-n) + ' días';
+}
+function mondayOf(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function isoWeekKey(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return t.getUTCFullYear() + '-S' + pad2(Math.ceil(((t - y0) / 864e5 + 1) / 7));
+}
+function weekNum(mon){ return parseInt(isoWeekKey(mon).split('-S')[1], 10); }
+function rangeLabel(mon){ const sun = addDays(mon, 6); return 'Del ' + dfDM.format(mon) + ' al ' + dfDM.format(sun) + ' de ' + sun.getFullYear(); }
+
+/* ---------- Contenido base ---------- */
+const PHASES = [
+  {id:'F0', nombre:'Base y decisión', ini:'2026-09-26', fin:'2027-06-30',
+   foco:'Decidir la ruta, formar el núcleo fundador, redactar ideario y estatuto y montar la maquinaria de captación antes de comprar los formularios.'},
+  {id:'F1', nombre:'Firmas, afiliados y comités', ini:'2027-07-01', fin:'2029-06-30',
+   foco:'La ventana legal de 2 años que abre la compra de formularios: adherentes, padrón de afiliados y comités en 4/5 de los departamentos y 1/3 de las provincias.'},
+  {id:'F2', nombre:'Inscripción y candidaturas', ini:'2029-07-01', fin:'2030-04-13',
+   foco:'Trámite en el ROP, fiscalización de comités, plan de gobierno de SJL y reclutamiento de candidatos.'},
+  {id:'F3', nombre:'Campaña SJL (ERM 2030)', ini:'2030-04-14', fin:'2030-10-06',
+   foco:'Primarias, inscripción de la lista, campaña territorial y personeros para todas las mesas de SJL.'},
+  {id:'F4', nombre:'Campaña Lima (EG 2031)', ini:'2030-10-07', fin:'2031-04-13',
+   foco:'Si no asumes la alcaldía: primarias, lista de diputados por Lima Metropolitana y voto preferencial con SJL como bastión.'},
+];
+
+const KPIS = [
+  {id:'adherentes', nombre:'Firmas de adherentes', u:'firmas'},
+  {id:'afiliados', nombre:'Afiliados nuevos', u:'afiliados'},
+  {id:'comites', nombre:'Comités constituidos', u:'comités'},
+  {id:'puertas', nombre:'Conversaciones puerta a puerta', u:'conversaciones'},
+  {id:'dirigentes', nombre:'Reuniones con dirigentes y organizaciones', u:'reuniones'},
+  {id:'contactos', nombre:'Contactos nuevos en tu base', u:'contactos'},
+  {id:'eventos', nombre:'Eventos donde expones', u:'eventos'},
+  {id:'contenidos', nombre:'Piezas publicadas', u:'piezas'},
+  {id:'voluntarios', nombre:'Voluntarios y personeros sumados', u:'personas'},
+  {id:'alianzas', nombre:'Reuniones estratégicas', u:'reuniones'},
+  {id:'fondos', nombre:'Aportes recaudados', u:'soles', dinero:true},
+  {id:'horas', nombre:'Horas dedicadas al proyecto', u:'horas'},
+];
+const KPI = Object.fromEntries(KPIS.map(k => [k.id, k]));
+
+/* Metas semanales por fase (equipo completo, no solo tú). 0 = fuera del índice en esa fase. */
+const TARGETS = {
+  F0:{adherentes:0, afiliados:0, comites:0, puertas:50, dirigentes:2, contactos:50, eventos:1, contenidos:3, voluntarios:3, alianzas:2, fondos:0, horas:10},
+  F1:{adherentes:6250, afiliados:290, comites:0, puertas:150, dirigentes:3, contactos:300, eventos:1, contenidos:4, voluntarios:6, alianzas:2, fondos:800, horas:12},
+  F2:{adherentes:0, afiliados:60, comites:0, puertas:250, dirigentes:4, contactos:500, eventos:2, contenidos:5, voluntarios:10, alianzas:3, fondos:1500, horas:15},
+  F3:{adherentes:0, afiliados:40, comites:0, puertas:1500, dirigentes:8, contactos:2500, eventos:4, contenidos:10, voluntarios:60, alianzas:3, fondos:6000, horas:30},
+  F4:{adherentes:0, afiliados:40, comites:0, puertas:800, dirigentes:5, contactos:3000, eventos:4, contenidos:12, voluntarios:40, alianzas:3, fondos:6000, horas:30},
+};
+
+const GOALS = [
+  {kpi:'adherentes', meta:650000, desde:'2027-07-01', hasta:'2029-06-30',
+   nota:'Requisito vigente: 531,412 firmas (3 % de los votantes de las EG 2021, Res. 0051-2024-JNE). El JNE lo recalculará con la votación de las EG 2026; la meta incluye margen por depuración.'},
+  {kpi:'afiliados', meta:30000, desde:'2027-07-01', hasta:'2029-06-30',
+   nota:'Requisito: 0.1 % del padrón de la última elección nacional. Con el padrón de las EG 2026 (27,325,432) son ≈ 27,325 afiliados.'},
+  {kpi:'comites', meta:70, desde:'2027-07-01', hasta:'2029-06-30',
+   nota:'Mínimo legal: 1/3 de las 196 provincias (≈ 66) en al menos 4/5 de los departamentos, con actas de 50 afiliados domiciliados en la localidad (art. 8 LOP).'},
+  {kpi:'voluntarios', meta:3000, desde:'2026-09-26', hasta:'2030-09-20',
+   nota:'SJL tiene ≈ 823 mil electores: a un máximo de 300 por mesa, son ≈ 2,700 mesas que cubrir con personeros.'},
+  {kpi:'contactos', meta:100000, desde:'2026-09-26', hasta:'2030-09-30',
+   nota:'Base propia, con consentimiento informado (Ley 29733).'},
+  {kpi:'puertas', meta:60000, desde:'2026-09-26', hasta:'2030-10-04',
+   nota:'Cuentan las conversaciones reales, no los volantes entregados.'},
+  {kpi:'fondos', meta:500000, desde:'2026-09-26', hasta:'2031-04-01',
+   nota:'⚠ REEMPLAZAR con tu presupuesto real de partido y campañas.'},
+];
+
+const SNAPS = [
+  {id:'seguidores', nombre:'Seguidores en redes', u:'', meta:100000, nota:'Suma de tus cuentas y las del partido.'},
+  {id:'boletin', nombre:'Suscriptores del boletín', u:'', meta:20000, nota:'Tu boletín semanal es el canal propio que ningún algoritmo te quita.'},
+  {id:'difusion', nombre:'Contactos en listas de difusión', u:'', meta:30000, nota:'WhatsApp y Telegram, con un canal de respaldo por si bloquean una cuenta.'},
+  {id:'reconocimiento', nombre:'Reconocimiento de tu nombre en SJL', u:'%', meta:60, nota:'Mídelo con muestra presencial; los sondeos en línea solo sirven como tendencia.'},
+  {id:'intencion', nombre:'Intención de voto en SJL', u:'%', meta:25, nota:'En 2022 la alcaldía se ganó con 21.8 %.'},
+];
+
+const TASKS = [
+  {id:'T01', fase:'F0', f:'2026-10-10', crit:true, t:'Revisar tu estado de afiliación en el ROP del JNE', nota:'Si figuras en otra organización, renuncia antes de fundar: no se admite doble afiliación y vale la que se presentó primero (art. 18 LOP).'},
+  {id:'T02', fase:'F0', f:'2026-10-31', crit:true, t:'Confirmar que tu DNI registre domicilio en SJL', nota:'Para alcalde se exige domiciliar en el distrito al menos 2 años continuos (Ley 26864). Con el cierre de listas de la ERM 2030 hacia junio de 2030, el domicilio debe constar desde junio de 2028 a más tardar.'},
+  {id:'T03', fase:'F0', f:'2026-10-31', crit:false, t:'Guardar los resultados de la ERM 2026 en SJL por candidato y local de votación', nota:'Es tu línea base: quién ganó el 4 de octubre, con cuánto y dónde votó cada lista.'},
+  {id:'T04', fase:'F0', f:'2026-11-30', crit:false, t:'Separar POLITON del proyecto político', nota:'Tus debates y servicios a partidos dependen de la neutralidad. Define reglas de conflicto de interés, clientes y datos antes de anunciarte.'},
+  {id:'T05', fase:'F0', f:'2026-12-15', crit:true, t:'Elegir la ruta A, B o C con criterios escritos', nota:'Está en la sección FODA y ruta.'},
+  {id:'T06', fase:'F0', f:'2027-01-31', crit:false, t:'Integrarte a un espacio formal de participación en SJL', nota:'Consejo de Coordinación Local distrital, presupuesto participativo, junta vecinal o comité de seguridad ciudadana.'},
+  {id:'T07', fase:'F0', f:'2027-02-28', crit:false, t:'Medir tu reconocimiento de nombre en SJL (línea base)', nota:'Muestra presencial por sectores; mivoto.pe sirve para ver tendencias, no para medir.'},
+  {id:'T08', fase:'F0', f:'2027-02-28', crit:false, t:'Definir nombre, símbolo e ideario del partido', nota:'Sin nombres de personas, sin una denominación solo geográfica y sin parecido con otros inscritos o en trámite (art. 6 LOP).'},
+  {id:'T09', fase:'F0', f:'2027-03-31', crit:false, t:'Conformar el núcleo fundador y los órganos directivos', nota:'Incluye un órgano electoral central de tres titulares con suplentes; sus integrantes no podrán postular (art. 20 LOP).'},
+  {id:'T10', fase:'F0', f:'2027-04-30', crit:false, t:'Redactar estatuto y reglamento electoral', nota:'Contenido mínimo del art. 9 LOP, incluidas medidas contra el acoso político.'},
+  {id:'T11', fase:'F0', f:'2027-05-31', crit:false, t:'Montar el registro de adherentes, afiliados y voluntarios', nota:'Consentimiento informado y banco de datos conforme a la Ley 29733. No reutilices bases de tus plataformas cívicas para captar.'},
+  {id:'T12', fase:'F0', f:'2027-06-15', crit:false, t:'Designar tesorero, representantes y personeros legales y técnicos', nota:'Titulares y alternos, más tesorero titular y suplente (art. 5 LOP).'},
+  {id:'T13', fase:'F0', f:'2027-06-30', crit:false, t:'Tener 70 coordinadores provinciales comprometidos', nota:'Serán tus comités. La red de personeros y candidatos que conociste en la ERM 2026 es la cantera natural.'},
+  {id:'T14', fase:'F0', f:'2027-07-01', crit:true, t:'Comprar los formularios de inscripción', nota:'El plazo de 2 años para recolectar y presentar corre desde la compra (art. 5 h LOP). Cómpralos cuando la maquinaria de recolección esté lista, no antes.'},
+  {id:'T15', fase:'F1', f:'2027-08-31', crit:false, t:'Lanzar la serie semanal «SJL en datos»', nota:'Presupuesto (Consulta Amigable del MEF), obras, seguridad y movilidad. El análisis útil y constante se acumula como reputación.'},
+  {id:'T16', fase:'F1', f:'2027-09-30', crit:false, t:'Instalar el comité modelo de SJL', nota:'El JNE acredita el funcionamiento con 2 de 6 elementos: local, horario, propaganda, libro de actas, afiliaciones y material de difusión (art. 8 LOP).'},
+  {id:'T17', fase:'F1', f:'2027-12-15', crit:false, t:'Abrir la escuela de cuadros y personeros', nota:''},
+  {id:'T18', fase:'F1', f:'2028-10-31', crit:false, t:'Plan de gobierno de SJL, versión 1', nota:'Sobre el PDU Lima Este 2026–2036: seguridad, movilidad en torno a la Línea 1, faja marginal del Rímac, áreas verdes y comercio.'},
+  {id:'T19', fase:'F1', f:'2028-12-20', crit:true, t:'Punto de decisión: ¿vas al 75 % de firmas, afiliados y comités?', nota:'Si no, activa la ruta C antes del 9 de enero de 2029, cuando vence el año de afiliación exigido para candidatear en la ERM 2030 (art. 24-A LOP).'},
+  {id:'T20', fase:'F1', f:'2029-01-09', crit:true, t:'Límite de afiliación para candidatos de la ERM 2030', nota:'Tú y tus candidatos necesitan 1 año de afiliación al límite de convocatoria (≈ 9 de enero de 2030).'},
+  {id:'T21', fase:'F1', f:'2029-03-31', crit:true, t:'Comités en 20 departamentos y al menos 66 provincias', nota:'4/5 de los departamentos y 1/3 de las 196 provincias, con actas de 50 afiliados domiciliados en la localidad (art. 8 LOP).'},
+  {id:'T22', fase:'F1', f:'2029-04-13', crit:true, t:'Límite de afiliación para candidatos de las EG 2031', nota:'1 año antes del límite de convocatoria de las Generales (≈ 13 de abril de 2030).'},
+  {id:'T23', fase:'F1', f:'2029-06-30', crit:true, t:'Presentar la solicitud de inscripción en acto único', nota:'Acta de fundación, comités, padrón de afiliados, firmas de adherentes, estatuto, reglamento electoral, personeros y tesorero.'},
+  {id:'T24', fase:'F2', f:'2029-07-09', crit:true, t:'Mantener el mínimo de afiliados', nota:'Se verifica 6 meses antes del límite de convocatoria; si no llegas, el ROP da 60 días hábiles y luego suspende (art. 11-A LOP).'},
+  {id:'T25', fase:'F2', f:'2029-11-30', crit:false, t:'Atender observaciones, tachas y la fiscalización de comités', nota:'El JNE avisa la fiscalización con 15 días hábiles de anticipación.'},
+  {id:'T26', fase:'F2', f:'2030-01-09', crit:true, t:'Inscripción firme para competir en la ERM 2030', nota:'Solo en la ruta A. Inscrito antes de esta fecha, el partido debe presentar listas en al menos 50 % de las regiones y 35 % de las provincias en 2030, o se cancela (art. 13 f LOP).'},
+  {id:'T27', fase:'F2', f:'2030-02-15', crit:false, t:'Comunicar a la ONPE la modalidad de primarias', nota:'En 2026 el plazo fue de 90 días antes de las primarias.'},
+  {id:'T28', fase:'F2', f:'2030-02-28', crit:false, t:'Candidatos para 13 regiones y unas 69 provincias', nota:'Ruta A: umbral de participación en la ERM 2030.'},
+  {id:'T29', fase:'F2', f:'2030-04-13', crit:true, t:'Inscripción firme para las EG 2031', nota:'Límite de convocatoria: 365 días antes de la elección (Ley 32058).'},
+  {id:'T30', fase:'F3', f:'2030-05-19', crit:true, t:'Primarias de la ERM 2030', nota:'Fecha estimada: en 2026 fueron el 17 y el 24 de mayo.'},
+  {id:'T31', fase:'F3', f:'2030-06-15', crit:true, t:'Inscribir la lista de SJL ante el JEE', nota:'Alcalde y regidores con paridad y alternancia, cuota joven, hojas de vida y plan de gobierno. En 2026 el cierre fue el 16 de junio.'},
+  {id:'T32', fase:'F3', f:'2030-06-30', crit:false, t:'Designar responsable de campaña y abrir la rendición en Claridad', nota:'Cada sol recibido y gastado, con comprobante.'},
+  {id:'T33', fase:'F3', f:'2030-09-20', crit:false, t:'Personeros para las ≈ 2,700 mesas de SJL', nota:'≈ 823 mil electores a un máximo de 300 por mesa.'},
+  {id:'T34', fase:'F3', f:'2030-09-27', crit:false, t:'Debates distritales y ronda de entrevistas', nota:''},
+  {id:'T35', fase:'F3', f:'2030-10-06', crit:true, t:'Elecciones Regionales y Municipales', nota:'Primer domingo de octubre.'},
+  {id:'T36', fase:'F4', f:'2030-10-13', crit:true, t:'Decidir: asumir SJL o ir por la diputación', nota:'Si ganas, asumes el 1 de enero de 2031 y no postulas en abril: a un alcalde se le exige renunciar 6 meses antes de la elección (art. 194 de la Constitución).'},
+  {id:'T37', fase:'F4', f:'2030-12-01', crit:true, t:'Primarias de las EG 2031', nota:'Fecha estimada: las anteriores fueron el 30 de noviembre y el 7 de diciembre de 2025.'},
+  {id:'T38', fase:'F4', f:'2030-12-24', crit:true, t:'Inscribir la lista de diputados por Lima Metropolitana', nota:'110 días antes de la elección. Lima elige 32 diputados con doble voto preferencial opcional.'},
+  {id:'T39', fase:'F4', f:'2031-01-15', crit:false, t:'Plan de voto preferencial por distrito', nota:'SJL concentra ≈ 10 % de los electores de Lima Metropolitana.'},
+  {id:'T40', fase:'F4', f:'2031-04-05', crit:false, t:'Personeros en Lima Metropolitana, con prioridad en SJL', nota:''},
+  {id:'T41', fase:'F4', f:'2031-04-13', crit:true, t:'Elecciones Generales', nota:'Segundo domingo de abril.'},
+];
+
+const REQS = [
+  {g:'Inscripción del partido', desc:'Ley 28094, arts. 5 a 9. Todo se presenta junto, en acto único.', items:[
+    {id:'r01', t:'Acta de fundación con ideario, órganos directivos, denominación, símbolo y domicilio legal', ref:'Art. 6'},
+    {id:'r02', t:'Declaración jurada de compromiso democrático de cada fundador', ref:'Art. 6 b'},
+    {id:'r03', t:'Firmas de adherentes: 3 % de los votantes de la última elección nacional (hoy 531,412)', ref:'Art. 5 h; Res. 0051-2024-JNE'},
+    {id:'r04', t:'Padrón de afiliados: 0.1 % del padrón de la última elección nacional (≈ 27,325)', ref:'Arts. 5 b y 7'},
+    {id:'r05', t:'Comités en 4/5 de los departamentos y 1/3 de las provincias, con actas de 50 afiliados', ref:'Art. 8'},
+    {id:'r06', t:'Estatuto con el contenido mínimo, incluidas medidas contra el acoso político', ref:'Art. 9'},
+    {id:'r07', t:'Reglamento electoral', ref:'Art. 5 e'},
+    {id:'r08', t:'Representantes y personeros legales y técnicos, titulares y alternos', ref:'Art. 5 f'},
+    {id:'r09', t:'Tesorero titular y suplente, con cuentas en el sistema financiero', ref:'Art. 5 g'},
+    {id:'r10', t:'Solicitud presentada dentro de los 2 años desde la compra de formularios', ref:'Art. 5 h'},
+  ]},
+  {g:'Mantener la inscripción', desc:'Si fallas aquí, el partido se suspende o se cancela.', items:[
+    {id:'m01', t:'Conservar el mínimo de afiliados 6 meses antes de cada límite de convocatoria', ref:'Art. 11-A LOP'},
+    {id:'m02', t:'Ruta A: listas en al menos 50 % de las regiones y 35 % de las provincias en la ERM 2030', ref:'Art. 13 f LOP (Ley 32245)'},
+    {id:'m03', t:'EG 2031: superar la valla en una cámara (5 % de votos válidos y 7 diputados o 3 senadores)', ref:'Art. 13 a LOP; art. 20 LOE'},
+    {id:'m04', t:'Participar en las elecciones nacionales sin retirar todas las listas', ref:'Art. 13 e LOP'},
+  ]},
+  {g:'Tu candidatura a alcalde de SJL', desc:'Ley 26864 y Ley 28094.', items:[
+    {id:'a01', t:'DNI vigente y ciudadanía en ejercicio', ref:'Ley 26864'},
+    {id:'a02', t:'Domicilio en SJL durante al menos 2 años continuos', ref:'Ley 26864, art. 6'},
+    {id:'a03', t:'1 año de afiliación al límite de convocatoria (≈ 9 de enero de 2029)', ref:'Art. 24-A LOP'},
+    {id:'a04', t:'Ganar las primarias de tu organización', ref:'Arts. 23 y 24 LOP'},
+    {id:'a05', t:'Hoja de vida completa y veraz, con sentencias si las hubiera', ref:'Art. 23 LOP'},
+    {id:'a06', t:'Plan de gobierno y su formato resumen', ref:'Formatos del JNE'},
+    {id:'a07', t:'Lista de regidores con paridad, alternancia y cuota joven', ref:'Ley 26864'},
+    {id:'a08', t:'Si trabajas en el Estado: licencia sin goce 60 días antes', ref:'Cronograma del JNE'},
+    {id:'a09', t:'Revisión de impedimentos vigentes (condenas, REDAM y otros)', ref:'Ley 26864'},
+  ]},
+  {g:'Tu candidatura a diputado por Lima Metropolitana', desc:'Constitución, LOE y Ley 28094.', items:[
+    {id:'d01', t:'Peruano de nacimiento, 25 años cumplidos y derecho de sufragio', ref:'Constitución, art. 90'},
+    {id:'d02', t:'Requisito de nacimiento o domicilio en la circunscripción, si la LOE vigente lo exige al convocarse', ref:'LOE (verificar)'},
+    {id:'d03', t:'1 año de afiliación al límite de convocatoria (≈ 13 de abril de 2029) o designación dentro del 20 %', ref:'Arts. 24-A y 24-B LOP'},
+    {id:'d04', t:'Primarias de las EG 2031 y hoja de vida con declaración de bienes y rentas', ref:'Art. 23 LOP'},
+    {id:'d05', t:'Si fueras alcalde: renuncia 6 meses antes (≈ 13 de octubre de 2030)', ref:'Constitución, art. 194'},
+    {id:'d06', t:'Lista con paridad y alternancia', ref:'LOE'},
+    {id:'d07', t:'Partido por encima de la valla nacional', ref:'LOE, art. 20'},
+  ]},
+  {g:'Financiamiento y ONPE', desc:'', items:[
+    {id:'f01', t:'Tesorería del partido y reportes financieros a la ONPE', ref:'Ley 28094, título VI'},
+    {id:'f02', t:'Responsable de campaña designado para cada candidatura', ref:'ONPE'},
+    {id:'f03', t:'Ingresos y gastos de campaña rendidos en Claridad', ref:'ONPE'},
+    {id:'f04', t:'Aportes bancarizados, con comprobante, dentro de los topes y sin fuentes prohibidas', ref:'Ley 28094'},
+    {id:'f05', t:'Registro de aportantes y gastos desde el primer sol', ref:'Buena práctica'},
+  ]},
+  {g:'Datos, reputación y conflicto de interés', desc:'', items:[
+    {id:'p01', t:'Consentimiento informado para cada base de datos', ref:'Ley 29733'},
+    {id:'p02', t:'Separación documentada entre POLITON y el partido: clientes, debates y datos', ref:'Neutralidad'},
+    {id:'p03', t:'Hoja de vida y redes revisadas antes del lanzamiento público', ref:''},
+    {id:'p04', t:'Canal de respaldo por si WhatsApp o Meta bloquean una cuenta', ref:''},
+  ]},
+];
+
+const FODA_DEFAULT = {
+  F:[
+    {id:'f1', t:'Perfil técnico poco común', d:'Politólogo de San Marcos con formación en derecho, contabilidad y tributación, sistemas y gobierno de TI.'},
+    {id:'f2', t:'Dominio del marco electoral', d:'Trabajas a diario con la LOP, la LOE, la ONPE, el JNE y Claridad: puedes fundar un partido sin errores de trámite.'},
+    {id:'f3', t:'Infraestructura digital propia', d:'politica.pe, candidatoelectoral.com, mivoto.pe, juventudes.pe, bots de WhatsApp y un boletín semanal.'},
+    {id:'f4', t:'Red dentro del mercado electoral', d:'POLITON te conecta con partidos, candidatos y personeros de la ERM 2026.'},
+    {id:'f5', t:'Credibilidad cívica e intelectual', d:'Representación de la sociedad civil ante la Asamblea Metropolitana de Lima (2024–2026), investigación electoral y ponencias internacionales.'},
+    {id:'f6', t:'Agenda de Lima Este ya estudiada', d:'Tu análisis del PDU Lima Este 2026–2036, que incluye SJL, y la iniciativa Jardines Vecinales.'},
+    {id:'f7', t:'Llegada a jóvenes', d:'juventudes.pe con ≈ 2,000 organizaciones del RENOJ, IncidePe y Parlamento Joven.'},
+  ],
+  D:[
+    {id:'d1', t:'Reconocimiento de nombre sin medir', d:'Eres visible en nichos académicos y cívicos; en la calle de SJL todavía no hay dato.'},
+    {id:'d2', t:'Sin partido ni estructura nacional', d:'La inscripción exige más de 530 mil firmas, unos 27 mil afiliados y comités en 20 departamentos.'},
+    {id:'d3', t:'Agenda fragmentada', d:'Cuatro frentes académicos, una consultora y varias plataformas compiten con el trabajo territorial de cada semana.'},
+    {id:'d4', t:'Fondos por construir', d:'Aún no hay base de aportantes ni tesorería partidaria.'},
+    {id:'d5', t:'Lenguaje técnico', d:'Tu fuerza analítica necesita traducirse en propuestas cercanas y concretas para el vecino.'},
+    {id:'d6', t:'Red distrital sin sistematizar', d:'Dirigentes, comerciantes y organizaciones de SJL todavía fuera de un registro propio.'},
+  ],
+  O:[
+    {id:'o1', t:'El distrito más grande del Perú', d:'SJL tiene ≈ 823 mil electores (padrón EG 2026), cerca del 10 % de Lima Metropolitana.'},
+    {id:'o2', t:'Voto fragmentado', d:'En 2022 la alcaldía de SJL se ganó con 21.8 %: basta una quinta parte bien organizada.'},
+    {id:'o3', t:'Congreso bicameral nuevo', d:'Lima elige 32 diputados; en 2026 el último electo entró con 7,575 votos preferenciales.'},
+    {id:'o4', t:'Electorado joven', d:'Los electores de 18 a 29 años son el segmento más grande del padrón de Lima, ≈ 2 millones.'},
+    {id:'o5', t:'Demanda de transparencia', d:'Tu marca de datos abiertos y verificación responde al hartazgo con la política tradicional.'},
+    {id:'o6', t:'Espacios formales de participación', d:'Consejo de Coordinación Local, presupuesto participativo y juntas vecinales dan presencia legítima antes de la campaña.'},
+    {id:'o7', t:'La ERM 2026 como laboratorio', d:'Los resultados del 4 de octubre muestran qué partidos, candidatos y cuadros quedan disponibles en SJL.'},
+  ],
+  A:[
+    {id:'a1', t:'Barrera de inscripción muy alta', d:'Firmas (3 %), afiliados (0.1 %), comités y un Congreso que cambia las reglas cada pocos meses.'},
+    {id:'a2', t:'Valla doble', d:'Sin 5 % de votos válidos nacionales y 7 diputados, el partido no obtiene escaños y pierde la inscripción.'},
+    {id:'a3', t:'Obligación de competir en la ERM 2030', d:'Un partido inscrito antes de esa convocatoria debe presentar listas en 50 % de las regiones y 35 % de las provincias.'},
+    {id:'a4', t:'Calendarios que chocan', d:'SJL se elige el 6 de octubre de 2030 y asume el 1 de enero de 2031; los diputados se eligen el 13 de abril de 2031.'},
+    {id:'a5', t:'Inseguridad y economías ilegales', d:'Extorsión y dinero ilícito en campañas distritales: riesgo personal y reputacional.'},
+    {id:'a6', t:'Conflicto de interés con POLITON', d:'Organizar debates neutrales o asesorar partidos mientras fundas uno erosiona tu credibilidad.'},
+    {id:'a7', t:'Dependencia de plataformas', d:'Un bloqueo de cuenta en WhatsApp o Meta puede cortar tu canal principal de un día para otro.'},
+  ],
+  FO:[
+    {id:'x1', t:'Partido nativo digital', d:'Tu stack capta prospectos, agenda firmas presenciales y mantiene el padrón al día.'},
+    {id:'x2', t:'El politólogo de SJL', d:'Una pieza semanal con datos del distrito convierte tu análisis en reputación acumulada.'},
+    {id:'x3', t:'Cantera de comités', d:'Coordinadores provinciales entre los personeros y candidatos que conociste en la ERM 2026.'},
+  ],
+  FA:[
+    {id:'x4', t:'Cumplimiento como ventaja', d:'Aplica a tu partido el control de plazos y hojas de vida que ofreces a tus clientes: cero exclusiones.'},
+    {id:'x5', t:'Blindaje de datos', d:'Bases separadas y con consentimiento; nada de reutilizar datos de tus plataformas cívicas.'},
+  ],
+  DO:[
+    {id:'x6', t:'Traducir lo técnico', d:'Cada propuesta en una frase de calle, un dato y un costo.'},
+    {id:'x7', t:'Agenda protegida', d:'Un bloque territorial fijo cada semana y la decisión explícita de qué frente pausar si el índice cae.'},
+  ],
+  DA:[
+    {id:'x8', t:'Punto de decisión con fecha', d:'Si al 20 de diciembre de 2028 no vas al 75 % de firmas, afiliados y comités, pasa a la ruta C antes del 9 de enero de 2029.'},
+    {id:'x9', t:'Seguridad primero', d:'Protocolos para el equipo territorial y filtro de aportantes desde el primer sol.'},
+  ],
+};
+
+const ROUTES = [
+  {id:'A', nombre:'Partido nacional completo',
+   resumen:'Inscribes tu partido antes del límite de convocatoria de la ERM 2030 (≈ 9 de enero de 2030), postulas a SJL y, si no ganas, vas por la diputación en 2031.',
+   pros:['Control total de la marca, las listas y el orden de candidatos.','Dos campañas seguidas multiplican tu reconocimiento, y SJL alimenta tu voto preferencial en Lima.','La estructura que exige la ERM 2030 es la misma que necesitas para superar la valla en 2031.'],
+   contras:['El partido queda obligado a competir en al menos 50 % de las regiones y 35 % de las provincias en 2030, o se cancela.','Es la ruta más cara en firmas, dinero y cuadros.','Si ganas SJL no postulas en 2031.']},
+  {id:'B', nombre:'Partido solo para las Generales',
+   resumen:'Haces que la inscripción quede firme entre el límite de convocatoria de la ERM (≈ 9 de enero de 2030) y el de las EG (≈ 13 de abril de 2030). Vas por la diputación y dejas SJL para la ERM 2034.',
+   pros:['Evitas la obligación de competir en la ERM 2030 (confírmalo por escrito con la Dirección Nacional del ROP).','Concentras recursos en una sola campaña.'],
+   contras:['Ventana de tres meses que depende de los tiempos del JNE.','Llegas a 2031 sin haber medido tu fuerza en una elección previa.','La valla nacional (5 % y 7 diputados) sigue siendo altísima para un partido debutante.']},
+  {id:'C', nombre:'Vehículo existente y partido propio a largo plazo',
+   resumen:'Te afilias a un partido inscrito afín con 1 año de antigüedad al límite de convocatoria, o negocias ser designado (hasta 20 % de los candidatos al Congreso), y construyes tu partido para 2034–2036.',
+   pros:['Menor costo y una marca que ya superó la valla.','Puedes competir por SJL en 2030 con estructura prestada.','Tu partido crece sin la presión del calendario 2030–2031.'],
+   contras:['Pierdes control sobre listas, orden y agenda.','Heredas la reputación del socio.','Afiliarte a otro partido implica dejar el tuyo en formación: no se admite doble afiliación.']},
+];
+
+const SUGERIDOS = {
+  F0:['Publicar tres piezas de análisis sobre SJL','Dos reuniones con dirigentes o juntas vecinales','Exponer en un evento (presentar, no solo asistir)','Avanzar un entregable del partido: ideario, estatuto o registro'],
+  F1:['Cumplir la meta semanal de firmas y afiliados','Una gestión de comité provincial','Publicar la pieza «SJL en datos»','Tres reuniones territoriales en SJL'],
+  F2:['Revisar el expediente en el ROP','Reclutar candidatos y cuadros','Avanzar el plan de gobierno','Exponer en dos eventos'],
+  F3:['Recorrido territorial por sectores de SJL','Reclutar personeros','Contenido diario de campaña','Recaudación y rendición al día'],
+  F4:['Ruta distrital de voto preferencial','Personeros para Lima','Entrevistas y debates','Recaudación y rendición al día'],
+};
+
+
+/* ---------- Módulo Poder: 48 principios, parafraseados y adaptados a la campaña ----------
+   Fuente: «Las 48 leyes del poder» (Robert Greene). Redacción propia, no el texto del libro.
+   Modos: aplicar (úsalo tal cual), adaptar (versión ética), defensa (para reconocerlo cuando lo usan contigo). */
+const LEYES = [
+  [1,'Deja brillar a quien decide sobre ti','adaptar','Quien tiene poder sobre tu avance tolera mal que lo eclipses.','Con dirigentes de un partido socio, autoridades y organizadores, cede el protagonismo público y gana en los acuerdos.','En un espacio donde no mandas, haz que la autoridad luzca y anota qué obtuviste a cambio.'],
+  [2,'Cargos por resultados, no por amistad','adaptar','La amistad tolera mal la subordinación y el rival convertido tiene más que demostrar.','Elige coordinadores y tesorero por resultados medibles; recluta cuadros que compitieron contra ti en la ERM 2026.','Revisa un cargo de tu equipo: ¿lo ocupa quien da mejores resultados?'],
+  [3,'No anuncies tus movimientos antes de tiempo','aplicar','Quien revela su jugada da tiempo a los rivales para bloquearla.','No anuncies candidatura ni partido hasta tener núcleo fundador y maquinaria de firmas. No mientas sobre tus planes: solo elige cuándo contarlos.','Identifica algo que estás por anunciar y fija la fecha óptima.'],
+  [4,'Di menos de lo necesario','aplicar','Cuanto más hablas, más dices lo que no convenía.','Una idea por entrevista o video; responde lo preguntado y detente.','Reduce a la mitad tu próxima intervención pública y compara la reacción.'],
+  [5,'Tu reputación es tu activo principal','aplicar','La reputación llega antes que tú; un daño mal atendido la erosiona.','Hoja de vida impecable, rendición en Claridad desde el primer sol y respuesta documentada a cada ataque.','Busca tu nombre en Google y redes; corrige o responde una cosa.'],
+  [6,'Haz que te vean','aplicar','Lo que no se ve no existe en política.','Un formato reconocible para jóvenes: serie, sello visual y horario fijo.','Publica una pieza con un gancho visual propio de tu marca.'],
+  [7,'Multiplícate con equipo y reparte el crédito','adaptar','El libro propone apropiarse del trabajo ajeno; en política eso destruye equipos y siempre se descubre.','Delega en voluntarios y reconoce su trabajo en público: el crédito compartido recluta.','Delega una tarea completa y agradece en público a quien la hizo.'],
+  [8,'Que vengan a ti','aplicar','Quien convoca controla el terreno.','Tus plataformas de datos y eventos propios como imán: que dirigentes y medios te busquen por información útil.','Publica un dato de SJL que alguien quiera citar.'],
+  [9,'Demuestra con hechos','aplicar','Ganar una discusión rara vez convence; una obra visible sí.','Jardines Vecinales, una berma recuperada, un reclamo resuelto: muéstralo con un antes y un después.','Termina una acción concreta en el territorio y regístrala con fotos.'],
+  [10,'Cuida con quién te asocias','adaptar','Las malas compañías contagian su reputación.','Revisa aliados, aportantes y candidatos: sentencias, deudas y vínculos con economías ilegales.','Revisa la hoja de vida de un aliado o aportante antes de cerrar un acuerdo.'],
+  [11,'Vuélvete necesario por tu utilidad','adaptar','El libro sugiere crear dependencia; la versión sana es ser quien resuelve.','Sé a quien dirigentes y juntas vecinales llaman para trámites, datos y normas.','Resuelve un problema a un dirigente sin pedir nada a cambio.'],
+  [12,'Desconfía de la generosidad calculada','defensa','Un gesto honesto o un regalo puede ser la carnada para bajar tu guardia.','Aportes, favores y «ayudas» de quienes luego te pedirán algo: identifícalos y documéntalos.','Revisa un favor que recibiste: ¿qué te pedirán después?'],
+  [13,'Apela al interés, no a la gratitud','aplicar','La gente se mueve por lo que gana, no por lo que te debe.','En cada alianza explica qué gana el otro: visibilidad, propuestas, un lugar en la lista dentro de la ley.','Reescribe un pedido de apoyo en términos de lo que gana la otra parte.'],
+  [14,'Estudia a tus rivales con fuentes públicas','adaptar','El libro habla de espiar; tú tienes el JNE, INFOgob y Claridad.','Ficha de cada rival en SJL: hoja de vida, financiamiento y votación por local.','Completa la ficha pública de un rival.'],
+  [15,'Cierra los temas por completo','adaptar','El libro habla de aplastar al enemigo; con ética significa no dejar flancos abiertos.','Responde una acusación una vez y con toda la documentación. No humilles al rival: sus votantes pueden ser tuyos.','Identifica un flanco abierto y ciérralo con un documento.'],
+  [16,'Dosifica tu presencia','adaptar','La sobreexposición desgasta; la ausencia calculada genera demanda.','Vale para medios y redes, nunca para el territorio: en SJL la presencia constante es la regla.','Sáltate una aparición prescindible y usa ese tiempo en la calle.'],
+  [17,'Sorprende en la forma, no en los principios','adaptar','Lo impredecible desconcierta a los rivales.','Formatos y agenda que sorprendan; principios siempre previsibles.','Prueba un formato nuevo de contenido o de evento.'],
+  [18,'No te aísles','aplicar','El aislamiento te deja sin información y sin aliados.','Agenda territorial fija: no te encierres en plataformas, aulas ni despacho.','Bloquea cuatro horas de calle en SJL y cúmplelas.'],
+  [19,'Conoce con quién tratas','aplicar','Ofender a la persona equivocada sale caro.','Mapa de actores de SJL: dirigentes, comerciantes, iglesias, clubes, mototaxistas, y qué valora cada uno.','Añade cinco actores a tu mapa con lo que les importa.'],
+  [20,'No te ates antes de tiempo','aplicar','Comprometerse pronto te quita margen.','Mantén abierta la ruta C sin firmar exclusividades antes de tu punto de decisión.','Revisa tus compromisos y marca cuáles te quitan margen.'],
+  [21,'No exhibas tu inteligencia','aplicar','Parecer más listo que el interlocutor genera rechazo.','Lenguaje de vecino, sin credenciales ni tecnicismos.','Explica una propuesta a alguien sin una sola palabra técnica.'],
+  [22,'Cede a tiempo para conservar fuerza','adaptar','Retirarte cuando estás en desventaja guarda energía para después.','Si una propuesta o alianza no funciona, retírala pronto y sin drama.','Identifica algo que mantienes por orgullo y decide si lo sueltas.'],
+  [23,'Concentra tus fuerzas','aplicar','Dispersarte te debilita en todas partes.','SJL primero; pausa frentes académicos o de negocio cuando el índice semanal cae.','Elige un frente que pausarás este mes.'],
+  [24,'Domina el protocolo','adaptar','En los espacios de poder, las formas abren o cierran puertas.','Asamblea Metropolitana, municipalidad, JNE y medios: trato, tiempos y canales correctos.','Prepara una reunión institucional cuidando cada forma.'],
+  [25,'Construye tu personaje público','aplicar','Si no defines tu imagen, otros la definirán.','Define en una frase quién eres para SJL y repítela en todo.','Escribe tu frase de identidad y pruébala con cinco vecinos.'],
+  [26,'Asume tus errores','defensa','El libro sugiere usar chivos expiatorios; detecta cuando lo hacen contra ti.','Si alguien de tu equipo falla, responde tú; si te usan de chivo expiatorio, documenta.','Revisa un error reciente y cómo lo comunicaste.'],
+  [27,'Da una causa, no un culto','adaptar','La gente busca algo en qué creer.','Comunidad joven con propósito (seguridad, áreas verdes, transparencia), no fans de tu persona.','Define una causa concreta y convoca una acción alrededor de ella.'],
+  [28,'Actúa con audacia','aplicar','La duda se nota y contagia.','Cuando decidas, ejecuta sin titubeos: lanzamiento, presentación del partido, debate.','Haz una cosa que postergas por miedo.'],
+  [29,'Planifica hasta el final','aplicar','Sin un final claro, otros cosechan tu esfuerzo.','Este tablero: cada fase hasta el 13 de abril de 2031 y lo que pasa después.','Escribe qué harías si pierdes y qué harías si ganas.'],
+  [30,'Que se vea fácil','adaptar','El esfuerzo visible resta brillo.','Pulido en público, pero muestra el proceso cuando tu audiencia joven valora lo auténtico.','Ensaya una presentación hasta que salga natural.'],
+  [31,'Diseña las opciones','adaptar','Quien plantea las alternativas orienta la decisión.','Al pedir apoyo, ofrece opciones que te sirvan en cualquier caso: «¿firmas hoy o te visito el sábado?».','Reescribe un pedido con dos opciones favorables.'],
+  [32,'Inspira, pero con cifras','adaptar','La gente responde a la ilusión.','Un relato de futuro para SJL, siempre anclado en presupuesto y plazos: nada imposible.','Escribe una promesa aspiracional con su costo y su plazo.'],
+  [33,'Entiende qué mueve a cada uno','defensa','El libro sugiere explotar debilidades ajenas; reconoce cuando lo hacen contigo.','Comprende motivaciones para servirlas y detecta quién intenta presionarte por tus puntos débiles.','Anota qué punto débil tuyo podrían usar y cómo blindarlo.'],
+  [34,'Proyecta seguridad','aplicar','Te tratan como te presentas.','Postura, voz y vestimenta coherentes con el cargo al que aspiras.','Grábate hablando y corrige un gesto de inseguridad.'],
+  [35,'Domina los tiempos','aplicar','La misma acción gana o pierde según el momento.','Calendario electoral, agenda de medios y ciclos del distrito.','Cruza tu calendario de contenidos con la agenda de SJL.'],
+  [36,'Ignora lo que no puedes cambiar','aplicar','Reaccionar a todo da importancia a lo pequeño.','No respondas provocaciones menores ni trolls; responde solo lo que afecta tu reputación.','Deja sin respuesta una provocación menor.'],
+  [37,'Crea imágenes memorables','aplicar','Las imágenes llegan antes que los argumentos.','Símbolos, colores y escenas que resuman tu propuesta: la berma verde, el dato en pantalla.','Diseña una imagen que resuma tu propuesta sin texto.'],
+  [38,'Piensa libre, actúa con sentido común','aplicar','Las posturas que escandalizan aíslan.','Respeta las costumbres del vecino de SJL y expresa tus ideas en su lenguaje.','Revisa una postura tuya y cómo la oiría un vecino.'],
+  [39,'Mantén la calma cuando te provocan','defensa','Quien pierde la calma cede el control.','En debates y redes buscarán tu enojo: reconoce el anzuelo.','Prepara tres respuestas serenas para tus ataques más probables.'],
+  [40,'Nada es gratis','aplicar','Lo que llega gratis suele traer deuda.','Aportes y servicios «regalados» comprometen: financiamiento limpio y bancarizado.','Revisa un ofrecimiento gratuito y qué te compromete.'],
+  [41,'No seas la copia de nadie','aplicar','Quien sigue a un grande queda a su sombra.','Aprende de tus referentes, pero con voz y marca propias.','Escribe tres rasgos que te distingan de tus referentes.'],
+  [42,'Gana a los líderes de opinión','adaptar','El libro propone atacar al pastor para dispersar el rebaño; tú convéncelo.','Detecta quién influye en cada sector de SJL y súmalo a tu causa.','Identifica al líder de opinión de un sector y agenda una conversación.'],
+  [43,'Gana corazones, no solo argumentos','aplicar','La gente decide con emoción y lo justifica con razones.','Una historia de un vecino real junto a cada dato.','Publica la historia de un vecino, con su permiso.'],
+  [44,'Habla el idioma del otro','adaptar','La gente confía en quien se le parece.','Escucha y usa el lenguaje del vecino; detecta a quien te imita para restarte votos.','En tres conversaciones, repite con tus palabras lo que te dijeron antes de opinar.'],
+  [45,'Cambia, pero por etapas','aplicar','Las reformas bruscas generan resistencia.','Plan de gobierno por etapas, con victorias tempranas.','Divide una propuesta grande en tres pasos.'],
+  [46,'No aparentes perfección','aplicar','La perfección genera envidia y desconfianza.','Muestra tu lado humano y lo que aprendes.','Comparte un error o aprendizaje en tus redes.'],
+  [47,'Sabe cuándo parar','aplicar','Seguir de largo tras ganar crea enemigos.','Tras primarias o victorias, integra a quienes perdieron.','Tras un logro, busca a quien perdió y ofrécele un lugar.'],
+  [48,'Adáptate','aplicar','La rigidez se quiebra; la flexibilidad sobrevive.','Las rutas A, B y C: cambia de forma sin cambiar de objetivo.','Revisa qué supuesto de tu plan cambió y ajústalo.'],
+].map(([n, t, modo, idea, campo, practica]) => ({n, t, modo, idea, campo, practica}));
+const MODO = {aplicar:['Aplicar','verde'], adaptar:['Adaptar','oro'], defensa:['Defensa','celeste']};
+
+const ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_EDIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+/* ---------- Estado ---------- */
+const DEFAULT_STATE = () => ({
+  v: 1,
+  settings: {partido:'', egDate:'2031-04-13', ermDate:'2030-10-06', planStart:'2026-09-26', ruta:''},
+  targets: {}, goals: {}, snaps: {}, logs: [], weeks: {}, done: {}, custom: [], req: {}, poder: {sem:{}, ley:{}},
+  foda: null,
+  elect: {electores:823056, part:78, val:85, pct:23, pref:40000, prefSJL:60},
+});
+function mergeState(got){
+  const s = DEFAULT_STATE();
+  if(!got || typeof got !== 'object'){ s.foda = clone(FODA_DEFAULT); return s; }
+  if(got.poder && typeof got.poder === 'object'){ s.poder = {sem: got.poder.sem && typeof got.poder.sem === 'object' ? got.poder.sem : {}, ley: got.poder.ley && typeof got.poder.ley === 'object' ? got.poder.ley : {}}; }
+  for(const k of ['targets','goals','snaps','weeks','done','req']){
+    if(got[k] && typeof got[k] === 'object' && !Array.isArray(got[k])) s[k] = got[k];
+  }
+  if(Array.isArray(got.logs)) s.logs = got.logs.filter(l => l && l.id && l.f);
+  if(Array.isArray(got.custom)) s.custom = got.custom.filter(t => t && t.id && t.f);
+  s.settings = Object.assign(s.settings, got.settings || {});
+  s.elect = Object.assign(s.elect, got.elect || {});
+  s.foda = got.foda && typeof got.foda === 'object' ? got.foda : clone(FODA_DEFAULT);
+  for(const k of Object.keys(FODA_DEFAULT)) if(!Array.isArray(s.foda[k])) s.foda[k] = clone(FODA_DEFAULT[k]);
+  return s;
+}
+let S = null;
+let saveTimer = null, saveStatus = 'pend';
+function persist(){
+  if(!Store.ok && !Cloud.on){ setSaveStatus('off'); return; }
+  setSaveStatus('pend');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const ok = await Store.save(S);
+    if(Cloud.on && Cloud.ready){
+      Cloud.pending++;
+      cloudPush().then(() => { Cloud.pending--; setSaveStatus(Cloud.pending ? 'pend' : 'ok'); })
+                 .catch(e => { Cloud.pending--; console.error(e); setSaveStatus('err'); });
+    }else setSaveStatus(ok ? 'ok' : 'err');
+  }, 450);
+}
+const SAVE_TXT = {ok:[Store.modo === 'navegador' ? 'Guardado en este navegador' : 'Guardado','verde'], pend:['Guardando…','ambar'], err:['No se pudo guardar','rojo'], off:['Sin guardado automático','rojo']};
+function setSaveStatus(s){
+  saveStatus = s;
+  const m = chipInfo(s), el = $('#guardado');
+  if(el){ el.textContent = m[0]; el.className = 'guardado ' + m[1]; }
+  const el2 = $('#guardado2'); if(el2) el2.textContent = SAVE_TXT[s][0];
+  const el3 = $('#guardado3'); if(el3) el3.textContent = m[0];
+}
+
+
+/* ---------- Sincronización en la nube (Firebase: Google + Firestore) ----------
+   Estado principal: apps/ruta2031/usuarios/{uid}
+   Registros por año: apps/ruta2031-logs-AAAA/usuarios/{uid}   (evita el límite de 1 MB por documento)
+   Cada dispositivo escucha los documentos: lo que cambias aquí aparece en el otro al instante.
+   Sin conexión se guarda en el dispositivo y se envía al volver. Si dos dispositivos editan lo mismo a la vez, gana el último. */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBBxHSBfqaL_pOE2xtpZfgivmvRDhJT1XE',
+  authDomain: 'organizador-politon.firebaseapp.com',
+  storageBucket: 'organizador-politon.firebasestorage.app',
+  projectId: 'organizador-politon',
+  messagingSenderId: '358075034604',
+  appId: '1:358075034604:web:ea3d0ed2918df3639aaec9'
+};
+const APP_SLUG = 'ruta2031', LOG_YEARS = [2026, 2027, 2028, 2029, 2030, 2031], SDK_VER = '10.12.2';
+const DEV = Math.random().toString(36).slice(2, 8);
+const Cloud = {on:false, estado:'off', user:null, ready:false, pending:0, db:null, auth:null, unsub:[], last:{main:null, logs:{}}, first:{}, dirty:false, msg:''};
+const logYear = l => Math.min(2031, Math.max(2026, parseInt(String(l.f).slice(0, 4), 10) || 2026));
+function cloudCfgOk(){ return Store.modo !== 'claude' && !/REEMPLAZAR/.test(FIREBASE_CONFIG.apiKey + FIREBASE_CONFIG.appId + FIREBASE_CONFIG.messagingSenderId); }
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('No cargó ' + src)); document.head.appendChild(s); }); }
+function cloudRefs(u){
+  const col = n => Cloud.db.collection('apps').doc(n).collection('usuarios').doc(u);
+  const r = {main: col(APP_SLUG), logs: {}};
+  for(const y of LOG_YEARS) r.logs[y] = col(APP_SLUG + '-logs-' + y);
+  return r;
+}
+function splitState(){
+  const main = Object.assign({}, S); delete main.logs;
+  const by = {}; for(const y of LOG_YEARS) by[y] = [];
+  for(const l of S.logs) by[logYear(l)].push(l);
+  return {main, by};
+}
+async function cloudInit(){
+  if(!cloudCfgOk()) return;
+  Cloud.on = true; Cloud.estado = 'conectando'; setSaveStatus(saveStatus);
+  try{
+    if(!window.firebase) for(const m of ['app', 'auth', 'firestore']) await loadScript('https://www.gstatic.com/firebasejs/' + SDK_VER + '/firebase-' + m + '-compat.js');
+    const fb = window.firebase;
+    if(!fb.apps.length) fb.initializeApp(FIREBASE_CONFIG);
+    Cloud.auth = fb.auth(); Cloud.db = fb.firestore();
+    try{ await Cloud.db.enablePersistence({synchronizeTabs:true}); }catch(e){}
+    Cloud.estado = 'listo';
+    Cloud.auth.onAuthStateChanged(u => { if(u) cloudStart(u); else cloudStop(); });
+  }catch(e){ console.error(e); Cloud.estado = 'error'; Cloud.msg = 'No se pudo cargar el servicio de sincronización. Revisa tu conexión.'; }
+  setSaveStatus(saveStatus); if(view === 'ajustes' || view === 'mando') softRender();
+}
+function cloudStart(u){
+  cloudStop(true);
+  Cloud.user = u; Cloud.ready = false; Cloud.first = {}; Cloud.estado = 'listo';
+  const refs = cloudRefs(u.uid), keys = ['main'].concat(LOG_YEARS);
+  for(const k of keys){
+    const ref = k === 'main' ? refs.main : refs.logs[k];
+    Cloud.unsub.push(ref.onSnapshot(snap => cloudSnap(String(k), snap), err => {
+      console.error(err); Cloud.estado = 'error';
+      Cloud.msg = err && err.code === 'permission-denied' ? 'Firestore rechazó el acceso. Revisa las reglas (README).' : 'Error de sincronización.';
+      setSaveStatus('err'); if(view === 'ajustes') softRender();
+    }));
+  }
+  setSaveStatus(saveStatus);
+}
+function cloudStop(keep){
+  for(const f of Cloud.unsub) try{ f(); }catch(e){}
+  Cloud.unsub = []; Cloud.ready = false;
+  if(!keep){ Cloud.user = null; setSaveStatus(saveStatus); if(view === 'ajustes' || view === 'mando') softRender(); }
+}
+function cloudSnap(key, snap){
+  const meta = snap.metadata || {};
+  if(!Cloud.ready){
+    if(meta.fromCache && !snap.exists) return;           // espera al servidor antes de decidir que la nube está vacía
+    Cloud.first[key] = snap;
+    if(Object.keys(Cloud.first).length === 1 + LOG_YEARS.length) cloudReconcile();
+    return;
+  }
+  if(meta.hasPendingWrites) return;                      // eco de mi propio cambio
+  const raw = snap.exists ? snap.data().data : null;
+  try{
+    if(key === 'main'){
+      if(raw === null || raw === Cloud.last.main) return;
+      const m = JSON.parse(raw); m.logs = S.logs; S = mergeState(m); Cloud.last.main = raw;
+    }else{
+      if(raw === (Cloud.last.logs[key] || null)) return;
+      const y = +key, arr = raw ? JSON.parse(raw) : [];
+      S.logs = S.logs.filter(l => logYear(l) !== y).concat(arr.filter(l => l && l.id && l.f)); Cloud.last.logs[key] = raw;
+    }
+  }catch(e){ console.error(e); return; }
+  Store.save(S); refreshFromCloud();
+}
+function cloudReconcile(){
+  const F = Cloud.first, uidc = Cloud.user.uid;
+  let rMain = null, rLogs = [];
+  try{ if(F.main.exists){ rMain = JSON.parse(F.main.data().data); Cloud.last.main = F.main.data().data; } }catch(e){ rMain = null; }
+  for(const y of LOG_YEARS){ const s = F[y]; if(s.exists){ try{ rLogs = rLogs.concat(JSON.parse(s.data().data)); Cloud.last.logs[y] = s.data().data; }catch(e){} } }
+  const hayNube = !!rMain || rLogs.length > 0;
+  let subir = !hayNube, extra = [];
+  if(hayNube){
+    let primera = true; try{ primera = window.localStorage.getItem('ruta2031:sync-uid') !== uidc; }catch(e){}
+    if(S.logs.length || S.settings.partido){ try{ window.localStorage.setItem('ruta2031:previo-nube', JSON.stringify(S)); }catch(e){} }
+    if(primera){ const ids = new Set(rLogs.map(l => l.id)); extra = S.logs.filter(l => !ids.has(l.id)); }
+    const base = rMain || clone(S); base.logs = rLogs.filter(l => l && l.id && l.f).concat(extra);
+    S = mergeState(base);
+    subir = extra.length > 0;
+  }
+  try{ window.localStorage.setItem('ruta2031:sync-uid', uidc); }catch(e){}
+  Cloud.ready = true; Cloud.estado = 'listo'; Store.save(S);
+  if(subir) cloudPush(true).then(() => setSaveStatus('ok')).catch(() => setSaveStatus('err'));
+  refreshFromCloud();
+  toast(hayNube ? (extra.length ? 'Sincronizado: se sumaron ' + extra.length + ' registros de este dispositivo' : 'Sincronizado con tu cuenta') : 'Tus datos ya están en la nube');
+}
+async function cloudPush(force){
+  if(!Cloud.ready || !Cloud.user) return;
+  const {main, by} = splitState(), refs = cloudRefs(Cloud.user.uid), t = Date.now(), b = Cloud.db.batch();
+  const prev = {main:Cloud.last.main, logs:Object.assign({}, Cloud.last.logs)};
+  let n = 0;
+  const mj = JSON.stringify(main);
+  if(force || mj !== Cloud.last.main){ b.set(refs.main, {data:mj, upd:t, dev:DEV}); Cloud.last.main = mj; n++; }
+  for(const y of LOG_YEARS){
+    const lj = JSON.stringify(by[y]);
+    if(!force && lj === Cloud.last.logs[y]) continue;
+    if(!force && !by[y].length && !Cloud.last.logs[y]) continue;
+    b.set(refs.logs[y], {data:lj, upd:t, dev:DEV}); Cloud.last.logs[y] = lj; n++;
+  }
+  if(!n) return;
+  try{ await b.commit(); }catch(e){ Cloud.last = prev; throw e; }
+}
+function editing(){ const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest && a.closest('#app,#velo')) || $('#velo').classList.contains('abierto'); }
+function softRender(){
+  if(editing()){ Cloud.dirty = true; return; }
+  Cloud.dirty = false;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function refreshFromCloud(){ updateHero(); lastDays = null; tick(); setSaveStatus('ok'); softRender(); }
+document.addEventListener('focusout', () => { if(Cloud.dirty) setTimeout(() => { if(!editing()) softRender(); }, 60); });
+window.addEventListener('online', () => setSaveStatus(saveStatus));
+window.addEventListener('offline', () => setSaveStatus(saveStatus));
+async function cloudSignIn(){
+  if(!Cloud.auth){ toast(Cloud.estado === 'error' ? Cloud.msg : 'La sincronización aún se está cargando'); return; }
+  const p = new window.firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+  try{ await Cloud.auth.signInWithPopup(p); }
+  catch(e){
+    const c = e && e.code;
+    if(c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment'){ Cloud.auth.signInWithRedirect(p); }
+    else if(c === 'auth/unauthorized-domain') toast('Falta agregar este dominio en Firebase → Authentication → Dominios autorizados');
+    else if(c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast('No se pudo iniciar sesión (' + (c || 'error') + ')');
+  }
+}
+async function cloudSignOut(){ try{ await Cloud.auth.signOut(); toast('Sesión cerrada. Tus datos siguen en este dispositivo.'); }catch(e){ toast('No se pudo cerrar la sesión'); } }
+function chipInfo(s){
+  if(Cloud.on){
+    if(Cloud.estado === 'conectando') return ['Conectando…', 'ambar'];
+    if(Cloud.estado === 'error') return ['Error al sincronizar', 'rojo'];
+    if(!Cloud.user) return ['Entrar para sincronizar', 'ambar'];
+    if(s === 'err') return ['Error al sincronizar', 'rojo'];
+    if(navigator.onLine === false) return ['Sin conexión: se enviará al volver', 'ambar'];
+    if(s === 'pend' || Cloud.pending > 0 || !Cloud.ready) return ['Sincronizando…', 'ambar'];
+    return ['Sincronizado', 'verde'];
+  }
+  return SAVE_TXT[s];
+}
+function cuentaPanel(){
+  if(Store.modo === 'claude') return '';
+  let cuerpo;
+  if(!Cloud.on) cuerpo = `<p class="desc">La sincronización aún no está activada: falta pegar la configuración de Firebase en el código (busca <b>FIREBASE_CONFIG</b>, ver README). Mientras tanto, tus datos se guardan en este navegador.</p>`;
+  else if(Cloud.estado === 'error') cuerpo = `<p class="desc">${esc(Cloud.msg || 'Error de sincronización.')}</p><div class="acciones"><button type="button" class="btn" data-act="cloud-in">Reintentar</button></div>`;
+  else if(!Cloud.user) cuerpo = `<p class="desc">Entra con Google y tus datos se guardan solos en tu cuenta y se actualizan al instante en tu celular y tu computadora. Ya no tendrás que descargar respaldos.</p><div class="acciones"><button type="button" class="btn pri" data-act="cloud-in">Entrar con Google</button></div>`;
+  else cuerpo = `<div class="dato"><span>Cuenta</span><b>${esc(Cloud.user.email || '')}</b></div><div class="dato"><span>Estado</span><b id="guardado3">${esc(chipInfo(saveStatus)[0])}</b></div><p class="item-n">Los cambios se envían a los pocos segundos y llegan a tus otros dispositivos sin recargar. Sin internet se guarda en el equipo y se envía al volver.</p><div class="acciones"><button type="button" class="btn" data-act="cloud-now">Sincronizar ahora</button><button type="button" class="btn ghost" data-act="cloud-out">Cerrar sesión</button></div>`;
+  return `<section class="panel"><h2>Cuenta y sincronización</h2>${cuerpo}</section>`;
+}
+
+/* ---------- Cálculos ---------- */
+function phaseFor(iso){
+  for(const p of PHASES) if(iso >= p.ini && iso <= p.fin) return p;
+  return iso < PHASES[0].ini ? PHASES[0] : PHASES[PHASES.length - 1];
+}
+const phaseIdx = p => PHASES.indexOf(p);
+function targetsFor(pid){ return Object.assign({}, TARGETS[pid], S.targets[pid] || {}); }
+function weekRef(k){ return S.weeks[k] || (S.weeks[k] = {obj:[], nota:''}); }
+function weekData(mon){ return S.weeks[isoWeekKey(mon)] || {obj:[], nota:''}; }
+function weekActuals(mon){
+  const a = toISO(mon), b = toISO(addDays(mon, 6)), r = {};
+  for(const l of S.logs) if(l.f >= a && l.f <= b && KPI[l.k]) r[l.k] = (r[l.k] || 0) + (+l.n || 0);
+  return r;
+}
+function weekScore(mon){
+  const ph = phaseFor(toISO(mon)), tg = targetsFor(ph.id), act = weekActuals(mon);
+  const ks = KPIS.filter(k => (+tg[k.id] || 0) > 0);
+  const kp = ks.length ? ks.reduce((s, k) => s + Math.min((act[k.id] || 0) / tg[k.id], 1), 0) / ks.length : null;
+  const ob = (weekData(mon).obj || []).filter(o => o.t && o.t.trim());
+  const obd = ob.filter(o => o.d).length;
+  const op = ob.length ? obd / ob.length : null;
+  let isa = null;
+  if(kp !== null && op !== null) isa = 0.7 * kp + 0.3 * op;
+  else if(kp !== null) isa = kp;
+  else if(op !== null) isa = op;
+  return {isa: isa === null ? null : Math.round(isa * 100), kp: kp === null ? null : Math.round(kp * 100), ob: ob.length, obd, act, tg, ph};
+}
+function semaforo(v){
+  if(v === null || v === undefined) return {c:'gris', t:'Sin datos'};
+  if(v >= 80) return {c:'verde', t:'En ruta'};
+  if(v >= 50) return {c:'ambar', t:'Atención'};
+  return {c:'rojo', t:'Rezago'};
+}
+function streak(){
+  let mon = mondayOf(new Date());
+  const cur = weekScore(mon).isa;
+  if(cur === null || cur < 70) mon = addDays(mon, -7);
+  const start = mondayOf(parseISO(S.settings.planStart));
+  let n = 0;
+  for(let i = 0; i < 400 && mon >= start; i++){
+    const s = weekScore(mon).isa;
+    if(s !== null && s >= 70){ n++; mon = addDays(mon, -7); } else break;
+  }
+  return n;
+}
+function goalCfg(g){
+  const o = S.goals[g.kpi] || {};
+  return Object.assign({}, g, {meta: +o.meta > 0 ? +o.meta : g.meta, hasta: o.hasta || g.hasta, base: +o.base > 0 ? +o.base : 0});
+}
+function kpiTotal(k){ let s = 0; for(const l of S.logs) if(l.k === k) s += (+l.n || 0); return s; }
+/* Plan acumulado: suma las metas semanales de cada fase entre dos fechas (curva escalonada, no lineal). */
+function planSum(kpi, a, b){
+  if(b < a) return 0;
+  let s = 0;
+  for(const p of PHASES){
+    const x = a > p.ini ? a : p.ini, y = b < p.fin ? b : p.fin;
+    if(y >= x) s += (daysBetween(parseISO(x), parseISO(y)) + 1) * (+targetsFor(p.id)[kpi] || 0) / 7;
+  }
+  return s;
+}
+function esperadoA(g, iso){
+  const ini = g.desde > S.settings.planStart ? g.desde : S.settings.planStart;
+  if(iso < ini) return g.base;
+  const tot = planSum(g.kpi, ini, g.hasta);
+  const frac = tot > 0 ? planSum(g.kpi, ini, iso < g.hasta ? iso : g.hasta) / tot
+                       : clamp01(daysBetween(parseISO(ini), parseISO(iso)) / Math.max(1, daysBetween(parseISO(ini), parseISO(g.hasta))));
+  return g.base + (g.meta - g.base) * clamp01(frac);
+}
+function goalStatus(g0){
+  const g = goalCfg(g0), hoy = todayISO(), cur = kpiTotal(g.kpi) + g.base, pct = clamp01(cur / g.meta);
+  const d28 = toISO(addDays(new Date(), -27));
+  const sum28 = S.logs.reduce((s, l) => s + (l.k === g.kpi && l.f >= d28 && l.f <= hoy ? (+l.n || 0) : 0), 0);
+  const inicio = g.desde > S.settings.planStart ? g.desde : S.settings.planStart;
+  const sem = Math.min(4, Math.max(1, (daysBetween(parseISO(inicio), new Date()) + 1) / 7));
+  const out = {g, cur, pct, real: sum28 / sem, tf: +targetsFor(phaseFor(hoy).id)[g.kpi] || 0};
+  if(cur >= g.meta) return Object.assign(out, {estado:'logrado', c:'verde', t:'Lograda'});
+  if(hoy > g.hasta) return Object.assign(out, {estado:'vencido', c:'rojo', t:'Plazo vencido'});
+  const desde = hoy < g.desde ? g.desde : hoy;
+  out.req = (g.meta - cur) / Math.max(daysBetween(parseISO(desde), parseISO(g.hasta)) / 7, 0.5);
+  if(hoy < g.desde) return Object.assign(out, {estado:'porIniciar', c:'gris', t:'Inicia el ' + fdate(g.desde)});
+  /* Se compara contra lo esperado hasta el domingo pasado: la semana en curso nunca cuenta como atraso. */
+  out.esp = esperadoA(g, toISO(addDays(mondayOf(new Date()), -1)));
+  if(out.real > 0) out.proy = toISO(addDays(new Date(), Math.min(40000, Math.ceil((g.meta - cur) / out.real * 7))));
+  if(out.esp <= g.base + 0.0001) return Object.assign(out, cur > g.base ? {estado:'enRuta', c:'verde', t:'En ruta'} : {estado:'sinDatos', c:'gris', t:'Primera semana'});
+  const ratio = (cur - g.base) / (out.esp - g.base);
+  const e = ratio >= 1 ? ['enRuta','verde','En ruta'] : ratio >= 0.75 ? ['riesgo','ambar','En riesgo'] : ['atrasado','rojo','Atrasado'];
+  return Object.assign(out, {estado:e[0], c:e[1], t:e[2]});
+}
+function allTasks(){ return TASKS.concat(S.custom.map(c => ({id:c.id, fase:c.fase, t:c.t, f:c.f, crit:!!c.crit, nota:'', custom:true}))); }
+const isDone = id => !!S.done[id];
+function pendingCritical(){ return allTasks().filter(t => t.crit && !isDone(t.id)).sort((a, b) => a.f.localeCompare(b.f)); }
+function overdue(){ const h = todayISO(); return allTasks().filter(t => !isDone(t.id) && t.f < h); }
+const money = k => !!(KPI[k] && KPI[k].dinero);
+const qtyN = (k, n) => money(k) ? 'S/ ' + fmt(n) : fmt(n);
+const qty = (k, n) => money(k) ? 'S/ ' + fmt(n) : fmt(n) + ' ' + KPI[k].u;
+function pace(k, n){ const v = n < 10 ? nf1.format(n) : fmt(n); return money(k) ? 'S/ ' + v : v; }
+const fmtSnap = (sn, v) => sn.u === '%' ? nf1.format(v) + ' %' : fmt(v);
+function votosSJL(){ const e = S.elect; return (+e.electores || 0) * (+e.part || 0) / 100 * (+e.val || 0) / 100 * (+e.pct || 0) / 100; }
+function prefSJL(){ const e = S.elect; return (+e.pref || 0) * (+e.prefSJL || 0) / 100; }
+function prefShare(){ const e = S.elect; return +e.electores > 0 ? 'Equivale al ' + nf1.format(prefSJL() / e.electores * 100) + ' % de los electores de SJL.' : ''; }
+
+/* ---------- Piezas de interfaz ---------- */
+let justToggled = null;
+const dataAttrs = o => Object.entries(o || {}).map(([k, v]) => 'data-' + k + '="' + esc(v) + '"').join(' ');
+function aspa(o){
+  const cls = 'aspa' + (o.checked && justToggled === o.key ? ' recien' : '');
+  return `<button type="button" class="${cls}" role="checkbox" aria-checked="${o.checked ? 'true' : 'false'}" data-act="${o.act}" ${dataAttrs(o.data)} aria-label="${esc(o.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg></button>`;
+}
+function delBtn(act, data, label){ return `<button type="button" class="icon-btn" data-act="${act}" ${dataAttrs(data)} aria-label="${esc(label)}">${ICON_X}</button>`; }
+function bar(p, c){ return `<div class="bar"><i class="${c || ''}" style="width:${(clamp01(p) * 100).toFixed(1)}%"></i></div>`; }
+function ring(v, c){
+  const C = 2 * Math.PI * 42, len = v === null ? 0 : clamp01(v / 100) * C;
+  return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Índice semanal: ${v === null ? 'sin datos' : v + ' de 100'}"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fg ${c}" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)" ${len < 0.5 ? 'style="opacity:0"' : ''}/><text x="50" y="52" class="ring-v" text-anchor="middle" dominant-baseline="middle">${v === null ? '—' : v}</text></svg>`;
+}
+function chart12(h){
+  const W = 360, H = 132, pb = 18, bw = 22, gap = (W - 12 * bw) / 11;
+  const y = v => (H - pb) - (v / 100) * (H - pb - 8);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Índice semanal de las últimas 12 semanas">`;
+  s += `<line x1="0" x2="${W}" y1="${y(70).toFixed(1)}" y2="${y(70).toFixed(1)}" class="umbral"/>`;
+  h.forEach((o, i) => {
+    const x = i * (bw + gap), n = weekNum(o.m);
+    if(o.s === null) s += `<rect x="${x.toFixed(1)}" y="${H - pb - 2}" width="${bw}" height="2" class="b-gris"><title>Semana ${n}: sin datos</title></rect>`;
+    else { const yy = y(Math.max(o.s, 3)); s += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw}" height="${(H - pb - yy).toFixed(1)}" rx="3" class="b-${semaforo(o.s).c}"><title>Semana ${n}: ${o.s}</title></rect>`; }
+    s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" class="eje">${n}</text>`;
+  });
+  return s + '</svg>';
+}
+function spark(vals){
+  const W = 240, H = 40, mn = Math.min(...vals), mx = Math.max(...vals), r = (mx - mn) || 1;
+  const pts = vals.map((v, i) => (i / (vals.length - 1) * W).toFixed(1) + ',' + (H - 4 - (v - mn) / r * (H - 8)).toFixed(1)).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function objList(mon, editable){
+  const k = isoWeekKey(mon), obs = weekData(mon).obj || [];
+  const box = o => aspa({checked:!!o.d, act:'obj-toggle', data:{wk:k, id:o.id}, key:'obj:' + o.id, label:'Objetivo cumplido: ' + (o.t || 'sin texto')});
+  if(!editable){
+    const vis = obs.filter(o => o.t && o.t.trim());
+    if(!vis.length) return `<p class="vacio">Sin objetivos esta semana. <button class="btn sm" data-act="go" data-v="semana">Definir objetivos</button></p>`;
+    return `<ul class="lista">${vis.map(o => `<li class="item ${o.d ? 'hecho' : ''}">${box(o)}<div class="item-body"><div class="item-t">${esc(o.t)}</div></div></li>`).join('')}</ul>`;
+  }
+  if(!obs.length) return `<p class="vacio">Aún no defines objetivos para esta semana.</p>`;
+  return `<ul class="lista">${obs.map(o => `<li class="item ${o.d ? 'hecho' : ''}">${box(o)}<div class="item-body"><input class="in obj-in" data-wk="${k}" data-id="${esc(o.id)}" value="${esc(o.t)}" placeholder="Un resultado concreto y verificable" aria-label="Texto del objetivo"></div>${delBtn('obj-del', {wk:k, id:o.id}, 'Eliminar objetivo')}</li>`).join('')}</ul>`;
+}
+function taskItem(t){
+  const done = isDone(t.id), venc = !done && t.f < todayISO();
+  return `<li class="item ${done ? 'hecho' : ''}">
+    ${aspa({checked:done, act:'task-toggle', data:{id:t.id}, key:'task:' + t.id, label:'Hito cumplido: ' + t.t})}
+    <div class="item-body">
+      <div class="item-t">${esc(t.t)}</div>
+      <div class="item-m"><span class="num">${fdate(t.f)}</span><span class="${venc ? 'vencida' : ''}">${done ? 'hecho el ' + fdate(S.done[t.id]) : relDays(t.f)}</span>${t.crit ? '<span class="crit">Crítico</span>' : ''}</div>
+      ${t.nota ? `<p class="item-n">${esc(t.nota)}</p>` : ''}
+    </div>
+    ${t.custom ? `<div class="item-acc">${delBtn('task-del', {id:t.id}, 'Eliminar hito')}</div>` : ''}
+  </li>`;
+}
+
+/* ---------- Vistas ---------- */
+const VIEWS = [['mando','Mando'],['semana','Semana'],['metas','Metas'],['ruta','Hitos'],['foda','FODA y ruta'],['poder','Poder'],['requisitos','Requisitos'],['bitacora','Bitácora'],['ajustes','Ajustes']];
+let view = 'mando', viewMon = mondayOf(new Date()), rutaFiltro = 'pendientes', fodaEdit = null, tgPhase = null, logLimit = 60;
+const logFilter = {k:'', q:''};
+
+function primerosPasos(){
+  if(S.logs.length || S.settings.hideStart) return '';
+  const pasos = [];
+  if(Cloud.on && !Cloud.user) pasos.push(['Entra con Google para sincronizar', '<button class="btn sm pri" data-act="cloud-in">Entrar</button>']);
+  pasos.push(['Registra tu primera actividad (aunque sea una conversación con un vecino)', '<button class="btn sm pri" data-act="log-new">Registrar</button>']);
+  pasos.push(['Elige tu ruta A, B o C antes del 15 de diciembre de 2026', '<button class="btn sm" data-act="go" data-v="foda" data-h="decision">Ver rutas</button>']);
+  pasos.push(['Abre la semana y marca tus objetivos', '<button class="btn sm" data-act="go" data-v="semana">Abrir semana</button>']);
+  return `<section class="panel primeros" aria-label="Primeros pasos"><div class="panel-cab"><h2>Primeros pasos</h2><button type="button" class="btn sm ghost" data-act="hide-start">Ocultar</button></div><ol class="pasos">${pasos.map(p => `<li><span>${p[0]}</span>${p[1]}</li>`).join('')}</ol></section>`;
+}
+function renderMando(){
+  const hoy = todayISO(), mon = mondayOf(new Date());
+  const ws = weekScore(mon), sm = semaforo(ws.isa), ph = phaseFor(hoy), pi = phaseIdx(ph);
+  const tasks = allTasks(), phT = tasks.filter(t => t.fase === ph.id), phD = phT.filter(t => isDone(t.id)).length;
+  const phTime = clamp01(daysBetween(parseISO(ph.ini), new Date()) / Math.max(1, daysBetween(parseISO(ph.ini), parseISO(ph.fin))));
+  const crit = pendingCritical().slice(0, 4), venc = overdue();
+  const gs = GOALS.map(goalStatus), rz = gs.filter(g => g.estado === 'atrasado' || g.estado === 'vencido');
+  const semLogs = S.logs.filter(l => l.f >= toISO(mon) && l.f <= toISO(addDays(mon, 6))).length;
+  const racha = streak(), ruta = ROUTES.find(r => r.id === S.settings.ruta);
+  const al = [];
+  if(Cloud.on && !Cloud.user && Cloud.estado !== 'conectando') al.push(['oro', 'Activa la sincronización: entra con Google y tus datos se actualizan solos entre tu celular y tu computadora.', '<button class="btn sm pri" data-act="cloud-in">Entrar con Google</button>']);
+  if(Store.modo === 'navegador' && !Cloud.user){ const ur = S.settings.ultimoRespaldo, dd = ur ? daysBetween(parseISO(ur), new Date()) : null;
+    if(S.logs.length && (dd === null || dd > 14)) al.push(['ambar', dd === null ? 'Tus datos viven solo en este navegador y aún no descargas un respaldo.' : 'Tu último respaldo es de hace ' + dd + ' días.', '<button class="btn sm" data-act="exp-dl">Descargar respaldo</button>']); }
+  if(!Store.ok) al.push(['rojo', 'Este entorno no guarda tus datos entre sesiones. Descarga un respaldo antes de cerrar.', '<button class="btn sm" data-act="go" data-v="ajustes">Ir a respaldo</button>']);
+  if(venc.length) al.push(['rojo', `Tienes ${venc.length} ${venc.length === 1 ? 'hito vencido' : 'hitos vencidos'} sin marcar.`, '<button class="btn sm" data-act="go-filtro" data-f="vencidas">Ver vencidos</button>']);
+  if(rz.length) al.push(['ambar', 'Por debajo de lo esperado a la fecha: ' + rz.map(g => KPI[g.g.kpi].nombre.toLowerCase()).join(', ') + '.', '<button class="btn sm" data-act="go" data-v="metas">Ver metas</button>']);
+  if(!semLogs) al.push(['ambar', 'Aún no registras actividad esta semana.', '<button class="btn sm" data-act="log-new">Registrar</button>']);
+  if(!ruta) al.push(['oro', 'Ruta por decidir. Tu plazo es el 15 de diciembre de 2026.', '<button class="btn sm" data-act="go" data-v="foda" data-h="decision">Decidir</button>']);
+  return `
+  ${primerosPasos()}
+  ${al.length ? `<section class="alertas" aria-label="Alertas">${al.map(a => `<div class="alerta ${a[0]}"><span>${esc(a[1])}</span>${a[2]}</div>`).join('')}</section>` : ''}
+  <div class="grid dos">
+    <section class="panel">
+      <div class="panel-cab"><h2>Esta semana</h2><button class="btn sm ghost" data-act="go" data-v="semana">Abrir la semana</button></div>
+      <p class="desc">Semana ${weekNum(mon)}. ${rangeLabel(mon)}. El índice se cierra el domingo.</p>
+      <div class="isa">${ring(ws.isa, sm.c)}<div class="isa-txt"><span class="chip ${sm.c}">${sm.t}</span><p>Indicadores: <b class="num">${ws.kp === null ? 'sin metas' : ws.kp + ' %'}</b><br>Objetivos: <b class="num">${ws.ob ? ws.obd + ' de ' + ws.ob : 'sin definir'}</b><br>Racha de 70 o más: <b class="num">${racha} ${racha === 1 ? 'semana' : 'semanas'}</b></p></div></div>
+      ${objList(mon, false)}
+    </section>
+    <section class="panel">
+      <div class="panel-cab"><h2>Próximos hitos críticos</h2><button class="btn sm ghost" data-act="go" data-v="ruta">Ver todos</button></div>
+      <ul class="lista">${crit.map(taskItem).join('') || '<li class="vacio">No quedan hitos críticos pendientes.</li>'}</ul>
+    </section>
+    <section class="panel">
+      <div class="panel-cab"><h2>Metas acumuladas</h2><button class="btn sm ghost" data-act="go" data-v="metas">Detalle</button></div>
+      <ul class="lista">${gs.map(g => `<li class="mm"><div class="mm-cab"><span>${esc(KPI[g.g.kpi].nombre)}</span><span class="chip ${g.c}">${esc(g.t)}</span></div>${bar(g.pct, g.c)}<div class="mm-num num">${qtyN(g.g.kpi, g.cur)} de ${qty(g.g.kpi, g.g.meta)}</div></li>`).join('')}</ul>
+    </section>
+    <section class="panel">
+      <p class="fase-tag">Fase ${pi} de 4</p>
+      <h2 class="fase-nom">${esc(ph.nombre)}</h2>
+      <p class="desc">Del ${fdate(ph.ini)} al ${fdate(ph.fin)}. ${esc(ph.foco)}</p>
+      <div class="dato"><span>Tiempo transcurrido de la fase</span><b class="num">${Math.round(phTime * 100)} %</b></div>
+      ${bar(phTime)}
+      <div class="dato"><span>Hitos cumplidos de la fase</span><b class="num">${phD} de ${phT.length}</b></div>
+      ${bar(phT.length ? phD / phT.length : 0, 'verde')}
+      <div class="ruta-sel"><span>Ruta: <b>${ruta ? ruta.id + '. ' + esc(ruta.nombre) : 'por decidir'}</b></span><button class="btn sm ghost" data-act="go" data-v="foda" data-h="decision">Revisar</button></div>
+    </section>
+    <section class="panel ancho ley">
+      <div class="panel-cab"><p class="fase-tag" style="margin:0">Ley de la semana</p><button class="btn sm ghost" data-act="go" data-v="poder">Abrir Poder</button></div>
+      ${leyCard(mon, true)}
+    </section>
+  </div>`;
+}
+
+function renderSemana(){
+  const mon = viewMon, k = isoWeekKey(mon), w = weekData(mon), ws = weekScore(mon), sm = semaforo(ws.isa);
+  const actMon = mondayOf(new Date()), esActual = toISO(mon) === toISO(actMon), futura = mon > actMon;
+  const conMeta = KPIS.filter(x => (+ws.tg[x.id] || 0) > 0), sinMeta = KPIS.filter(x => !((+ws.tg[x.id] || 0) > 0));
+  const hist = [];
+  for(let i = 11; i >= 0; i--){ const m = addDays(actMon, -7 * i); hist.push({m, s: weekScore(m).isa}); }
+  const pi = phaseIdx(ws.ph);
+  return `
+  <h1 class="view-title">Semana ${weekNum(mon)}</h1>
+  <p class="view-lead">${rangeLabel(mon)}${esActual ? ', semana en curso' : futura ? ', semana futura' : ''}. Fase ${pi}: ${esc(ws.ph.nombre)}.</p>
+  <div class="semnav">
+    <button type="button" class="btn sm" data-act="wk-prev">‹ Anterior</button>
+    <button type="button" class="btn sm" data-act="wk-hoy" ${esActual ? 'disabled' : ''}>Esta semana</button>
+    <button type="button" class="btn sm" data-act="wk-next">Siguiente ›</button>
+  </div>
+  <div class="grid dos">
+    <section class="panel">
+      <h2>Índice semanal de avance</h2>
+      <p class="desc">Pesa 70 % el cumplimiento de los indicadores con meta en esta fase y 30 % los objetivos marcados. Verde desde 80; ámbar desde 50.</p>
+      <div class="isa">${ring(ws.isa, sm.c)}<div class="isa-txt"><span class="chip ${sm.c}">${sm.t}</span><p>Indicadores: <b class="num">${ws.kp === null ? 'sin metas' : ws.kp + ' %'}</b><br>Objetivos: <b class="num">${ws.ob ? ws.obd + ' de ' + ws.ob : 'sin definir'}</b></p></div></div>
+    </section>
+    <section class="panel">
+      <h2>Objetivos de la semana</h2>
+      <p class="desc">De tres a cinco resultados que puedas marcar como hechos el domingo.</p>
+      ${objList(mon, true)}
+      <div class="acciones"><button type="button" class="btn sm" data-act="obj-add" data-wk="${k}">Añadir objetivo</button><button type="button" class="btn sm ghost" data-act="obj-sug" data-wk="${k}">Usar los sugeridos de la fase</button></div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Indicadores de la semana</h2>
+    <p class="desc">Se calculan solos con lo que registras en la bitácora. Las metas cambian por fase y se ajustan en Ajustes.</p>
+    <ul class="lista">${conMeta.map(x => kpiRow(x, ws.act[x.id] || 0, +ws.tg[x.id], mon)).join('') || '<li class="vacio">Esta fase no tiene metas semanales.</li>'}</ul>
+    ${sinMeta.length ? `<details class="mas"><summary>Sin meta en esta fase (${sinMeta.length})</summary><ul class="lista">${sinMeta.map(x => kpiRow(x, ws.act[x.id] || 0, 0, mon)).join('')}</ul></details>` : ''}
+  </section>
+  <div class="grid dos">
+    <section class="panel"><h2>Últimas 12 semanas</h2><p class="desc">Índice semanal; la línea punteada marca 70.</p>${chart12(hist)}</section>
+    <section class="panel"><h2>Revisión del domingo</h2><p class="desc">Qué funcionó, qué no y qué cambias la próxima semana.</p><label class="sr" for="notaSemana">Revisión de la semana</label><textarea class="in" id="notaSemana" data-wk="${k}" placeholder="Ejemplo: la jornada en Canto Rey rindió el doble que la de Zárate; repetir el formato de feria.">${esc(w.nota || '')}</textarea></section>
+  </div>
+  <section class="panel"><h2>Semana tipo de la fase ${pi}</h2><ul class="tipo">${(SUGERIDOS[ws.ph.id] || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
+}
+function kpiRow(x, act, tg, mon){
+  const p = tg > 0 ? act / tg : 0, c = tg > 0 ? (p >= 0.8 ? 'verde' : p >= 0.5 ? 'ambar' : 'rojo') : 'gris';
+  return `<li class="kpi">
+    <div class="kpi-cab"><span class="kpi-nom">${esc(x.nombre)}</span><button type="button" class="btn sm ghost" data-act="log-new" data-k="${x.id}" data-mon="${toISO(mon)}" aria-label="Registrar: ${esc(x.nombre)}">Registrar</button></div>
+    <div class="kpi-num num"><b>${qtyN(x.id, act)}</b>${tg > 0 ? ' de ' + qtyN(x.id, tg) : ''}${x.dinero ? '' : ' ' + esc(x.u)}${tg > 0 ? `<em>${Math.round(p * 100)} %</em>` : ''}</div>
+    ${tg > 0 ? bar(p, c) : ''}
+  </li>`;
+}
+
+function renderMetas(){
+  const gs = GOALS.map(goalStatus), e = S.elect;
+  return `
+  <h1 class="view-title">Metas</h1>
+  <p class="view-lead">Lo acumulado frente a lo que exigen la ley y la campaña. Lo esperado sigue las metas semanales de cada fase, así que el plan acelera cuando acelera la campaña; la semana en curso nunca cuenta como atraso.</p>
+  <div class="grid dos">${gs.map(goalCard).join('')}</div>
+  <h2 class="sec-title">Metas electorales</h2>
+  <div class="grid dos">
+    <section class="panel">
+      <h2>Alcaldía de SJL, 6 de octubre de 2030</h2>
+      <p class="desc">Votos necesarios según supuestos que puedes cambiar. En 2022 la alcaldía se ganó con 21.8 %; en las EG 2021 votó el 78 % del padrón del distrito.</p>
+      <div class="fila par">${numIn('electores', 'Electores hábiles', e.electores)}${numIn('part', 'Participación (%)', e.part)}${numIn('val', 'Votos válidos sobre emitidos (%)', e.val)}${numIn('pct', 'Porcentaje para ganar (%)', e.pct)}</div>
+      <div class="resultado"><span>Meta de votos</span><b class="num" id="rSJL">${fmt(votosSJL())}</b><small>Afina los supuestos con los resultados de la ERM 2026.</small></div>
+    </section>
+    <section class="panel">
+      <h2>Diputación por Lima Metropolitana, 13 de abril de 2031</h2>
+      <p class="desc">Lima elige 32 diputados. En 2026 los electos sumaron entre 7,575 y 143,238 votos preferenciales (mediana ≈ 25,900). Si el partido no supera la valla nacional de 5 % de votos válidos y 7 diputados, no hay escaño con ningún número de votos.</p>
+      <div class="fila par">${numIn('pref', 'Meta de votos preferenciales', e.pref)}${numIn('prefSJL', 'Parte que aporta SJL (%)', e.prefSJL)}</div>
+      <div class="resultado"><span>Votos que deben salir de SJL</span><b class="num" id="rPref">${fmt(prefSJL())}</b><small id="rPref2">${prefShare()}</small></div>
+    </section>
+  </div>
+  <h2 class="sec-title">Indicadores de estado</h2>
+  <p class="view-lead">Valores que no se suman por actividad: se actualizan con cada medición.</p>
+  <div class="grid dos">${SNAPS.map(snapCard).join('')}</div>`;
+}
+function numIn(key, label, val){ return `<div><label class="f" for="e_${key}">${label}</label><input class="in num" id="e_${key}" type="number" inputmode="decimal" min="0" step="any" data-elect="${key}" value="${esc(val)}"></div>`; }
+function goalCard(s){
+  const K = KPI[s.g.kpi], l = [];
+  if(s.estado === 'porIniciar') l.push(`Ritmo necesario desde entonces: <b class="num">${pace(K.id, s.req)}</b> por semana`);
+  if(['enRuta','riesgo','atrasado','sinDatos'].includes(s.estado)){
+    if(s.esp !== undefined && s.estado !== 'sinDatos') l.push(`Esperado a la fecha según el plan por fases: <b class="num">${qtyN(K.id, s.esp)}</b>`);
+    l.push(s.tf > 0 ? `Meta semanal de esta fase: <b class="num">${qtyN(K.id, s.tf)}</b>` : `Ritmo lineal necesario: <b class="num">${pace(K.id, s.req)}</b> por semana`);
+    l.push(`Ritmo real (últimas 4 semanas): <b class="num">${pace(K.id, s.real)}</b> por semana`);
+    if(!s.proy) l.push('Aún sin registros recientes para proyectar la llegada');
+    else if(s.proy > '2099-12-31') l.push('A este ritmo no llegas en este siglo');
+    else l.push(`A este ritmo llegas el <b>${fdate(s.proy)}</b>${s.proy > s.g.hasta ? ', después del plazo' : ''}`);
+  }
+  return `<section class="panel">
+    <div class="panel-cab"><h2>${esc(K.nombre)}</h2><span class="chip ${s.c}">${esc(s.t)}</span></div>
+    <div class="meta-num num"><b>${qtyN(K.id, s.cur)}</b><span> de ${qty(K.id, s.g.meta)}</span></div>
+    ${bar(s.pct, s.c)}
+    <p class="meta-plazo">Plazo: ${fdate(s.g.hasta)} (${relDays(s.g.hasta)})</p>
+    <ul class="meta-l">${l.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="item-n">${esc(s.g.nota)}</p>
+    <details class="mas"><summary>Ajustar meta</summary>
+      <div class="fila tres" style="margin-top:10px">
+        <div><label class="f" for="gm_${K.id}">Meta</label><input class="in num" id="gm_${K.id}" type="number" min="1" step="any" value="${s.g.meta}"></div>
+        <div><label class="f" for="gh_${K.id}">Plazo</label><input class="in" id="gh_${K.id}" type="date" value="${s.g.hasta}"></div>
+        <div><label class="f" for="gb_${K.id}">Valor inicial</label><input class="in num" id="gb_${K.id}" type="number" min="0" step="any" value="${s.g.base || 0}"></div>
+      </div>
+      <p class="item-n">El valor inicial suma lo que ya tenías antes de usar este tablero.</p>
+      <div class="acciones"><button type="button" class="btn sm pri" data-act="goal-save" data-k="${K.id}">Guardar meta</button><button type="button" class="btn sm ghost" data-act="goal-reset" data-k="${K.id}">Volver a la meta sugerida</button></div>
+    </details>
+  </section>`;
+}
+function snapCard(sn){
+  const h = (S.snaps[sn.id] || []).slice().sort((a, b) => a.f.localeCompare(b.f)), last = h[h.length - 1];
+  return `<section class="panel">
+    <div class="panel-cab"><h2>${esc(sn.nombre)}</h2>${last ? `<span class="chip gris">${fdate(last.f)}</span>` : ''}</div>
+    <div class="meta-num num"><b>${last ? fmtSnap(sn, last.v) : '—'}</b><span> meta ${fmtSnap(sn, sn.meta)}</span></div>
+    ${bar(last ? last.v / sn.meta : 0)}
+    ${h.length > 1 ? spark(h.map(x => +x.v)) : ''}
+    <p class="item-n">${esc(sn.nota)}</p>
+    <div class="fila par" style="margin-top:10px">
+      <div><label class="f" for="sv_${sn.id}">Nuevo valor${sn.u === '%' ? ' (%)' : ''}</label><input class="in num" id="sv_${sn.id}" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div><label class="f" for="sf_${sn.id}">Fecha de la medición</label><input class="in" id="sf_${sn.id}" type="date" value="${todayISO()}"></div>
+    </div>
+    <div class="acciones"><button type="button" class="btn sm pri" data-act="snap-add" data-id="${sn.id}">Registrar medición</button></div>
+    ${h.length ? `<details class="mas"><summary>Historial (${h.length})</summary><ul class="lista">${h.slice().reverse().map(x => `<li class="item"><div class="item-body num">${fdate(x.f)}: <b>${fmtSnap(sn, x.v)}</b></div><div class="item-acc">${delBtn('snap-del', {s:sn.id, id:x.id}, 'Eliminar la medición del ' + fdate(x.f))}</div></li>`).join('')}</ul></details>` : ''}
+  </section>`;
+}
+
+function renderRuta(){
+  const hoy = todayISO(), tasks = allTasks(), actual = phaseFor(hoy).id;
+  const pasa = t => rutaFiltro === 'pendientes' ? !isDone(t.id) : rutaFiltro === 'criticas' ? t.crit : rutaFiltro === 'vencidas' ? (!isDone(t.id) && t.f < hoy) : true;
+  const hechos = tasks.filter(t => isDone(t.id)).length;
+  const F = [['pendientes','Pendientes'],['criticas','Críticos'],['vencidas','Vencidos'],['todas','Todos']];
+  return `
+  <h1 class="view-title">Hitos</h1>
+  <p class="view-lead">${hechos} de ${tasks.length} hitos cumplidos. Las fechas de 2029 a 2031 aplican la regla general vigente; contrástalas con el cronograma que apruebe el JNE.</p>
+  <div class="filtros" role="group" aria-label="Filtrar hitos">${F.map(([id, l]) => `<button type="button" class="filtro" data-act="filtro" data-f="${id}" aria-pressed="${rutaFiltro === id}">${l}</button>`).join('')}</div>
+  <ol class="fases">${PHASES.map(p => {
+    const pt = tasks.filter(t => t.fase === p.id).sort((a, b) => a.f.localeCompare(b.f)), vis = pt.filter(pasa), d = pt.filter(t => isDone(t.id)).length;
+    return `<li class="fase panel ${p.id === actual ? 'actual' : ''}">
+      <div class="fase-cab"><span class="fase-num"></span>${p.id === actual ? '<span class="chip oro">Fase actual</span>' : ''}</div>
+      <h2>${esc(p.nombre)}</h2>
+      <p class="desc">Del ${fdate(p.ini)} al ${fdate(p.fin)}. ${esc(p.foco)}</p>
+      <div class="dato"><span>Cumplidos</span><b class="num">${d} de ${pt.length}</b></div>
+      ${bar(pt.length ? d / pt.length : 0, 'verde')}
+      <ul class="lista" style="margin-top:6px">${vis.map(taskItem).join('') || '<li class="vacio">Nada en este filtro.</li>'}</ul>
+    </li>`;
+  }).join('')}</ol>
+  <section class="panel" style="margin-top:14px">
+    <h2>Añadir un hito propio</h2>
+    <div class="fila" style="margin-top:10px">
+      <div><label class="f" for="nt_t">Hito</label><input class="in" id="nt_t" placeholder="Ejemplo: reunión con la junta vecinal de Mangomarca"></div>
+      <div class="fila tres">
+        <div><label class="f" for="nt_f">Fecha límite</label><input class="in" id="nt_f" type="date" value="${hoy}"></div>
+        <div><label class="f" for="nt_p">Fase</label><select class="in" id="nt_p">${PHASES.map((p, i) => `<option value="${p.id}" ${p.id === actual ? 'selected' : ''}>Fase ${i}: ${esc(p.nombre)}</option>`).join('')}</select></div>
+        <div class="check"><label><input type="checkbox" id="nt_c"> Es crítico</label></div>
+      </div>
+    </div>
+    <div class="acciones"><button type="button" class="btn pri" data-act="task-add">Añadir hito</button></div>
+  </section>`;
+}
+
+function renderFoda(){
+  const Q = [['F','Fortalezas','Internas y a tu favor','pos'],['D','Debilidades','Internas y en contra','neg'],['O','Oportunidades','Del entorno y a favor','pos'],['A','Amenazas','Del entorno y en contra','neg']];
+  const E = [['FO','Fortalezas para aprovechar oportunidades'],['FA','Fortalezas para frenar amenazas'],['DO','Oportunidades para corregir debilidades'],['DA','Reducir debilidades y amenazas a la vez']];
+  return `
+  <h1 class="view-title">FODA y ruta</h1>
+  <p class="view-lead">Análisis inicial de José Manuel Guzmán Valverde con datos a septiembre de 2026. Edita, añade o elimina puntos: todo se guarda.</p>
+  <div class="foda">${Q.map(q => quad(q[0], q[1], q[2], q[3], false)).join('')}</div>
+  <h2 class="sec-title">Estrategias cruzadas</h2>
+  <div class="foda">${E.map(q => quad(q[0], q[1], '', 'pos', true)).join('')}</div>
+  <h2 class="sec-title" id="decision">Decisión de ruta</h2>
+  <section class="panel aviso" style="margin-top:14px">
+    <h2>Alcalde y diputado no se eligen en la misma elección</h2>
+    <p>La alcaldía de SJL se elige en las Elecciones Regionales y Municipales; la diputación, en las Elecciones Generales. El calendario las encadena así:</p>
+    <ol class="linea-t">
+      <li><b>6 de octubre de 2030.</b> Elecciones Regionales y Municipales: se elige al alcalde de SJL.</li>
+      <li><b>≈ 1 y 8 de diciembre de 2030.</b> Primarias de las Elecciones Generales (estimado).</li>
+      <li><b>≈ 24 de diciembre de 2030.</b> Cierre de inscripción de listas para las Generales.</li>
+      <li><b>1 de enero de 2031.</b> El alcalde electo asume el cargo.</li>
+      <li><b>13 de abril de 2031.</b> Elecciones Generales: diputados por Lima Metropolitana.</li>
+    </ol>
+    <p>La secuencia viable es postular a SJL en 2030 y, solo si no ganas, ir por la diputación en 2031. Ganar SJL y postular en abril sería jurídicamente discutible (a los alcaldes se les exige renunciar 6 meses antes, art. 194 de la Constitución) y políticamente insostenible.</p>
+  </section>
+  <div class="rutas">${ROUTES.map(routeCard).join('')}</div>
+  <section class="panel">
+    <h2>Recomendación</h2>
+    <p class="desc" style="color:var(--marfil);font-size:16px">Empieza por la ruta A con un punto de decisión fijo: si al 20 de diciembre de 2028 no vas al 75 % de firmas, afiliados y comités, pasa a la ruta C antes del 9 de enero de 2029, cuando vence el año de afiliación exigido para candidatear en la ERM 2030. La ruta B solo tiene sentido si el JNE confirma por escrito que inscribirte entre enero y abril de 2030 no te obliga a competir en la ERM.</p>
+  </section>`;
+}
+function quad(L, nombre, sub, tono, est){
+  const items = S.foda[L] || [];
+  return `<section class="panel cuad ${tono} ${est ? 'est' : ''}">
+    <div class="cuad-cab"><span class="cuad-letra" aria-hidden="true">${L}</span><div><h2>${esc(nombre)}</h2>${sub ? `<p class="desc" style="margin:2px 0 0">${esc(sub)}</p>` : ''}</div></div>
+    <ul class="lista">${items.map(it => fodaItem(L, it)).join('') || '<li class="vacio">Sin puntos.</li>'}</ul>
+    <div class="acciones"><button type="button" class="btn sm" data-act="foda-add" data-l="${L}">Añadir punto</button></div>
+  </section>`;
+}
+function fodaItem(L, it){
+  if(fodaEdit && fodaEdit.l === L && fodaEdit.id === it.id){
+    return `<li class="item edit"><div class="fila">
+      <div><label class="f" for="fe_t">Punto</label><input class="in" id="fe_t" value="${esc(it.t)}"></div>
+      <div><label class="f" for="fe_d">Detalle</label><textarea class="in" id="fe_d" rows="3">${esc(it.d)}</textarea></div>
+    </div><div class="acciones"><button type="button" class="btn sm pri" data-act="foda-save" data-l="${L}" data-id="${esc(it.id)}">Guardar</button><button type="button" class="btn sm ghost" data-act="foda-cancel">Cancelar</button></div></li>`;
+  }
+  return `<li class="item"><div class="item-body"><div class="item-t">${esc(it.t)}</div>${it.d ? `<p class="item-n">${esc(it.d)}</p>` : ''}</div>
+    <div class="item-acc"><button type="button" class="icon-btn" data-act="foda-edit" data-l="${L}" data-id="${esc(it.id)}" aria-label="Editar: ${esc(it.t)}">${ICON_EDIT}</button>${delBtn('foda-del', {l:L, id:it.id}, 'Eliminar: ' + it.t)}</div></li>`;
+}
+function routeCard(r){
+  const on = S.settings.ruta === r.id;
+  return `<section class="ruta ${on ? 'elegida' : ''}">
+    <div class="ruta-cab"><span class="ruta-letra" aria-hidden="true">${r.id}</span><h3><span class="sr">Ruta ${r.id}: </span>${esc(r.nombre)}</h3></div>
+    <p>${esc(r.resumen)}</p>
+    <h4>A favor</h4><ul class="pc">${r.pros.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>En contra</h4><ul class="pc">${r.contras.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <button type="button" class="btn ${on ? '' : 'pri'}" data-act="ruta" data-r="${r.id}" aria-pressed="${on}">${on ? 'Ruta elegida (quitar)' : 'Elegir la ruta ' + r.id}</button>
+  </section>`;
+}
+
+function renderReq(){
+  const all = REQS.flatMap(g => g.items), ok = all.filter(i => S.req[i.id]).length;
+  return `
+  <h1 class="view-title">Requisitos</h1>
+  <p class="view-lead">${ok} de ${all.length} requisitos listos. Normas revisadas a septiembre de 2026: Ley 28094 con las modificaciones de las Leyes 31981, 32058 y 32245, Ley Orgánica de Elecciones, Ley 26864 y Resolución 0051-2024-JNE.</p>
+  <div class="grid dos">${REQS.map(g => {
+    const d = g.items.filter(i => S.req[i.id]).length;
+    return `<section class="panel">
+      <div class="panel-cab"><h2>${esc(g.g)}</h2><span class="chip ${d === g.items.length ? 'verde' : 'gris'}">${d} de ${g.items.length}</span></div>
+      ${g.desc ? `<p class="desc">${esc(g.desc)}</p>` : ''}
+      <ul class="lista">${g.items.map(i => `<li class="item ${S.req[i.id] ? 'hecho' : ''}">${aspa({checked:!!S.req[i.id], act:'req-toggle', data:{id:i.id}, key:'req:' + i.id, label:'Requisito listo: ' + i.t})}<div class="item-body"><div class="item-t">${esc(i.t)}</div>${i.ref ? `<div class="item-m">${esc(i.ref)}</div>` : ''}</div></li>`).join('')}</ul>
+    </section>`;
+  }).join('')}</div>`;
+}
+
+function renderBitacora(){
+  let L = S.logs.slice().sort((a, b) => b.f.localeCompare(a.f) || (b.c || 0) - (a.c || 0));
+  if(logFilter.k) L = L.filter(l => l.k === logFilter.k);
+  if(logFilter.q){ const q = norm(logFilter.q); L = L.filter(l => norm(l.t).includes(q)); }
+  const total = L.length, groups = [];
+  let cur = null;
+  for(const l of L.slice(0, logLimit)){
+    const d = parseISO(l.f), k = isoWeekKey(d);
+    if(!cur || cur.k !== k){ cur = {k, mon: mondayOf(d), items: []}; groups.push(cur); }
+    cur.items.push(l);
+  }
+  const vacio = S.logs.length ? 'Nada coincide con el filtro.' : 'Tu bitácora está vacía. Registra tu primera actividad: una reunión, una publicación o una jornada en SJL.';
+  return `
+  <h1 class="view-title">Bitácora</h1>
+  <p class="view-lead">Cada actividad que registras alimenta los indicadores de la semana y las metas acumuladas.</p>
+  <div class="acciones"><button type="button" class="btn pri" data-act="log-new">Registrar actividad</button></div>
+  <div class="fila dos" style="margin-top:14px">
+    <div><label class="f" for="bf_k">Indicador</label><select class="in" id="bf_k"><option value="">Todos</option>${KPIS.map(k => `<option value="${k.id}" ${logFilter.k === k.id ? 'selected' : ''}>${esc(k.nombre)}</option>`).join('')}<option value="otro" ${logFilter.k === 'otro' ? 'selected' : ''}>Otra actividad</option></select></div>
+    <div><label class="f" for="bf_q">Buscar en las notas</label><input class="in" id="bf_q" type="search" value="${esc(logFilter.q)}" placeholder="Ejemplo: Bayóvar"></div>
+  </div>
+  <p class="desc" style="margin-top:12px">${fmt(total)} ${total === 1 ? 'registro' : 'registros'}${logFilter.k || logFilter.q ? ' con este filtro' : ''}.</p>
+  ${groups.length ? groups.map(g => `<section class="panel" style="margin-top:12px"><h2>Semana ${weekNum(g.mon)}</h2><p class="desc">${rangeLabel(g.mon)}</p><ul class="lista">${g.items.map(logItem).join('')}</ul></section>`).join('') : `<section class="panel"><p class="vacio">${vacio}</p></section>`}
+  ${total > logLimit ? `<div class="acciones"><button type="button" class="btn" data-act="log-mas">Mostrar ${Math.min(60, total - logLimit)} más</button></div>` : ''}`;
+}
+function logItem(l){
+  const K = KPI[l.k];
+  return `<li class="item"><div class="item-body">
+    <div class="item-t">${K ? esc(K.nombre) : 'Otra actividad'}${K ? ': <span class="num">' + qty(l.k, l.n) + '</span>' : ''}</div>
+    <div class="item-m"><span class="num">${fdate(l.f)}</span></div>
+    ${l.t ? `<p class="item-n">${esc(l.t)}</p>` : ''}
+  </div><div class="item-acc"><button type="button" class="icon-btn" data-act="log-edit" data-id="${esc(l.id)}" aria-label="Editar registro">${ICON_EDIT}</button>${delBtn('log-del', {id:l.id}, 'Eliminar registro')}</div></li>`;
+}
+
+function renderAjustes(){
+  const s = S.settings, tp = tgPhase || phaseFor(todayISO()).id, tg = targetsFor(tp);
+  return `
+  <h1 class="view-title">Ajustes</h1>
+  <div class="grid dos">
+    ${cuentaPanel()}
+    <section class="panel">
+      <h2>Proyecto</h2>
+      <div class="fila" style="margin-top:12px">
+        <div><label class="f" for="s_partido">Nombre del partido</label><input class="in" id="s_partido" value="${esc(s.partido)}" placeholder="⚠ REEMPLAZAR con el nombre elegido"></div>
+        <div class="fila dos">
+          <div><label class="f" for="s_eg">Elecciones Generales</label><input class="in" id="s_eg" type="date" data-set="egDate" value="${esc(s.egDate)}"></div>
+          <div><label class="f" for="s_erm">Regionales y Municipales</label><input class="in" id="s_erm" type="date" data-set="ermDate" value="${esc(s.ermDate)}"></div>
+        </div>
+        <div><label class="f" for="s_ini">Inicio del plan</label><input class="in" id="s_ini" type="date" data-set="planStart" value="${esc(s.planStart)}"></div>
+      </div>
+      <p class="item-n">Por defecto: segundo domingo de abril para las Generales y primer domingo de octubre para las Regionales y Municipales. El cronómetro apunta a la apertura de mesas, a las 7:00 de Lima. Ajusta las fechas cuando se publique cada convocatoria.</p>
+    </section>
+    <section class="panel">
+      <h2>Metas semanales por fase</h2>
+      <div style="margin-top:12px"><label class="f" for="tg_p">Fase</label><select class="in" id="tg_p">${PHASES.map((p, i) => `<option value="${p.id}" ${p.id === tp ? 'selected' : ''}>Fase ${i}: ${esc(p.nombre)}</option>`).join('')}</select></div>
+      <div class="tg-grid">${KPIS.map(k => `<div><label class="f" for="tg_${k.id}">${esc(k.nombre)}${k.dinero ? ' (S/)' : ''}</label><input class="in num" id="tg_${k.id}" type="number" min="0" step="any" data-tg="${k.id}" value="${+tg[k.id] || 0}"></div>`).join('')}</div>
+      <p class="item-n">Con 0, el indicador sale del índice de esa fase. Las metas de fondos son referenciales: ⚠ REEMPLAZAR con tu presupuesto.</p>
+      <div class="acciones"><button type="button" class="btn sm ghost" data-act="tg-reset" data-p="${tp}">Restablecer esta fase</button></div>
+    </section>
+    <section class="panel">
+      <h2>Respaldo manual ${Cloud.user ? '(opcional)' : ''}</h2>
+      <p class="desc">${Store.modo === 'claude' ? 'Tus datos se guardan en este artifact. Descarga un respaldo cada mes.' : Store.modo === 'navegador' ? 'Tus datos se guardan solo en este navegador y este dispositivo. Si cambias de equipo o borras los datos del navegador, se pierden: descarga un respaldo cada semana e impórtalo en el otro dispositivo.' : 'Este navegador no permite guardar datos: descarga un respaldo antes de cerrar.'}${S.settings.ultimoRespaldo ? ' Último respaldo: ' + fdate(S.settings.ultimoRespaldo) + '.' : ''}</p>
+      <div class="acciones"><button type="button" class="btn" data-act="exp-dl">Descargar respaldo</button><button type="button" class="btn" data-act="exp-copy">Copiar respaldo</button></div>
+      <div style="margin-top:14px"><label class="f" for="imp">Importar un respaldo (pega el JSON)</label><textarea class="in" id="imp" rows="4" placeholder='{"app":"ruta2031", ...}'></textarea></div>
+      <div class="acciones"><button type="button" class="btn" data-act="imp" data-id="imp">Importar y reemplazar</button></div>
+    </section>
+    <section class="panel">
+      <h2>Restablecer</h2>
+      <p class="desc">Borra registros, hitos marcados, metas, objetivos y cambios del FODA. No se puede deshacer.</p>
+      <button type="button" class="btn peligro" data-act="reset-all" data-id="all">Borrar todo</button>
+      <p class="item-n">Ruta 2031, BUILD ${BUILD}. Estado del guardado: <span id="guardado2">${SAVE_TXT[saveStatus][0]}</span>.</p>
+    </section>
+  </div>`;
+}
+
+
+/* ---------- Vista Poder ---------- */
+let pMon = mondayOf(new Date()), pFiltro = {modo:'', estado:''};
+function poderRef(){ return S.poder || (S.poder = {sem:{}, ley:{}}); }
+function leyAuto(mon){
+  const n = Math.floor(daysBetween(mondayOf(parseISO(S.settings.planStart)), mon) / 7);
+  return ((n % 48) + 48) % 48 + 1;
+}
+function semPoder(mon){
+  const k = isoWeekKey(mon), s = poderRef().sem[k];
+  return Object.assign({ley: leyAuto(mon), hecho:false, cal:0, nota:''}, s || {}, {k});
+}
+function semPoderRef(mon){
+  const k = isoWeekKey(mon), P = poderRef();
+  return P.sem[k] || (P.sem[k] = {ley: leyAuto(mon), hecho:false, cal:0, nota:''});
+}
+/* Al cambiar la ley de una semana, la práctica marcada no se traslada a la nueva. */
+function setLey(s, n){ if(s.ley !== n){ s.ley = n; s.hecho = false; s.cal = 0; } }
+function leyStats(){
+  const by = {};
+  for(const s of Object.values(poderRef().sem)) if(s && s.hecho){
+    const b = by[s.ley] || (by[s.ley] = {veces:0, cal:[]});
+    b.veces++; if(+s.cal) b.cal.push(+s.cal);
+  }
+  return by;
+}
+function leyEstado(n, by){
+  if(poderRef().ley[n] && poderRef().ley[n].dom) return 'dominada';
+  return by[n] ? 'practicada' : 'pendiente';
+}
+function rachaPoder(){
+  let mon = mondayOf(new Date());
+  if(!semPoder(mon).hecho) mon = addDays(mon, -7);
+  let n = 0;
+  for(let i = 0; i < 300 && semPoder(mon).hecho; i++){ n++; mon = addDays(mon, -7); }
+  return n;
+}
+function modoChip(m){ const x = MODO[m]; return `<span class="chip ${x[1]}">${x[0]}</span>`; }
+function leyCard(mon, compacto){
+  const s = semPoder(mon), L = LEYES[s.ley - 1];
+  const def = L.modo === 'defensa';
+  return `
+    <div class="ley-cab"><span class="ley-num num" aria-hidden="true">${L.n}</span><div><p class="fase-tag">Ley ${L.n} de 48</p><h2 class="ley-t">${esc(L.t)}</h2></div></div>
+    <div class="item-m" style="margin:6px 0 10px">${modoChip(L.modo)}<span>${def ? 'Para reconocerla cuando la usan contigo' : L.modo === 'adaptar' ? 'Versión ética para un candidato' : 'Aplícala tal cual'}</span></div>
+    <p class="ley-p"><b>La idea.</b> ${esc(L.idea)}</p>
+    <p class="ley-p"><b>En tu campaña.</b> ${esc(L.campo)}</p>
+    <div class="ley-reto"><b>${def ? 'Ejercicio de la semana' : 'Práctica de la semana'}</b><p>${esc(L.practica)}</p></div>
+    ${compacto ? `<div class="item ${s.hecho ? 'hecho' : ''}" style="border:0;padding-bottom:0">${aspa({checked:s.hecho, act:'ley-hecho', data:{mon:toISO(mon)}, key:'ley:' + s.k, label:'Ley de la semana practicada'})}<div class="item-body"><div class="item-t">${s.hecho ? 'Practicada esta semana' : 'Márcala cuando la hayas practicado'}</div></div></div>` : ''}`;
+}
+function renderPoder(){
+  const mon = pMon, s = semPoder(mon), by = leyStats(), actMon = mondayOf(new Date()), esActual = toISO(mon) === toISO(actMon);
+  const est = LEYES.map(L => leyEstado(L.n, by));
+  const pract = est.filter(e => e !== 'pendiente').length, dom = est.filter(e => e === 'dominada').length;
+  const cals = Object.values(poderRef().sem).filter(x => x && x.hecho && +x.cal).map(x => +x.cal);
+  const prom = cals.length ? cals.reduce((a, b) => a + b, 0) / cals.length : null;
+  const racha = rachaPoder();
+  const lista = LEYES.filter((L, i) => (!pFiltro.modo || L.modo === pFiltro.modo) && (!pFiltro.estado || est[i] === pFiltro.estado));
+  const FM = [['','Todas'],['aplicar','Aplicar'],['adaptar','Adaptar'],['defensa','Defensa']];
+  const FE = [['','Cualquier estado'],['pendiente','Pendientes'],['practicada','Practicadas'],['dominada','Dominadas']];
+  return `
+  <h1 class="view-title">Poder</h1>
+  <p class="view-lead">Un principio por semana de <i>Las 48 leyes del poder</i> de Robert Greene, resumido con mis palabras y llevado a tu campaña. Varias leyes del libro, aplicadas tal cual, destruyen la confianza que necesita un candidato: esas están en versión ética (Adaptar) o solo para reconocerlas cuando las usan contigo (Defensa).</p>
+  <div class="semnav">
+    <button type="button" class="btn sm" data-act="p-prev">‹ Anterior</button>
+    <button type="button" class="btn sm" data-act="p-hoy" ${esActual ? 'disabled' : ''}>Esta semana</button>
+    <button type="button" class="btn sm" data-act="p-next">Siguiente ›</button>
+  </div>
+  <div class="grid dos" style="align-items:start">
+    <section class="panel ley">
+      <p class="desc" style="margin-top:0">Semana ${weekNum(mon)}. ${rangeLabel(mon)}${esActual ? ', semana en curso' : ''}.</p>
+      ${leyCard(mon, false)}
+      <div class="item ${s.hecho ? 'hecho' : ''}" style="margin-top:6px">${aspa({checked:s.hecho, act:'ley-hecho', data:{mon:toISO(mon)}, key:'ley:' + s.k, label:'Ley de la semana practicada'})}<div class="item-body"><div class="item-t">${s.hecho ? 'Practicada' : 'Márcala cuando la hayas practicado'}</div></div></div>
+      <p class="f" id="calLbl" style="margin-top:10px">¿Qué tan bien la aplicaste?</p>
+      <div class="cal" role="radiogroup" aria-labelledby="calLbl">${[1,2,3,4,5].map(v => `<button type="button" class="cal-b" role="radio" aria-checked="${+s.cal === v}" data-act="ley-cal" data-v="${v}" data-mon="${toISO(mon)}" aria-label="${v} de 5">${v}</button>`).join('')}</div>
+      <div style="margin-top:12px"><label class="f" for="leyNota">Qué hiciste, con quién y qué resultó</label><textarea class="in" id="leyNota" data-mon="${toISO(mon)}" placeholder="Ejemplo: expliqué el presupuesto participativo a la junta de Mariscal Cáceres sin tecnicismos; pidieron una segunda reunión.">${esc(s.nota || '')}</textarea></div>
+      <div style="margin-top:12px"><label class="f" for="leySel">Cambiar la ley de esta semana</label><select class="in" id="leySel" data-mon="${toISO(mon)}">${LEYES.map(L => `<option value="${L.n}" ${L.n === s.ley ? 'selected' : ''}>${L.n}. ${esc(L.t)}</option>`).join('')}</select></div>
+      <div class="acciones"><button type="button" class="btn sm ghost" data-act="ley-sig" data-mon="${toISO(mon)}">Siguiente ley pendiente</button></div>
+    </section>
+    <section class="panel">
+      <h2>Tu avance</h2>
+      <div class="dato"><span>Leyes practicadas al menos una vez</span><b class="num">${pract} de 48</b></div>
+      ${bar(pract / 48, 'verde')}
+      <div class="dato"><span>Leyes dominadas</span><b class="num">${dom} de 48</b></div>
+      ${bar(dom / 48)}
+      <div class="dato"><span>Autoevaluación promedio</span><b class="num">${prom === null ? '—' : nf1.format(prom) + ' de 5'}</b></div>
+      <div class="dato"><span>Semanas seguidas practicando</span><b class="num">${racha}</b></div>
+      <p class="item-n">Marca una ley como dominada en la biblioteca cuando ya la apliques sin pensarlo. Con una ley por semana completas el ciclo en 48 semanas; hasta abril de 2031 alcanzan para unas cuatro vueltas.</p>
+    </section>
+  </div>
+  <h2 class="sec-title">Biblioteca de las 48</h2>
+  <div class="fila par" style="margin-top:12px">
+    <div><label class="f" for="pf_m">Modo</label><select class="in" id="pf_m">${FM.map(([v, l]) => `<option value="${v}" ${pFiltro.modo === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div><label class="f" for="pf_e">Estado</label><select class="in" id="pf_e">${FE.map(([v, l]) => `<option value="${v}" ${pFiltro.estado === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  </div>
+  <section class="panel" style="margin-top:12px">
+    <ul class="lista">${lista.map(L => {
+      const e = leyEstado(L.n, by), b = by[L.n], avg = b && b.cal.length ? b.cal.reduce((x, y) => x + y, 0) / b.cal.length : null;
+      return `<li class="item ${e === 'dominada' ? 'hecho' : ''}">
+        ${aspa({checked:e === 'dominada', act:'ley-dom', data:{n:L.n}, key:'dom:' + L.n, label:'Ley ' + L.n + ' dominada'})}
+        <div class="item-body">
+          <div class="item-t"><span class="num">${L.n}.</span> ${esc(L.t)}</div>
+          <div class="item-m">${modoChip(L.modo)}<span>${b ? 'practicada ' + b.veces + (b.veces === 1 ? ' vez' : ' veces') + (avg ? ', ' + nf1.format(avg) + ' de 5' : '') : 'sin practicar'}</span>${L.n === s.ley ? '<span class="chip oro">Esta semana</span>' : ''}</div>
+          <details class="mas"><summary>Ver</summary><p class="item-n"><b>La idea.</b> ${esc(L.idea)}</p><p class="item-n"><b>En tu campaña.</b> ${esc(L.campo)}</p><p class="item-n"><b>Práctica.</b> ${esc(L.practica)}</p>
+          ${L.n !== s.ley ? `<div class="acciones"><button type="button" class="btn sm" data-act="ley-usar" data-n="${L.n}" data-mon="${toISO(mon)}">Practicarla en la semana ${weekNum(mon)}</button></div>` : ''}</details>
+        </div></li>`;
+    }).join('') || '<li class="vacio">Nada en este filtro.</li>'}</ul>
+  </section>`;
+}
+
+/* ---------- Navegación ---------- */
+const RENDER = {mando:renderMando, semana:renderSemana, metas:renderMetas, ruta:renderRuta, foda:renderFoda, poder:renderPoder, requisitos:renderReq, bitacora:renderBitacora, ajustes:renderAjustes};
+function render(){ $('#app').innerHTML = RENDER[view](); justToggled = null; }
+function setView(v, hash){
+  if(!RENDER[v]) v = 'mando';
+  view = v; fodaEdit = null;
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.v === v;
+    b.setAttribute('aria-current', on ? 'page' : 'false');
+    if(on && b.scrollIntoView) b.scrollIntoView({block:'nearest', inline:'nearest'});
+  });
+  $('#hero').hidden = v !== 'mando';
+  buildNav(); closeMas();
+  render();
+  if(v === 'mando') meshOn(); else meshOff();
+  if(hash){ const el = document.getElementById(hash); if(el){ el.scrollIntoView({block:'start'}); return; } }
+  window.scrollTo(0, 0);
+}
+const BN = [['mando','Mando','M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['semana','Semana','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],['metas','Metas','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'],['poder','Poder','M13 3L5 14h6l-1 7 8-11h-6z']];
+const MAS = VIEWS.filter(v => !BN.some(b => b[0] === v[0]));
+function buildNav(){
+  $('#bnav').innerHTML = BN.map(([id, l, d]) => `<button type="button" data-act="tab" data-v="${id}" aria-current="${id === view ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('')
+    + `<button type="button" data-act="mas" id="masBtn" aria-haspopup="menu" aria-expanded="false" aria-current="${MAS.some(m => m[0] === view) ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Más</button>`;
+  $('#mas').innerHTML = MAS.map(([id, l]) => `<button type="button" role="menuitem" data-act="tab" data-v="${id}" aria-current="${id === view ? 'page' : 'false'}">${l}</button>`).join('');
+}
+function closeMas(){ const m = $('#mas'); if(!m.hidden){ m.hidden = true; const b = $('#masBtn'); if(b) b.setAttribute('aria-expanded', 'false'); } }
+function buildTabs(){
+  buildNav();
+  $('#tabs').innerHTML = VIEWS.map(([id, l]) => `<button type="button" class="tab" data-act="tab" data-v="${id}" aria-current="${id === view ? 'page' : 'false'}">${l}</button>`).join('');
+}
+
+/* Borrados en dos toques: el primero arma, el segundo confirma */
+let armed = {key:null, t:0};
+function armButton(btn){
+  const d = btn.dataset, key = [d.act, d.id || '', d.l || '', d.s || '', d.wk || ''].join('|');
+  if(armed.key === key && Date.now() - armed.t < 4000){ armed = {key:null, t:0}; return true; }
+  armed = {key, t:Date.now()};
+  const prev = {html:btn.innerHTML, cls:btn.className, label:btn.getAttribute('aria-label')};
+  btn.innerHTML = 'Confirmar';
+  btn.className = 'btn sm peligro';
+  btn.setAttribute('aria-label', 'Confirmar: ' + (prev.label || btn.textContent));
+  setTimeout(() => {
+    if(btn.isConnected && armed.key === key){
+      btn.innerHTML = prev.html; btn.className = prev.cls;
+      if(prev.label) btn.setAttribute('aria-label', prev.label); else btn.removeAttribute('aria-label');
+      armed = {key:null, t:0};
+    }
+  }, 4000);
+  return false;
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', e => {
+  if(!e.target.closest('#mas, #masBtn')) closeMas();
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const d = b.dataset;
+  switch(d.act){
+    case 'tab': setView(d.v); break;
+    case 'q-clr': { const n = $('#d_n'); n.value = ''; n.focus(); break; }
+    case 'toast-undo': { const f = toastUndo; toastUndo = null; $('#toast').classList.remove('ver'); if(f) f(); break; }
+    case 'mas': { const m = $('#mas'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); break; }
+    case 'chip': if(Cloud.on && !Cloud.user && Cloud.auth) cloudSignIn(); else setView('ajustes'); break;
+    case 'cloud-in': cloudSignIn(); break;
+    case 'cloud-out': cloudSignOut(); break;
+    case 'cloud-now': cloudPush(true).then(() => { setSaveStatus('ok'); toast('Todo enviado a la nube'); }).catch(() => { setSaveStatus('err'); toast('No se pudo enviar'); }); break;
+    case 'hide-start': S.settings.hideStart = true; persist(); render(); break;
+    case 'q-add': { const n = $('#d_n'); n.value = (parseFloat(n.value) || 0) + (+d.v); n.focus(); break; }
+    case 'go': setView(d.v, d.h); break;
+    case 'go-filtro': rutaFiltro = d.f; setView('ruta'); break;
+    case 'obj-toggle': {
+      const o = weekRef(d.wk).obj.find(x => x.id === d.id);
+      if(o){ o.d = !o.d; justToggled = o.d ? 'obj:' + o.id : null; persist(); render(); }
+      break;
+    }
+    case 'obj-add': {
+      const w = weekRef(d.wk);
+      if(w.obj.length >= 6){ toast('Máximo seis objetivos por semana'); break; }
+      const id = uid(); w.obj.push({id, t:'', d:false}); persist(); render();
+      focusEl('.obj-in[data-id="' + id + '"]');
+      break;
+    }
+    case 'obj-del': { if(!armButton(b)) break; const w = weekRef(d.wk); w.obj = w.obj.filter(x => x.id !== d.id); persist(); render(); break; }
+    case 'obj-sug': {
+      const w = weekRef(d.wk), ph = phaseFor(toISO(viewMon)), ya = new Set(w.obj.map(o => (o.t || '').trim()));
+      let n = 0;
+      for(const s of SUGERIDOS[ph.id]){ if(w.obj.length >= 6) break; if(!ya.has(s)){ w.obj.push({id:uid(), t:s, d:false}); n++; } }
+      persist(); render();
+      toast(n ? (n === 1 ? '1 objetivo añadido' : n + ' objetivos añadidos') : 'Ya tienes los objetivos sugeridos');
+      break;
+    }
+    case 'wk-prev': viewMon = addDays(viewMon, -7); render(); break;
+    case 'wk-next': viewMon = addDays(viewMon, 7); render(); break;
+    case 'wk-hoy': viewMon = mondayOf(new Date()); render(); break;
+    case 'log-new': openLog(null, d.k || '', d.mon || ''); break;
+    case 'log-edit': openLog(d.id); break;
+    case 'log-del': { if(!armButton(b)) break; const old = S.logs.find(l => l.id === d.id); S.logs = S.logs.filter(l => l.id !== d.id); persist(); render(); toast('Registro eliminado', old ? () => { S.logs.push(old); persist(); render(); toast('Registro restaurado'); } : null); break; }
+    case 'log-mas': logLimit += 60; render(); break;
+    case 'task-toggle': {
+      if(S.done[d.id]){ delete S.done[d.id]; }
+      else { S.done[d.id] = todayISO(); justToggled = 'task:' + d.id; toast('Hito marcado como cumplido'); }
+      persist(); render();
+      break;
+    }
+    case 'task-del': { if(!armButton(b)) break; S.custom = S.custom.filter(t => t.id !== d.id); delete S.done[d.id]; persist(); render(); toast('Hito eliminado'); break; }
+    case 'task-add': addTask(); break;
+    case 'filtro': rutaFiltro = d.f; render(); break;
+    case 'foda-add': {
+      if(fodaEdit && fodaEdit.nuevo) S.foda[fodaEdit.l] = S.foda[fodaEdit.l].filter(x => x.id !== fodaEdit.id);
+      const id = uid(); S.foda[d.l].push({id, t:'', d:''}); fodaEdit = {l:d.l, id, nuevo:true}; render(); focusEl('#fe_t');
+      break;
+    }
+    case 'foda-edit': fodaEdit = {l:d.l, id:d.id}; render(); focusEl('#fe_t'); break;
+    case 'foda-save': saveFoda(d.l, d.id); break;
+    case 'foda-cancel': {
+      if(fodaEdit && fodaEdit.nuevo) S.foda[fodaEdit.l] = S.foda[fodaEdit.l].filter(x => x.id !== fodaEdit.id);
+      fodaEdit = null; render();
+      break;
+    }
+    case 'foda-del': { if(!armButton(b)) break; S.foda[d.l] = S.foda[d.l].filter(x => x.id !== d.id); persist(); render(); break; }
+    case 'ruta': {
+      S.settings.ruta = S.settings.ruta === d.r ? '' : d.r; persist(); render();
+      toast(S.settings.ruta ? 'Ruta ' + S.settings.ruta + ' elegida' : 'Ruta sin elegir');
+      break;
+    }
+    case 'req-toggle': { S.req[d.id] = !S.req[d.id]; if(S.req[d.id]) justToggled = 'req:' + d.id; persist(); render(); break; }
+    case 'snap-add': addSnap(d.id); break;
+    case 'snap-del': { if(!armButton(b)) break; S.snaps[d.s] = (S.snaps[d.s] || []).filter(x => x.id !== d.id); persist(); render(); break; }
+    case 'goal-save': saveGoal(d.k); break;
+    case 'goal-reset': delete S.goals[d.k]; persist(); render(); toast('Meta sugerida restablecida'); break;
+    case 'tg-reset': delete S.targets[d.p]; persist(); render(); toast('Metas de la fase restablecidas'); break;
+    case 'exp-dl': exportDl(); break;
+    case 'exp-copy': exportCopy(); break;
+    case 'imp': { const st = parseBackup(); if(!st) break; if(!armButton(b)) break; applyBackup(st); break; }
+    case 'reset-all': { if(!armButton(b)) break; S = mergeState(null); persist(); updateHero(); lastDays = null; tick(); render(); toast('Todo quedó en blanco'); break; }
+    case 'dlg-save': saveLog(); break;
+    case 'dlg-cancel': closeLog(); break;
+    case 'p-prev': pMon = addDays(pMon, -7); render(); break;
+    case 'p-next': pMon = addDays(pMon, 7); render(); break;
+    case 'p-hoy': pMon = mondayOf(new Date()); render(); break;
+    case 'ley-hecho': {
+      const s = semPoderRef(parseISO(d.mon)); s.hecho = !s.hecho;
+      if(s.hecho){ justToggled = 'ley:' + isoWeekKey(parseISO(d.mon)); toast('Ley ' + s.ley + ' practicada'); }
+      persist(); render(); break;
+    }
+    case 'ley-cal': { const s = semPoderRef(parseISO(d.mon)), v = +d.v; s.cal = s.cal === v ? 0 : v; persist(); render(); break; }
+    case 'ley-usar': { const s = semPoderRef(parseISO(d.mon)); setLey(s, +d.n); persist(); render(); window.scrollTo(0, 0); toast('Ley ' + d.n + ' asignada a la semana ' + weekNum(parseISO(d.mon))); break; }
+    case 'ley-sig': {
+      const s = semPoderRef(parseISO(d.mon)), by = leyStats();
+      let n = s.ley;
+      for(let i = 1; i <= 48; i++){ const c = (s.ley - 1 + i) % 48 + 1; if(leyEstado(c, by) === 'pendiente'){ n = c; break; } }
+      if(n === s.ley) toast('No quedan leyes pendientes'); else { setLey(s, n); persist(); render(); toast('Ley ' + n + ' asignada'); }
+      break;
+    }
+    case 'ley-dom': {
+      const P = poderRef(), r = P.ley[d.n] || (P.ley[d.n] = {}); r.dom = !r.dom;
+      if(r.dom){ justToggled = 'dom:' + d.n; toast('Ley ' + d.n + ' dominada'); }
+      persist(); render(); break;
+    }
+  }
+});
+
+let qTimer = null;
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.classList.contains('obj-in')){ const o = weekRef(el.dataset.wk).obj.find(x => x.id === el.dataset.id); if(o){ o.t = el.value; persist(); } return; }
+  if(el.id === 'notaSemana'){ weekRef(el.dataset.wk).nota = el.value; persist(); return; }
+  if(el.id === 'leyNota'){ semPoderRef(parseISO(el.dataset.mon)).nota = el.value; persist(); return; }
+  if(el.dataset.elect){ const v = parseFloat(el.value); S.elect[el.dataset.elect] = isFinite(v) ? v : 0; persist(); updateElect(); return; }
+  if(el.id === 's_partido'){ S.settings.partido = el.value; persist(); updateHero(); return; }
+  if(el.id === 'bf_q'){
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => {
+      logFilter.q = el.value; logLimit = 60;
+      const pos = el.selectionStart; render();
+      const n = $('#bf_q'); if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(_){} }
+    }, 250);
+    return;
+  }
+  if(el.id === 'd_k') updateUnit();
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset.set){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ S.settings[el.dataset.set] = el.value; persist(); updateHero(); lastDays = null; tick(); toast('Fecha actualizada'); }
+    else { el.value = S.settings[el.dataset.set]; toast('Fecha no válida'); }
+    return;
+  }
+  if(el.id === 'tg_p'){ tgPhase = el.value; render(); return; }
+  if(el.dataset.tg){
+    const p = tgPhase || phaseFor(todayISO()).id, v = Math.max(0, parseFloat(el.value) || 0);
+    (S.targets[p] = S.targets[p] || {})[el.dataset.tg] = v; persist(); toast('Meta semanal guardada');
+    return;
+  }
+  if(el.id === 'bf_k'){ logFilter.k = el.value; logLimit = 60; render(); return; }
+  if(el.id === 'leySel'){ setLey(semPoderRef(parseISO(el.dataset.mon)), +el.value); persist(); render(); toast('Ley ' + el.value + ' asignada'); return; }
+  if(el.id === 'pf_m'){ pFiltro.modo = el.value; render(); return; }
+  if(el.id === 'pf_e'){ pFiltro.estado = el.value; render(); return; }
+  if(el.id === 'd_k') updateUnit();
+});
+document.addEventListener('keydown', e => {
+  const v = $('#velo');
+  if(v.classList.contains('abierto')){
+    if(e.key === 'Escape'){ e.preventDefault(); closeLog(); return; }
+    if(e.key === 'Enter' && (e.target.id === 'd_n' || e.target.id === 'd_t')){ e.preventDefault(); saveLog(); return; }
+    if(e.key === 'Tab'){
+      const f = [...v.querySelectorAll('input,select,button')].filter(x => !x.disabled);
+      if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+      else if(!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+    }
+    return;
+  }
+  if(e.key === 'Enter' && e.target.id === 'nt_t'){ e.preventDefault(); addTask(); }
+  else if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('obj-in')){ e.preventDefault(); e.target.blur(); }
+});
+
+/* ---------- Acciones ---------- */
+function focusEl(sel){ setTimeout(() => { const el = $(sel); if(el) el.focus(); }, 0); }
+let toastT = null;
+let toastUndo = null;
+function toast(msg, undo){
+  const t = $('#toast'); toastUndo = undo || null;
+  t.textContent = msg;
+  if(undo){ const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Deshacer'; b.dataset.act = 'toast-undo'; t.appendChild(b); }
+  t.classList.toggle('act', !!undo); t.classList.add('ver'); clearTimeout(toastT);
+  toastT = setTimeout(() => { t.classList.remove('ver'); toastUndo = null; }, undo ? 6000 : 2400);
+}
+function addTask(){
+  const t = $('#nt_t').value.trim(), f = $('#nt_f').value, p = $('#nt_p').value, c = $('#nt_c').checked;
+  if(!t){ toast('Escribe el hito'); $('#nt_t').focus(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){ toast('Elige una fecha límite'); return; }
+  S.custom.push({id:'C' + uid(), fase:p, t, f, crit:c}); persist(); render(); toast('Hito añadido');
+}
+function saveFoda(L, id){
+  const it = S.foda[L].find(x => x.id === id), t = $('#fe_t').value.trim(), dd = $('#fe_d').value.trim();
+  if(!t) S.foda[L] = S.foda[L].filter(x => x.id !== id);
+  else if(it){ it.t = t; it.d = dd; }
+  fodaEdit = null; persist(); render();
+}
+function addSnap(id){
+  const v = parseFloat($('#sv_' + id).value), f = $('#sf_' + id).value;
+  if(!isFinite(v) || v < 0){ toast('Escribe un valor válido'); $('#sv_' + id).focus(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){ toast('Elige la fecha de la medición'); return; }
+  (S.snaps[id] = S.snaps[id] || []).push({id:uid(), f, v}); persist(); render(); toast('Medición registrada');
+}
+function saveGoal(k){
+  const m = parseFloat($('#gm_' + k).value), h = $('#gh_' + k).value, b = parseFloat($('#gb_' + k).value) || 0;
+  if(!(m > 0)){ toast('La meta debe ser mayor que cero'); return; }
+  S.goals[k] = {meta:m, hasta: /^\d{4}-\d{2}-\d{2}$/.test(h) ? h : '', base: Math.max(0, b)};
+  persist(); render(); toast('Meta guardada');
+}
+function updateElect(){
+  const a = $('#rSJL'); if(a) a.textContent = fmt(votosSJL());
+  const b = $('#rPref'); if(b) b.textContent = fmt(prefSJL());
+  const c = $('#rPref2'); if(c) c.textContent = prefShare();
+}
+function payload(){ return JSON.stringify({app:'ruta2031', build:BUILD, exportado:new Date().toISOString(), estado:S}, null, 1); }
+function exportDl(){
+  try{
+    const blob = new Blob([payload()], {type:'application/json'}), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'ruta2031-respaldo-' + todayISO() + '.json';
+    S.settings.ultimoRespaldo = todayISO(); persist();
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('Descarga iniciada; si no aparece, usa «Copiar respaldo»');
+  }catch(e){ exportCopy(); }
+}
+async function exportCopy(){
+  const txt = payload();
+  try{ await navigator.clipboard.writeText(txt); S.settings.ultimoRespaldo = todayISO(); persist(); toast('Respaldo copiado al portapapeles'); }
+  catch(e){ const ta = $('#imp'); if(ta){ ta.value = txt; ta.focus(); ta.select(); toast('Selecciona y copia el texto del recuadro'); } }
+}
+function parseBackup(){
+  const ta = $('#imp'); let o;
+  try{ o = JSON.parse(ta.value); }catch(e){ toast('El texto no es un JSON válido'); return null; }
+  const st = o && o.estado ? o.estado : o;
+  if(!st || typeof st !== 'object' || !('settings' in st || 'logs' in st)){ toast('Ese JSON no es un respaldo de Ruta 2031'); return null; }
+  return st;
+}
+function applyBackup(st){ S = mergeState(st); persist(); updateHero(); lastDays = null; tick(); render(); toast('Respaldo importado'); }
+
+/* ---------- Hoja de registro ---------- */
+let lastFocus = null, lastK = 'puertas';
+function fillKpiSelect(){ $('#d_k').innerHTML = KPIS.map(k => `<option value="${k.id}">${esc(k.nombre)}</option>`).join('') + '<option value="otro">Otra actividad (sin indicador)</option>'; }
+function updateUnit(){
+  const K = KPI[$('#d_k').value]; $('#d_u').textContent = K ? '(' + (K.dinero ? 'soles' : K.u) + ')' : '(opcional)';
+  $('#d_q').innerHTML = K ? (K.dinero ? [20, 50, 100, 500] : [1, 5, 10, 20]).map(v => `<button type="button" class="qchip" data-act="q-add" data-v="${v}">+${v}</button>`).join('') + '<button type="button" class="qchip" data-act="q-clr">Borrar</button>' : '';
+}
+function openLog(id, k, monISO){
+  const l = id ? S.logs.find(x => x.id === id) : null;
+  $('#dlgTitulo').textContent = l ? 'Editar actividad' : 'Registrar actividad';
+  let f = todayISO();
+  if(!l && monISO){ const a = monISO, b = toISO(addDays(parseISO(monISO), 6)); if(f < a || f > b) f = a; }
+  $('#d_f').value = l ? l.f : f;
+  $('#d_k').value = l ? l.k : (KPI[k] ? k : lastK);
+  $('#d_n').value = l && +l.n ? l.n : '';
+  $('#d_t').value = l ? (l.t || '') : '';
+  $('#d_err').textContent = '';
+  const v = $('#velo'); v.dataset.id = l ? l.id : '';
+  updateUnit();
+  lastFocus = document.activeElement;
+  v.classList.add('abierto'); v.setAttribute('aria-hidden', 'false'); document.body.classList.add('sin-scroll');
+  setTimeout(() => { const n = $('#d_n'); if(n) n.focus(); }, 40);
+}
+function closeLog(){
+  const v = $('#velo');
+  v.classList.remove('abierto'); v.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sin-scroll');
+  if(lastFocus && lastFocus.isConnected) lastFocus.focus();
+}
+function saveLog(){
+  const f = $('#d_f').value, k = $('#d_k').value, n = parseFloat($('#d_n').value), t = $('#d_t').value.trim(), err = $('#d_err');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){ err.textContent = 'Elige la fecha de la actividad.'; $('#d_f').focus(); return; }
+  if(KPI[k] && !(n > 0)){ err.textContent = 'Indica una cantidad mayor que cero.'; $('#d_n').focus(); return; }
+  if(!KPI[k] && !t){ err.textContent = 'Describe la actividad en la nota.'; $('#d_t').focus(); return; }
+  const id = $('#velo').dataset.id, rec = {f, k, n: n > 0 ? n : 0, t};
+  if(id){ const l = S.logs.find(x => x.id === id); if(l) Object.assign(l, rec); }
+  else S.logs.push(Object.assign({id:uid(), c:Date.now()}, rec));
+  lastK = KPI[k] ? k : lastK;
+  persist(); closeLog(); render();
+  toast(id ? 'Actividad actualizada' : 'Actividad registrada');
+}
+
+/* ---------- Cronómetro ---------- */
+let lastDays = null;
+const elTime = (iso, hhmm) => new Date(iso + 'T' + hhmm + ':00-05:00').getTime();
+function updateHero(){
+  const s = S.settings;
+  $('#heroMeta').textContent = 'para las Elecciones Generales del ' + flong(s.egDate) + '. Cuenta hasta la apertura de mesas, a las 7:00 de Lima.';
+  $('#heroPartido').textContent = s.partido && s.partido.trim() ? s.partido.trim() : 'por definir';
+}
+function tick(){
+  if(!S) return;
+  const now = Date.now(), eg = elTime(S.settings.egDate, '07:00'), erm = elTime(S.settings.ermDate, '07:00'), st = elTime(S.settings.planStart, '00:00');
+  if(isNaN(eg)) return;
+  const ms = Math.max(0, eg - now);
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  const ds = String(d);
+  if(ds !== lastDays){
+    lastDays = ds;
+    $('#cajas').innerHTML = ds.split('').map(c => '<span class="caja">' + c + '</span>').join('');
+    $('#heroSR').textContent = ms > 0 ? 'Faltan ' + fmt(d) + ' días para las Elecciones Generales.' : 'Hoy son las Elecciones Generales.';
+  }
+  $('#cH').textContent = pad2(h); $('#cM').textContent = pad2(m); $('#cS').textContent = pad2(s);
+  $('#miniCount').textContent = fmt(d) + ' d ' + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  if(!isNaN(erm)){ const de = Math.max(0, Math.floor((erm - now) / 864e5)); $('#ermD').textContent = fmt(de) + (de === 1 ? ' día' : ' días'); }
+  $('#egW').textContent = fmt(Math.floor(ms / 6048e5));
+  const tot = eg - st, p = tot > 0 && !isNaN(st) ? clamp01((now - st) / tot) : 0;
+  $('#trPct').textContent = nf1.format(p * 100) + ' %';
+  $('#trBar').style.width = (p * 100).toFixed(2) + '%';
+}
+
+/* ---------- Malla de partículas del hero (War Room) ---------- */
+const mesh = {c:null, ctx:null, pts:[], w:0, h:0, raf:0, on:false};
+const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function meshInit(){
+  mesh.c = $('#mesh');
+  try{ mesh.ctx = mesh.c && mesh.c.getContext ? mesh.c.getContext('2d') : null; }catch(e){ mesh.ctx = null; }
+  if(!mesh.ctx) return;
+  meshSize();
+  const n = Math.round(Math.max(16, Math.min(44, (mesh.w * mesh.h) / 9000 || 24)));
+  mesh.pts = Array.from({length:n}, () => ({x:Math.random() * (mesh.w || 300), y:Math.random() * (mesh.h || 300), vx:(Math.random() - .5) * .22, vy:(Math.random() - .5) * .22}));
+}
+function meshSize(){
+  if(!mesh.ctx) return;
+  const r = mesh.c.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if(!r.width || !r.height) return;
+  mesh.w = r.width; mesh.h = r.height;
+  mesh.c.width = Math.round(r.width * dpr); mesh.c.height = Math.round(r.height * dpr);
+  mesh.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for(const p of mesh.pts){ p.x = Math.min(p.x, mesh.w); p.y = Math.min(p.y, mesh.h); }
+}
+function meshDraw(move){
+  const ctx = mesh.ctx, w = mesh.w, h = mesh.h, pts = mesh.pts;
+  if(!ctx || !w) return;
+  ctx.clearRect(0, 0, w, h);
+  if(move) for(const p of pts){ p.x += p.vx; p.y += p.vy; if(p.x < 0 || p.x > w) p.vx *= -1; if(p.y < 0 || p.y > h) p.vy *= -1; }
+  const R = 118;
+  ctx.lineWidth = 1;
+  for(let i = 0; i < pts.length; i++) for(let j = i + 1; j < pts.length; j++){
+    const a = pts[i], b = pts[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+    if(dist < R){ ctx.strokeStyle = 'rgba(216,180,90,' + ((1 - dist / R) * 0.2).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  }
+  ctx.fillStyle = 'rgba(239,215,149,.5)';
+  for(const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2); ctx.fill(); }
+}
+function meshLoop(){ if(!mesh.on) return; meshDraw(true); mesh.raf = requestAnimationFrame(meshLoop); }
+function meshOn(){
+  if(!mesh.ctx) return;
+  meshSize();
+  if(reduceMotion || document.hidden){ meshDraw(false); return; }
+  if(mesh.on) return;
+  mesh.on = true; mesh.raf = requestAnimationFrame(meshLoop);
+}
+function meshOff(){ mesh.on = false; cancelAnimationFrame(mesh.raf); }
+document.addEventListener('visibilitychange', () => { if(document.hidden) meshOff(); else if(view === 'mando') meshOn(); });
+window.addEventListener('resize', () => { if(view === 'mando'){ meshSize(); if(!mesh.on) meshDraw(false); } });
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeMas();
+});
+
+/* ---------- Arranque ---------- */
+async function init(){
+  buildTabs();
+  fillKpiSelect();
+  S = mergeState(await Store.load());
+  setSaveStatus(Store.ok ? 'ok' : 'off');
+  updateHero();
+  tick();
+  setInterval(tick, 1000);
+  meshInit();
+  setView('mando');
+  $('#velo').addEventListener('click', e => { if(e.target.id === 'velo') closeLog(); });
+  cloudInit();
+}
+init();
+</script>
+</body>
+</html>

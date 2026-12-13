@@ -1,0 +1,24 @@
+{
+  "name": "Ruta 2031",
+  "short_name": "Ruta 2031",
+  "description": "Centro de mando político de José Manuel Guzmán Valverde",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1024",
+  "theme_color": "#0A1024",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
