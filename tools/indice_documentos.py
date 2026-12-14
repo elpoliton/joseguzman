@@ -9,6 +9,7 @@ siempre lee la versión al día. No necesita poppler ni LibreOffice: lee los cat
   · assets/curso-datos.js    (curso de contabilidad: materiales)
   · assets/ponencias.js      (PDF de respaldo de cada ponencia)
   · assets/aml-datos.js      (Asamblea Metropolitana de Lima: documentos, informes y archivos de sesiones)
+  · congresoup26/documentos/ (Congreso Modelo UP 2026: preparación, hoja de bolsillo, enmiendas e intervenciones)
 Espacios: Derecho, Maestría, Sistemas de Información, Contabilidad, Ponencias y Asamblea Metropolitana.
 Formato de cada documento: id (estable, sale de la ruta), espacio, curso, tipo, sesion, titulo, autor, paginas, url (relativa a la web),
 huella (cambia si cambia el contenido) y bytes.
@@ -104,6 +105,13 @@ try:
                 add('Asamblea Metropolitana', 'Propuestas normativas', 'documento', pr['titulo'] + ' · ' + e, 'aml/' + f, pr.get('version'))
 except Exception as e:
     print('! aml:', e)
+
+# Congreso Modelo UP 2026 (/congresoup26/): mi preparación y sus documentos
+for rel, tit in [('congresoup26/documentos/preparacion-congreso-modelo-up-2026-v2.pdf', 'Preparación completa (v2)'),
+                 ('congresoup26/documentos/hoja-de-bolsillo-v1.pdf', 'Hoja de bolsillo (v1)'),
+                 ('congresoup26/documentos/enmiendas-d02-v1.pdf', 'Enmiendas al caso D-02 (v1)'),
+                 ('congresoup26/documentos/intervenciones-v1.pdf', 'Intervenciones para leer (v1)')]:
+    add('Congreso Modelo UP', 'Congreso Modelo UP 2026', 'documento', tit, rel)
 
 out = {'web': BASE, 'generado': datetime.date.today().isoformat(), 'total': len(docs), 'documentos': docs}
 with open(os.path.join(R, 'documentos.json'), 'w', encoding='utf-8') as f:

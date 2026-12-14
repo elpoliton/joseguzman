@@ -18,7 +18,7 @@ window.ACTIVIDADES = [
     puntos: ['Etapa preliminar: proyectos de ley y conclusiones de investigación (2 al 27 de noviembre) y consolidación de proyectos (30 de noviembre al 11 de diciembre).',
       'Etapa presencial: instalación de la Legislatura, comisiones y plenos (14 y 15 de diciembre), y plenos finales, clausura y premiación (16 de diciembre).',
       'Mi rol: diputado por Puno de la Bancada Progresista (código público Individual 14), en la Comisión de Constitución y Reglamento, comisión principal del caso de la Ley Marco de Descentralización y Gobierno Territorial.'],
-    enlaces: [['Sitio del Congreso Modelo UP', 'https://congresomodelo.up.edu.pe/']]
+    enlaces: [['Mi preparación y documentos', 'https://politon.pe/joseguzman/congresoup26/'], ['Sitio del Congreso Modelo UP', 'https://congresomodelo.up.edu.pe/']]
   },
   {
     id: 'politologo-unmsm', inicio: '2026-11-23', tipo: 'Logro', rol: 'Titulado',

@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
- "generado": "2026-12-13",
- "total": 407,
+ "generado": "2026-12-14",
+ "total": 411,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5293,6 +5293,58 @@
    "url": "aml/documentos/carta-011-2026-politon-aml-comision-senado-v1.pdf",
    "huella": "c266e86a95e2",
    "bytes": 55419
+  },
+  {
+   "id": "490627ccd5a7",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Preparación completa (v2)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/preparacion-congreso-modelo-up-2026-v2.pdf",
+   "huella": "cae8fd45e59e",
+   "bytes": 212481
+  },
+  {
+   "id": "31980ea6c206",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Hoja de bolsillo (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/hoja-de-bolsillo-v1.pdf",
+   "huella": "24584e141d87",
+   "bytes": 36834
+  },
+  {
+   "id": "15d0f4d144af",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Enmiendas al caso D-02 (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/enmiendas-d02-v1.pdf",
+   "huella": "8e1bf1fc30cf",
+   "bytes": 62637
+  },
+  {
+   "id": "e145b8940a8c",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Intervenciones para leer (v1)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/intervenciones-v1.pdf",
+   "huella": "aca73325270f",
+   "bytes": 35435
   }
  ]
 }
