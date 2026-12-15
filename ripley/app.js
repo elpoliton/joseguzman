@@ -85,7 +85,8 @@ async function compress(file,max,q){
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}finally{URL.revokeObjectURL(url)}
 }
-function useLocal(){lsLoad();store=local;myUid='local';setStatus('Solo en este celular');$('#login').hidden=true;resetInputs();render()}
+function useLocal(){lsLoad();store=local;myUid='local';setStatus('Solo en este celular · Entrar con mi cuenta');$('#login').hidden=true;$('#uName').textContent='sin cuenta (solo este celular)';$('#bkOut').textContent='Entrar con mi cuenta';resetInputs();render()}
+$('#status').addEventListener('click',()=>{if(store===local)$('#bkOut').click()});
 let F=null,base=null;
 const TEAM=c=>F.db.collection('equipos').doc(String(c).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30));
 async function init(){
@@ -123,6 +124,7 @@ function startCloud(u){
     async getFoto(id){const x=await fcol.doc(id).get();return x.exists?x.data().d:''}
   };
   setStatus('Conectando…');renderForm();
+  setTimeout(ofrecerSubir,2500);
   const t0=setTimeout(()=>setStatus('Sin conexión: se guarda y se sube al volver el internet'),10000);
   col.orderBy('ts','desc').limit(3000).onSnapshot({includeMetadataChanges:false},s=>{
     ventas=s.docs.map(d=>({...d.data(),id:d.id}));
@@ -136,11 +138,16 @@ function startCloud(u){
   base.onSnapshot(s=>{if(s.exists){const d=s.data(),hadV=cfg.vendedor;
     cfg={meta:+d.meta||5,vendedor:typeof d.vendedor==='string'?d.vendedor:'',dniModo:d.dniModo==='ult4'?'ult4':'completo',
       webSeguros:typeof d.webSeguros==='string'?d.webSeguros:'',equipoCod:typeof d.equipoCod==='string'?d.equipoCod:'',
-      brk:+d.brk||45,equipo:!!d.equipo,alias:typeof d.alias==='string'?d.alias.slice(0,30):'',
+      brk:+d.brk||45,equipo:!!d.equipo,sup:!!d.sup,alias:typeof d.alias==='string'?d.alias.slice(0,30):'',
       links:Array.isArray(d.links)?d.links.filter(l=>l&&typeof l.u==='string'&&/^https?:\/\//.test(l.u)).map(l=>({n:String(l.n||'').slice(0,40),u:l.u.slice(0,400)})):DEF_LINKS};
     if(!editId&&!$('#fVend').value&&cfg.vendedor&&!hadV)$('#fVend').value=cfg.vendedor}
     if(cfg.equipoCod!==lastCod){lastCod=cfg.equipoCod;subEquipo()}render()},()=>{});
 }
+function ofrecerSubir(){if(leerLS('jg-ripley-subir','')!=='1')return;let o;try{o=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){o={}}
+  const V=Array.isArray(o.ventas)?o.ventas:[],Cl=Array.isArray(o.clientes)?o.clientes:[];if(!V.length&&!Cl.length){escribirLS('jg-ripley-subir','');return}
+  openDlg(`<h2>¿Subir lo de este celular a tu cuenta?</h2><p class="nota" style="font-size:15px">En este celular tienes ${V.length} ventas y ${Cl.length} clientes guardados sin cuenta. Si los subes, quedan en tu cuenta y los ves en cualquier equipo. Los que ya estén en tu cuenta no se duplican.</p><div class="row" style="margin-top:14px"><button class="ghost" id="noSub">Ahora no</button><button class="primary" id="okSub">Subir a mi cuenta</button></div>`);
+  $('#noSub').onclick=()=>{escribirLS('jg-ripley-subir','');closeDlg()};
+  $('#okSub').onclick=async()=>{closeDlg();toast('Subiendo…');const ok=await importData({...o,fotos:{}},'#bkMsg');if(ok)escribirLS('jg-ripley-subir','')}}
 function subEquipo(){unsubEq.forEach(f=>{try{f()}catch(e){}});unsubEq=[];equipo=[];
   const hdoc=cfg.equipoCod?TEAM(cfg.equipoCod).collection('horarios').doc('semana'):base.collection('estado').doc('horario');
   unsubEq.push(hdoc.onSnapshot(s=>{horario=s.exists&&Array.isArray(s.data().filas)?s.data():{filas:[]};if(view==='hor')renderHor()},()=>{}));
@@ -531,13 +538,48 @@ function chatFmt(t){let h=esc(t);
   h=h.replace(/(^|[\s(])(https:\/\/(?!wa\.me)[^\s)<]+)/g,(m,p,u)=>`${p}<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
   h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/^[-•]\s+/gm,'• ').replace(/\n/g,'<br>');return h}
 function chatRender(){const L=$('#chatLog');if(!L)return;
-  L.innerHTML=(chat.length?'':`<div class="msg bot">Hola, soy tu asistente. Puedo decirte a quién contactar, cómo vas con tu meta, qué te falta registrar, escribir mensajes de WhatsApp, agendar clientes y armar el resumen para tu supervisor. Toca una sugerencia o escríbeme.</div>`)
+  L.innerHTML=(chat.length?'':`<div class="msg bot">Hola, soy tu asistente. Puedo decirte a quién contactar, cómo vas con tu meta, qué te falta registrar, darte mensajes de WhatsApp listos y speech de venta, y armar el resumen para tu supervisor. Toca una sugerencia o escríbeme.${chatOk()?'':'<br><small>Modo básico, sin IA. Con tu llave de Anthropic en Ajustes entiendo cualquier pregunta.</small>'}</div>`)
    +chat.map(m=>`<div class="msg ${m.r==='user'?'yo':m.r==='info'?'info':'bot'}">${m.r==='user'?esc(m.t).replace(/\n/g,'<br>'):chatFmt(m.t)}</div>`).join('')
    +(chatBusy?`<div class="msg bot" id="chatWait">${chatBusy.txt?chatFmt(chatBusy.txt):'Pensando…'}</div>`:'');
   $('#chatChips').hidden=!!chat.length;$('#chatGo').textContent=chatBusy?'Detener':'Enviar';L.scrollTop=L.scrollHeight}
 function chatNote(t){chat.push({r:'info',t});chatSave();chatRender()}
+
+/* ---------- asistente básico (sin IA) ---------- */
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const CHAT_SPEECH={
+ tarjeta:'**Tarjeta de crédito Ripley**\n- Abre con algo útil, no con «¿quiere una tarjeta?»: «¿Ya conoce los descuentos que tiene hoy pagando con tarjeta Ripley?»\n- Beneficio concreto: descuentos en tienda, cuotas y su línea para emergencias.\n- Confirma su interés: «¿Le gustaría ver si ya tiene una tarjeta aprobada? Solo necesito su DNI y es un minuto.»\n- Si acepta, ofrece el seguro de tarjeta en el mismo momento.',
+ segtarjeta:'**Seguro de tarjeta (S/ 16.90)**\n- «Ahora que ya tiene su tarjeta, la dejamos protegida.»\n- «Si se la roban o la clonan, no responde por las compras que no hizo.»\n- Cierre: «Se lo activo junto con la tarjeta, ¿le parece?»',
+ vida:'**Seguro de vida (S/ 16.90)**\n- «Así como protegemos su tarjeta, protejamos a quien más quiere.»\n- «Si a usted le pasara algo, su familia recibe un apoyo para salir adelante.»\n- Cierre: «¿A quién pondría como beneficiario?» (pregunta que ya asume el sí).\n- Llévalo junto al de tarjeta: «Por los dos queda tranquilo con su tarjeta y con su familia.»',
+ prestamo:'**Préstamo / Súper Efectivo**\n- Pregunta primero para qué lo necesita: «¿Está pensando en algún proyecto o en ordenar deudas?»\n- Muestra la cuota en el simulador, no la tasa sola.\n- Ofrece el seguro del préstamo (KPI1): «Si algo le pasa, la deuda no queda para su familia.»\n- Confirma tasas y condiciones vigentes en el sistema antes de prometer números.',
+ objecion:'**Respuestas a objeciones**\n- «No tengo tiempo»: «Le tomo un minuto y si no le conviene, no pasa nada.»\n- «No me interesa»: «Entiendo. ¿Sabía que hoy tiene descuentos solo con la tarjeta? Se lo muestro rápido.»\n- «Ya tengo muchas tarjetas»: «Justamente, esta le sirve para los descuentos de Ripley y no paga membresía mientras la use.» (confírmalo en las condiciones vigentes)\n- «Lo pienso»: «Claro. ¿Le agendo para escribirle mañana y lo vemos?» y regístralo en Clientes.'
+};
+function chatWa(c,msg){const cel=onlyDigits(c.celular||c.cel);return cel.length===9?'https://wa.me/51'+cel+'?text='+encodeURIComponent(msg):''}
+async function chatBasic(q){const t=nrm(q),T=n=>CHAT_TOOLS.find(x=>x.name===n),yo=cfg.alias||'su asesor';
+  const nom1=c=>String(c.nombre||'').split(' ')[0]||'';
+  const res=r=>'Tarjetas: **'+r.tarjetas+'** ('+r.automaticas+' automáticas, '+r.activas+' activas · '+r.silver+' Silver, '+r.gold+' Gold)\nPréstamos: **'+r.prestamos+'**'+(r.monto_prestamos?' por '+soles(r.monto_prestamos):'')+' ('+r.prestamos_automaticos+' automáticos, '+r.prestamos_activos+' activos)\nSeguros: préstamo '+r.seguro_prestamo+' · tarjeta '+r.seguro_tarjeta+' · vida '+r.seguro_vida+'\nAbordados: '+r.abordados+(r.efectividad?' · efectividad '+r.efectividad:'')+(r.pendientes_registro?'\nPor registrar: **'+r.pendientes_registro+'**':'');
+  if(/speech|guion|como (le )?ofrezco|argument|objec|no me interesa|no tengo tiempo/.test(t)){
+    const k=/objec|no me interesa|no tengo tiempo|lo pienso/.test(t)?'objecion':/vida/.test(t)?'vida':/prestam|efectivo/.test(t)?'prestamo':/seguro/.test(t)?'segtarjeta':'tarjeta';return CHAT_SPEECH[k]}
+  if(/seguro de vida|seguro vida/.test(t))return CHAT_SPEECH.vida;
+  if(/registr|pendient|valorados|falta/.test(t)){const r=T('ventas_pendientes_registro').execute({});
+    if(!r.total)return 'Todo está registrado. ¡Bien!';
+    return 'Tienes **'+r.total+'** venta'+(r.total>1?'s':'')+' por registrar:\n'+r.ventas.slice(0,12).map(v=>'- '+v.fecha+' '+v.hora+' · '+[v.tarjeta&&'tarjeta '+v.tarjeta,v.prestamo&&'préstamo '+v.prestamo,v.seguros].filter(Boolean).join(', ')+' → falta: '+v.falta).join('\n')+'\nMárcalas en la pestaña **Pendientes**.'}
+  if(/whatsapp|mensaje|escrib|regres/.test(t)){const r=T('buscar_clientes').execute({filtro:/regres/.test(t)?'regresan':'por_contactar'});
+    const L=r.clientes.filter(c=>c.celular).slice(0,10);if(!L.length)return /regres/.test(t)?'No tienes clientes marcados como «regresará».':'No tienes clientes para contactar hoy. Prueba con «mensaje para los que regresan».';
+    return 'Mensajes listos (toca para abrir WhatsApp):\n'+L.map(c=>'- **'+(c.nombre||'Cliente')+'**'+(c.motivo?' · '+c.motivo:'')+'\n'+chatWa(c,'Hola '+nom1(c)+', le saluda '+yo+' de Banco Ripley. '+(c.estado==='regresa'?'Quedó en pasar por la tienda; lo espero para terminar su trámite. ¿Qué día le queda mejor?':'Quedamos en conversar'+(c.interes?' sobre su '+c.interes.split(', ')[0]:'')+'. ¿Tiene un minuto hoy?'))).join('\n')}
+  if(/contact|llam|a quien|agenda|seguimiento/.test(t)){const r=T('buscar_clientes').execute({filtro:'por_contactar'});
+    if(!r.total)return 'No tienes clientes agendados para hoy ni atrasados. Revisa los «regresará» con: «mensaje para los que regresan».';
+    return 'Hoy te toca contactar a **'+r.total+'** cliente'+(r.total>1?'s':'')+':\n'+r.clientes.slice(0,12).map(c=>'- **'+(c.nombre||'Cliente')+'** · '+(c.atrasado?'atrasado, ':'')+(c.agendado||'')+(c.motivo?' · '+c.motivo:'')+(c.celular?'\n'+chatWa(c,'Hola '+nom1(c)+', le saluda '+yo+' de Banco Ripley. Quedamos en conversar'+(c.interes?' sobre su '+c.interes.split(', ')[0]:'')+'. ¿Tiene un minuto hoy?'):'')).join('\n')}
+  if(/supervisor|mes|mensual/.test(t)){const r=T('resumen_ventas').execute({periodo:'mes'});
+    return '**Resumen del mes** ('+short(r.desde)+' al '+short(r.hasta)+')\nDías trabajados: **'+r.dias_trabajados+'**\n'+res(r)+'\nPara enviarlo completo, usa **Reporte** › PDF o Excel.'}
+  if(/semana/.test(t)){const r=T('resumen_ventas').execute({periodo:'semana'});return '**Esta semana**\n'+res(r)}
+  if(/como voy|meta|hoy|cuanto llevo|resumen/.test(t)){const r=T('resumen_ventas').execute({periodo:'hoy'}),f=Math.max(0,(r.meta_tarjetas_dia||5)-r.tarjetas);
+    return '**Hoy**\n'+res(r)+'\n'+(f?'Te faltan **'+f+'** tarjeta'+(f>1?'s':'')+' para tu meta de '+r.meta_tarjetas_dia+'.':'¡Meta cumplida! 🎉')}
+  const words=t.split(/\s+/).filter(w=>w.length>2);
+  const hit=clientes.filter(c=>{const n=nrm(c.nombre);return words.some(w=>n.split(' ').includes(w))}).slice(0,5);
+  if(hit.length)return hit.map(c=>{const o=cliOut(c);return '**'+(o.nombre||'Cliente')+'** · '+o.estado+(o.interes?' · interés: '+o.interes:'')+(o.agendado?'\nAgendado: '+o.agendado:'')+(o.ultimo_contacto?'\nÚltimo: '+o.ultimo_contacto:'')+(o.nota?'\nNota: '+o.nota:'')+(o.celular?'\n'+chatWa(o,'Hola '+nom1(o)+', le saluda '+yo+' de Banco Ripley.'):'')}).join('\n\n');
+  return 'Estoy en **modo básico** (sin IA). Puedo ayudarte con:\n- «¿A quién contacto hoy?»\n- «¿Cómo voy hoy?» · «resumen de la semana» · «resumen del mes»\n- «¿Qué me falta registrar?»\n- «mensaje para los que regresan»\n- «speech de tarjeta», «seguro de vida», «préstamo» u «objeciones»\n- El nombre de un cliente para ver su ficha.\nCon IA (llave en Ajustes) entiendo cualquier pregunta y puedo agendar o anotar por ti.'}
 async function chatSend(txt){txt=String(txt||'').trim();if(!txt||chatBusy)return;
-  if(!chatOk()){chat.push({r:'user',t:txt},{r:'bot',t:CHAT_NOIA});chatSave();chatRender();return}
+  if(!chatOk()){chat.push({r:'user',t:txt});let a;try{a=await chatBasic(txt)}catch(e){a='No pude armar la respuesta.'}chat.push({r:'bot',t:a});chatSave();$('#chatIn').value='';chatRender();return}
   chat.push({r:'user',t:txt});chatSave();$('#chatIn').value='';chatBusy={ctl:new AbortController(),txt:''};chatRender();
   const hist=chat.filter(m=>m.r==='user'||m.r==='bot').slice(-14);while(hist.length&&hist[0].r!=='user')hist.shift();
   const msgs=hist.map((m,i)=>({role:m.r==='user'?'user':'assistant',content:i===0?chatSys()+'\n\n---\n\n'+m.t:m.t}));
@@ -652,6 +694,7 @@ function ajustes(){
   <div class="grid2"><div class="field"><label class="fl" for="aL">Tu nombre para el equipo</label><input type="text" id="aL" maxlength="30" autocomplete="off" placeholder="Ej.: Jose Manuel"></div>
   <div class="field"><label class="fl" for="eC">Código del equipo</label><input type="text" id="eC" maxlength="30" autocomplete="off" placeholder="Ej.: RIPLEY-SJL" style="text-transform:uppercase"></div></div>
   <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="eQ">Comparar con mi equipo (comparte solo mis totales, sin datos de clientes)</label>
+  <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="eS">Soy supervisor: veo los totales del equipo en Reporte y no aparezco en el ranking</label>
   <p class="note" style="margin:0 0 16px">Todos los del equipo escriben el mismo código. Con el código también comparten los horarios.</p>
   <div class="field"><label class="fl" for="wS">Nombre de la web donde registras los seguros</label><input type="text" id="wS" maxlength="40" autocomplete="off" placeholder="Por definir"></div>
   <div class="field"><span class="fl">DNI de clientes</span><div class="seg" id="dM"><button data-v="completo">Guardar completo (se ve oculto)</button><button data-v="ult4">Solo 4 últimos</button></div>
@@ -662,13 +705,13 @@ function ajustes(){
   <div class="field"><label class="fl" for="iM">Modelo</label><select id="iM"><option value="claude-haiku-5-5">Haiku 5.5 · rápido y barato (recomendado)</option><option value="claude-sonnet-5-5">Sonnet 5.5 · más preciso</option></select></div>
   <div class="row"><button class="ghost" data-close>Cancelar</button><button class="primary" id="okCfg">Guardar</button></div>`);
   $('#mN').value=cfg.meta;$('#vD').value=cfg.vendedor||'';$('#wS').value=cfg.webSeguros||'';$('#eC').value=cfg.equipoCod||'';
-  $('#bM').value=brkMin();$('#aL').value=cfg.alias||'';$('#eQ').checked=!!cfg.equipo;$('#iK').value=iaCfg.llave||'';$('#iM').value=iaCfg.modelo||'claude-haiku-5-5';
+  $('#bM').value=brkMin();$('#aL').value=cfg.alias||'';$('#eQ').checked=!!cfg.equipo;$('#eS').checked=!!cfg.sup;$('#iK').value=iaCfg.llave||'';$('#iM').value=iaCfg.modelo||'claude-haiku-5-5';
   let modo=cfg.dniModo;const paintM=()=>$$('#dM button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===modo));paintM();
   $('#dM').onclick=e=>{const b=e.target.closest('button');if(b){modo=b.dataset.v;paintM()}};
   $('#okCfg').onclick=async()=>{const cod=$('#eC').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30);
     const c={...cfg,meta:Math.max(1,Math.min(99,parseInt($('#mN').value)||5)),vendedor:$('#vD').value.trim().slice(0,20),dniModo:modo,webSeguros:$('#wS').value.trim().slice(0,40),
-      alias:$('#aL').value.trim().slice(0,30),equipo:$('#eQ').checked&&!!cod,equipoCod:cod,brk:Math.max(5,Math.min(120,parseInt($('#bM').value)||45))};
-    if($('#eQ').checked&&!cod){toast('Escribe el código del equipo');return}
+      alias:$('#aL').value.trim().slice(0,30),equipo:($('#eQ').checked||$('#eS').checked)&&!!cod,sup:$('#eS').checked&&!!cod,equipoCod:cod,brk:Math.max(5,Math.min(120,parseInt($('#bM').value)||45))};
+    if(($('#eQ').checked||$('#eS').checked)&&!cod){toast('Escribe el código del equipo');return}
     iaCfg={llave:$('#iK').value.trim(),modelo:$('#iM').value};escribirLS('jg-ripley-ia',iaCfg);iaListo();
     const was={eq:cfg.equipo,cod:cfg.equipoCod};
     closeDlg();const prevV=cfg.vendedor;cfg=c;if(!editId&&(!$('#fVend').value||$('#fVend').value===prevV))$('#fVend').value=c.vendedor;
@@ -981,7 +1024,7 @@ function tick(){const bar=$('#tbar');
 setInterval(tick,1000);
 /* ---------- equipo ---------- */
 let lastEq='',eqT;
-function syncEquipo(force){if(!cfg.equipo||!store||!store.saveEquipo)return;
+function syncEquipo(force){if(!cfg.equipo||!store||!store.saveEquipo)return;if(cfg.sup){if(store.delEquipo)store.delEquipo().catch(()=>{});return}
   const lim=addD(today(),-120),agg={};
   for(const v of ventas){if(v.fecha<lim)continue;const o=agg[v.fecha]||(agg[v.fecha]={t:0,a:0,ac:0,p:0,m:0,s:0,n:0,ab:0});
     o.n++;if(v.tarjeta){o.t++;v.tarjeta==='auto'?o.a++:o.ac++}if(v.prestamo){o.p++;o.m+=Number(v.monto)||0}o.s+=(v.kpi||[]).length}
@@ -1115,15 +1158,16 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
   let o;try{o=JSON.parse(await f.text())}catch(x){$('#bkMsg').textContent='Ese archivo no es un respaldo válido.';return}
   const V=Array.isArray(o.ventas)?o.ventas:[],Cl=Array.isArray(o.clientes)?o.clientes:[],Dd=o.dias&&typeof o.dias==='object'?o.dias:{},Fo=o.fotos&&typeof o.fotos==='object'?o.fotos:{};
   openDlg(`<h2>¿Importar el respaldo?</h2><p class="nota" style="font-size:15px">${V.length} ventas, ${Cl.length} clientes y ${Object.keys(Dd).length} días. Las ventas o clientes que ya existan con el mismo código se reemplazan.</p><div class="row" style="margin-top:14px"><button class="ghost" data-close>Cancelar</button><button class="primary" id="okImp">Importar</button></div>`);
-  $('#okImp').onclick=async()=>{closeDlg();let n=0;const tot=V.length+Cl.length;
+  $('#okImp').onclick=()=>{closeDlg();importData(o,'#bkMsg')}};
+async function importData(o,msgSel){const V=Array.isArray(o.ventas)?o.ventas:[],Cl=Array.isArray(o.clientes)?o.clientes:[],Dd=o.dias&&typeof o.dias==='object'?o.dias:{},Fo=o.fotos&&typeof o.fotos==='object'?o.fotos:{};const msg=t=>{const el=$(msgSel);if(el)el.textContent=t;toast(t)};let n=0;const tot=V.length+Cl.length;{
     const toFoto=async p=>{if(!p)return null;const d=p.fs?Fo[p.fs]:(typeof p.url==='string'&&p.url.startsWith('data:image/')?p.url:(p.d||''));if(!d||!String(d).startsWith('data:image/'))return null;return await store.photo(await (await fetch(d)).blob())};
     try{for(const v of V){if(!v||!v.id||!v.fecha)continue;const nv={...v,fotos:[],fotosK:[]};for(const p of v.fotos||[]){const x=await toFoto(p);if(x)nv.fotos.push(x)}for(const p of v.fotosK||[]){const x=await toFoto(p);if(x)nv.fotosK.push(x)}
-        await store.save(nv);n++;$('#bkMsg').textContent='Importando… '+n+' de '+tot}
-      for(const c of Cl){if(!c||!c.id)continue;const nc={...c,fotos:[]};for(const p of c.fotos||[]){const x=await toFoto(p);if(x)nc.fotos.push(p.h?{...x,h:p.h}:x)}await store.saveCli(nc);n++;$('#bkMsg').textContent='Importando… '+n+' de '+tot}
+        await store.save(nv);n++;const el=$(msgSel);if(el)el.textContent='Importando… '+n+' de '+tot}
+      for(const c of Cl){if(!c||!c.id)continue;const nc={...c,fotos:[]};for(const p of c.fotos||[]){const x=await toFoto(p);if(x)nc.fotos.push(p.h?{...x,h:p.h}:x)}await store.saveCli(nc);n++;const el=$(msgSel);if(el)el.textContent='Importando… '+n+' de '+tot}
       for(const [k,d] of Object.entries(Dd))if(/^\d{4}-\d{2}-\d{2}$/.test(k))await store.saveDia(k,d);
       if(o.cfg&&typeof o.cfg==='object'){const c={...cfg};['meta','vendedor','webSeguros','brk','alias','links','dniModo'].forEach(k=>{if(o.cfg[k]!=null&&!(k==='vendedor'&&cfg.vendedor))c[k]=o.cfg[k]});await store.saveCfg(c)}
-      syncEquipo(true);$('#bkMsg').textContent='Listo: importé '+n+' registros.'}catch(x){$('#bkMsg').textContent='Se detuvo la importación en '+n+' de '+tot+'. Puedes volver a intentarlo.'}}};
-$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');location.reload();return}try{await RipleyNube.salir()}catch(e){}location.reload()};
+      syncEquipo(true);msg('Listo: importé '+n+' registros.');return true}catch(x){msg('Se detuvo la importación en '+n+' de '+tot+'. Puedes volver a intentarlo.');return false}}}
+$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');escribirLS('jg-ripley-subir','1');location.reload();return}try{await RipleyNube.salir()}catch(e){}location.reload()};
 $('#goAj').onclick=ajustes;
 $('#masMenu').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 $$('.back').forEach(b=>b.onclick=()=>go('res'));
