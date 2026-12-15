@@ -107,7 +107,9 @@ except Exception as e:
     print('! aml:', e)
 
 # Congreso Modelo UP 2026 (/congresoup26/): mi preparación y sus documentos
-for rel, tit in [('congresoup26/documentos/preparacion-congreso-modelo-up-2026-v2.pdf', 'Preparación completa (v2)'),
+for rel, tit in [('congresoup26/documentos/preparacion-congreso-modelo-up-2026-v3.pdf', 'Preparación completa (v3)'),
+                 ('congresoup26/documentos/preparacion-congreso-modelo-up-2026-v2.pdf', 'Preparación completa (v2)'),
+                 ('congresoup26/documentos/hoja-de-bolsillo-v2.pdf', 'Hoja de bolsillo (v2)'),
                  ('congresoup26/documentos/hoja-de-bolsillo-v1.pdf', 'Hoja de bolsillo (v1)'),
                  ('congresoup26/documentos/enmiendas-d02-v1.pdf', 'Enmiendas al caso D-02 (v1)'),
                  ('congresoup26/documentos/intervenciones-v1.pdf', 'Intervenciones para leer (v1)')]:

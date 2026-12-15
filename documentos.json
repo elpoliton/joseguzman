@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-15",
- "total": 411,
+ "total": 413,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5295,6 +5295,19 @@
    "bytes": 55419
   },
   {
+   "id": "76635166e519",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Preparación completa (v3)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/preparacion-congreso-modelo-up-2026-v3.pdf",
+   "huella": "85524a864f22",
+   "bytes": 216991
+  },
+  {
    "id": "490627ccd5a7",
    "espacio": "Congreso Modelo UP",
    "curso": "Congreso Modelo UP 2026",
@@ -5306,6 +5319,19 @@
    "url": "congresoup26/documentos/preparacion-congreso-modelo-up-2026-v2.pdf",
    "huella": "cae8fd45e59e",
    "bytes": 212481
+  },
+  {
+   "id": "bed9907823f9",
+   "espacio": "Congreso Modelo UP",
+   "curso": "Congreso Modelo UP 2026",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Hoja de bolsillo (v2)",
+   "autor": null,
+   "paginas": null,
+   "url": "congresoup26/documentos/hoja-de-bolsillo-v2.pdf",
+   "huella": "737eeeb20b3d",
+   "bytes": 37210
   },
   {
    "id": "31980ea6c206",
