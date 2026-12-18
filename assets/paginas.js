@@ -19,6 +19,7 @@ window.PAGINAS = [
       { nombre: 'Desarrollo de Sistemas de Información', url: 'https://politon.pe/joseguzman/sistemas/', desc: 'Cursos del Instituto Continental con sus temas, recursos y mis entregas.', editar: 'sistemas' },
       { nombre: 'Derecho', url: 'https://politon.pe/joseguzman/derecho/', desc: 'Mi espacio de Derecho: cursos de la carrera y ponencias de jurisprudencia.', editar: 'derecho' },
       { nombre: 'Curso Mecanismos Alternativos de Resolución de Conflictos', url: 'https://politon.pe/joseguzman/derecho/mecanismos-alternativos/', desc: '16 sesiones de la UCV con diapositivas, orientaciones, lecturas y mis entregas.', editar: 'derecho/mecanismos-alternativos' },
+      { nombre: 'Fachada.pe', url: 'https://politon.pe/joseguzman/fachada/', desc: 'Emprendimiento de publicidad exterior en SJL: calificador de muros para dueños y armador de campaña para anunciantes.', editar: 'fachada' },
       { nombre: 'Cuentas Claras FDCP', url: 'https://politon.pe/joseguzman/cuentas-claras/', desc: 'Prototipo de portal de rendición de cuentas.', privada: true, editar: 'cuentas-claras' },
       { nombre: 'Panel', url: 'https://politon.pe/joseguzman/admin/', desc: 'Editar fichas y diapositivas, subir PowerPoint y ver publicaciones.', privada: true, editar: 'admin' },
       { nombre: 'Control desde el celular', url: 'https://politon.pe/joseguzman/control/', desc: 'Control remoto de ponencias emparejado por QR.', privada: true, editar: 'control' }

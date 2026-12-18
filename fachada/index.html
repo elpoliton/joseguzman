@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fachada.pe — Alquila tu pared en San Juan de Lurigancho</title>
+<meta name="description" content="Tarrajeamos y pintamos tu medianera, azotea o cerco sin costo, y te pagamos alquiler mensual. Revisa en un minuto si tu muro califica según la norma.">
+<link rel="canonical" href="https://politon.pe/joseguzman/fachada/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://politon.pe/joseguzman/fachada/">
+<meta property="og:title" content="Tu pared ciega puede pagar su propia pintura">
+<meta property="og:description" content="Alquilamos medianeras, azoteas y cercos de San Juan de Lurigancho. Nosotros tarrajeamos y pintamos; tú cobras cada mes.">
+<meta property="og:image" content="https://politon.pe/joseguzman/fachada/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --muro:#A8A29A; --muro-2:#98928A; --cal:#E6E2D8; --tinta:#14120E;
+  --ladrillo:#A83417; --ladrillo-osc:#7C2610; --brocha:#F0C000; --linea:#0E5E4E;
+  --borde:rgba(20,18,14,.30); --banda:#141310; --banda-tinta:#E6E2D8;
+  --pared-ladrillo:#96503A; --pared-mortero:#B9B2A6; --pintura:#A83417;
+  --cielo:#BDB7AE; --concreto:#8E887F;
+  color-scheme:light dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --muro:#2C2926; --muro-2:#211F1C; --cal:#3A3630; --tinta:#EFEBE1;
+    --ladrillo:#D2532A; --ladrillo-osc:#A83417; --brocha:#F4CB33; --linea:#49A88E;
+    --borde:rgba(239,235,225,.26);
+    --pared-ladrillo:#6E3A2A; --pared-mortero:#413B34; --pintura:#B33A1C;
+    --cielo:#232120; --concreto:#4A443E;
+  }
+}
+:root[data-theme="dark"]{
+  --muro:#2C2926; --muro-2:#211F1C; --cal:#3A3630; --tinta:#EFEBE1;
+  --ladrillo:#D2532A; --ladrillo-osc:#A83417; --brocha:#F4CB33; --linea:#49A88E;
+  --borde:rgba(239,235,225,.26);
+  --pared-ladrillo:#6E3A2A; --pared-mortero:#413B34; --pintura:#B33A1C;
+  --cielo:#232120; --concreto:#4A443E;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 1rem);background:var(--muro);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--muro);color:var(--tinta);
+  font-family:Archivo,"Helvetica Neue",Arial,sans-serif;
+  font-variation-settings:'wdth' 100,'wght' 400;
+  font-size:1.0625rem;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:3px solid var(--brocha);outline-offset:3px}
+
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,8.4vw,4.9rem);font-variation-settings:'wdth' 70,'wght' 900;line-height:.93;letter-spacing:-.018em}
+h2{font-size:clamp(1.72rem,5vw,2.7rem);font-variation-settings:'wdth' 76,'wght' 800;line-height:1.03;letter-spacing:-.012em}
+h3{font-size:1.1rem;font-variation-settings:'wdth' 92,'wght' 700;line-height:1.28}
+p{margin:0 0 1rem;max-width:60ch}
+a{color:inherit}
+[hidden]{display:none!important}
+
+.wrap{max-width:66rem;margin-inline:auto;padding-inline:clamp(1.1rem,4.5vw,2.75rem)}
+.banda{padding-block:clamp(3rem,8vw,5.5rem);border-top:3px solid var(--tinta)}
+.banda--cal{background:var(--cal)}
+.banda--oscura{background:var(--banda);color:var(--banda-tinta);border-top-color:var(--banda)}
+.banda--oscura h2{color:var(--banda-tinta)}
+.dicho{font-size:1.0625rem;opacity:.85;max-width:56ch}
+
+/* ---------- cabecera ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.95rem;flex-wrap:wrap}
+.marca{font-variation-settings:'wdth' 74,'wght' 900;font-size:1.3rem;letter-spacing:-.01em;text-decoration:none}
+.marca span{color:var(--ladrillo)}
+.cambiar{font-size:.9rem;font-variation-settings:'wdth' 90,'wght' 600;background:none;border:0;padding:0;
+  color:inherit;font-family:inherit;cursor:pointer;border-bottom:2px solid var(--ladrillo)}
+
+/* ---------- héroe ---------- */
+.hero{padding-block:clamp(1.4rem,5vw,3rem) clamp(3rem,7vw,5rem)}
+.hero h1{margin-bottom:1.35rem}
+.hero .bajada{font-size:clamp(1.05rem,2.3vw,1.2rem);max-width:45ch;margin-bottom:0}
+.hero-grid{display:grid;gap:clamp(2rem,5vw,3.25rem);grid-template-columns:1fr}
+@media (min-width:62rem){.hero-grid{grid-template-columns:1.02fr .98fr;align-items:end}}
+
+.tablero{border:3px solid var(--tinta);background:var(--muro-2)}
+.pared{display:block;width:100%;height:auto}
+.control{padding:.9rem 1rem 1.1rem;border-top:3px solid var(--tinta);background:var(--cal)}
+.control label{display:block;font-size:.9rem;font-variation-settings:'wdth' 90,'wght' 600;margin-bottom:.6rem}
+input[type=range]{width:100%;accent-color:var(--ladrillo);height:2.1rem;cursor:ew-resize}
+.leyenda{font-size:.9rem;line-height:1.45;margin:.55rem 0 0;min-height:2.6em;max-width:none}
+.leyenda b{font-variation-settings:'wdth' 92,'wght' 700}
+
+/* ---------- preguntas / chips ---------- */
+.pregunta{margin-bottom:1.6rem;border:0;padding:0}
+.pregunta > p{font-size:1rem;font-variation-settings:'wdth' 92,'wght' 700;margin:0 0 .6rem;max-width:none}
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+.opciones input{position:absolute;opacity:0;width:1px;height:1px}
+.opciones label{display:inline-block;padding:.62rem .95rem;border:2px solid var(--tinta);background:transparent;
+  cursor:pointer;font-size:.95rem;font-variation-settings:'wdth' 94,'wght' 600;line-height:1.2;
+  transition:background .12s ease,color .12s ease}
+.opciones label:hover{background:rgba(168,52,23,.12)}
+.opciones input:checked + label{background:var(--ladrillo);color:#F7F3EA;border-color:var(--ladrillo)}
+.opciones input:focus-visible + label{outline:3px solid var(--brocha);outline-offset:3px}
+.banda--oscura .opciones label{border-color:var(--banda-tinta)}
+.banda--oscura .opciones label:hover{background:rgba(240,192,0,.18)}
+.banda--oscura .opciones input:checked + label{background:var(--brocha);color:#14120E;border-color:var(--brocha)}
+
+/* ---------- veredicto / resumen ---------- */
+.veredicto{margin-top:2rem;border:3px solid var(--tinta);background:var(--muro);
+  opacity:0;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease}
+.veredicto[data-visible="1"]{opacity:1;transform:none}
+.veredicto-cab{padding:1.15rem 1.25rem;border-bottom:3px solid var(--tinta);background:var(--brocha);color:#14120E}
+.veredicto-cab h3{font-size:clamp(1.5rem,4.6vw,2.15rem);font-variation-settings:'wdth' 76,'wght' 900;line-height:1}
+.veredicto[data-estado="no"] .veredicto-cab{background:var(--muro-2);color:var(--tinta)}
+.veredicto-cuerpo{padding:1.25rem}
+.dato{display:block;margin-bottom:1rem}
+.dato .k{display:block;font-size:.82rem;font-variation-settings:'wdth' 92,'wght' 600;opacity:.72;margin-bottom:.1rem}
+.dato .v{display:block;font-size:1.05rem;line-height:1.45}
+.dato .v.fuerte{font-size:clamp(1.25rem,3.4vw,1.6rem);font-variation-settings:'wdth' 82,'wght' 800;line-height:1.15}
+.aviso{border-left:6px solid var(--ladrillo);padding:.75rem 0 .75rem .9rem;margin:1.1rem 0 0;font-size:.98rem;line-height:1.5}
+.banda--oscura .veredicto{background:rgba(230,226,216,.07);border-color:var(--brocha)}
+.banda--oscura .veredicto-cab{background:var(--brocha);color:#14120E;border-bottom-color:var(--brocha)}
+.banda--oscura .aviso{border-left-color:var(--brocha)}
+
+/* ---------- botones ---------- */
+.boton{display:inline-block;padding:.95rem 1.5rem;background:var(--ladrillo);color:#F7F3EA;text-decoration:none;
+  border:3px solid var(--tinta);cursor:pointer;font-family:inherit;font-size:1.02rem;
+  font-variation-settings:'wdth' 88,'wght' 800;line-height:1.2;transition:background .14s ease}
+.boton:hover{background:var(--ladrillo-osc)}
+.boton--claro{background:var(--brocha);color:#14120E}
+.boton--claro:hover{background:#D9AE00}
+.banda--oscura .boton{border-color:var(--brocha)}
+.nota-btn{font-size:.85rem;opacity:.75;margin:.6rem 0 0}
+
+/* ---------- pasos y razones ---------- */
+.pasos{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.5rem}
+@media (min-width:48rem){.pasos{grid-template-columns:repeat(3,1fr);gap:2rem}}
+.pasos li{border-top:3px solid var(--tinta);padding-top:.9rem}
+.pasos .n{display:block;font-variation-settings:'wdth' 72,'wght' 900;font-size:2.4rem;line-height:1;color:var(--ladrillo);margin-bottom:.35rem}
+.pasos p{font-size:.98rem;margin:.35rem 0 0}
+
+.razones{list-style:none;padding:0;margin:2.25rem 0 0;display:grid;gap:1.6rem}
+@media (min-width:48rem){.razones{grid-template-columns:repeat(2,1fr);gap:2rem 2.75rem}}
+.razones li{border-top:3px solid var(--brocha);padding-top:.9rem}
+.razones h3{margin-bottom:.4rem}
+.razones p{font-size:.98rem;margin:0;opacity:.88}
+
+/* ---------- corredor ---------- */
+.cupo{display:flex;align-items:baseline;gap:.7rem;margin:1.75rem 0 .5rem;flex-wrap:wrap}
+.cupo .cifra{font-variation-settings:'wdth' 68,'wght' 900;font-size:clamp(3.4rem,13vw,6.4rem);line-height:.85;color:var(--brocha)}
+.cupo .unidad{font-size:1.05rem;font-variation-settings:'wdth' 90,'wght' 600;max-width:18ch}
+.via{display:flex;gap:3px;height:2.9rem;align-items:flex-end;margin:1.4rem 0 1rem;overflow:hidden}
+.via i{flex:1 1 auto;background:var(--linea);min-width:2px;height:100%}
+.via i:nth-child(even){opacity:.45;height:62%}
+.banda--oscura .control{background:transparent;border-top:2px solid rgba(230,226,216,.3);padding-inline:0}
+.banda--oscura input[type=range]{accent-color:var(--brocha)}
+.modelo{font-size:.88rem;opacity:.68;max-width:52ch}
+
+/* ---------- comparador de formatos ---------- */
+.calle{display:block;width:100%;height:auto;border:3px solid var(--tinta);background:var(--cielo)}
+.lote{cursor:pointer}
+.lote .marcoSel{fill:none;stroke:var(--ladrillo);stroke-width:0}
+.lote[data-sel="1"] .marcoSel{stroke-width:4}
+.lote:focus{outline:none}
+.lote:focus-visible .marcoSel{stroke:var(--brocha);stroke-width:4}
+.pieCalle{border:3px solid var(--tinta);border-top:0;background:var(--cal);padding:1rem 1.15rem}
+.pieCalle h3{margin-bottom:.3rem}
+.pieCalle p{font-size:.96rem;margin:0;max-width:none}
+.pieCalle .lim{display:inline-block;margin-top:.55rem;background:var(--brocha);color:#14120E;
+  padding:.25rem .55rem;font-size:.9rem;font-variation-settings:'wdth' 90,'wght' 700}
+
+/* ---------- cruce y pie ---------- */
+.cruce{border-top:3px solid var(--tinta);background:var(--muro-2);padding-block:2.25rem}
+.cruce p{margin:0 0 1rem;font-size:1.05rem;max-width:52ch}
+.pie{background:var(--muro-2);border-top:3px solid var(--tinta);padding-block:2.75rem}
+.pie p{font-size:.9rem;line-height:1.55;opacity:.85;max-width:64ch}
+.pie .marca{font-size:1.1rem;display:inline-block;margin-bottom:.9rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));
+  background:var(--banda);color:var(--banda-tinta);padding:.85rem 1.2rem;font-size:.95rem;
+  border:2px solid var(--brocha);z-index:50;max-width:min(90vw,32rem)}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="marca" href="#inicio">fachada<span>.pe</span></a>
+  <button class="cambiar" type="button" id="cambiarVista"></button>
+</header>
+
+<!-- ==================== VISTA: DUEÑO DE MURO ==================== -->
+<main id="vista-dueno">
+<section class="wrap hero" id="inicio">
+  <div class="hero-grid">
+    <div>
+      <h1>Tu pared ciega puede pagar su propia pintura.</h1>
+      <p class="bajada">Alquilamos medianeras, azoteas y cercos de San Juan de Lurigancho a marcas que quieren estar en el corredor de Próceres. Nosotros tarrajeamos y pintamos tu muro sin costo. Tú cobras todos los meses.</p>
+      <p style="margin-top:1.6rem"><a class="boton" href="#calificador">Ver si mi muro califica</a></p>
+    </div>
+
+    <div class="tablero">
+      <svg class="pared" viewBox="0 0 480 300" role="img" aria-label="Medianera de ladrillo expuesto que se transforma en muro tarrajeado y pintado con publicidad">
+        <defs>
+          <pattern id="ladrillos" width="64" height="26" patternUnits="userSpaceOnUse">
+            <rect width="64" height="26" fill="var(--pared-ladrillo)"/>
+            <rect x="0" y="0" width="64" height="3" fill="var(--pared-mortero)"/>
+            <rect x="0" y="0" width="3" height="13" fill="var(--pared-mortero)"/>
+            <rect x="32" y="13" width="3" height="13" fill="var(--pared-mortero)"/>
+          </pattern>
+          <clipPath id="wipe"><rect id="wipeRect" x="0" y="0" width="120" height="300"/></clipPath>
+        </defs>
+        <g stroke="#7A7168" stroke-width="5" stroke-linecap="round">
+          <path d="M72 30 L72 6"/><path d="M228 30 L230 4"/><path d="M392 30 L390 8"/>
+        </g>
+        <rect x="0" y="28" width="480" height="272" fill="url(#ladrillos)"/>
+        <g clip-path="url(#wipe)">
+          <rect x="0" y="28" width="480" height="272" fill="var(--pintura)"/>
+          <text x="26" y="150" fill="#F2EDE2" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 68,'wght' 900;font-size:56px;letter-spacing:-1px">TU MARCA</text>
+          <text x="26" y="206" fill="var(--brocha)" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 68,'wght' 900;font-size:56px;letter-spacing:-1px">AQUÍ</text>
+          <rect id="brocha" x="114" y="28" width="6" height="272" fill="rgba(0,0,0,.22)"/>
+        </g>
+      </svg>
+      <div class="control">
+        <label for="wipeRange">Desliza para tarrajear y pintar</label>
+        <input id="wipeRange" type="range" min="0" max="100" value="25" step="1" aria-describedby="leyendaMuro">
+        <p class="leyenda" id="leyendaMuro" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda banda--cal" id="calificador">
+  <div class="wrap">
+    <h2>Primero: ¿tu muro califica?</h2>
+    <p class="dicho" style="margin:1rem 0 2.25rem">La municipalidad no autoriza cualquier pared. Responde cuatro cosas y te decimos si tu muro puede calificar y qué norma lo sustenta.</p>
+
+    <form id="formDueno" autocomplete="off">
+      <fieldset class="pregunta">
+        <p>¿Qué parte de tu propiedad ofreces?</p>
+        <div class="opciones">
+          <input type="radio" name="tipo" id="t1" value="medianera"><label for="t1">Pared lateral o posterior ciega</label>
+          <input type="radio" name="tipo" id="t2" value="azotea"><label for="t2">Azotea</label>
+          <input type="radio" name="tipo" id="t3" value="cerco"><label for="t3">Cerco o terreno sin construir</label>
+          <input type="radio" name="tipo" id="t4" value="fachada"><label for="t4">Fachada que da a la calle</label>
+        </div>
+      </fieldset>
+      <fieldset class="pregunta">
+        <p>¿Qué zonificación tiene el predio?</p>
+        <div class="opciones">
+          <input type="radio" name="zona" id="z1" value="residencial"><label for="z1">Residencial (vivienda)</label>
+          <input type="radio" name="zona" id="z2" value="comercial"><label for="z2">Comercial</label>
+          <input type="radio" name="zona" id="z3" value="industrial"><label for="z3">Industrial</label>
+          <input type="radio" name="zona" id="z4" value="nose"><label for="z4">No lo sé</label>
+        </div>
+      </fieldset>
+      <fieldset class="pregunta">
+        <p>¿Esa cara tiene ventanas o ductos de luz?</p>
+        <div class="opciones">
+          <input type="radio" name="ventanas" id="v1" value="no"><label for="v1">No, es ciega</label>
+          <input type="radio" name="ventanas" id="v2" value="si"><label for="v2">Sí, tiene</label>
+        </div>
+      </fieldset>
+      <fieldset class="pregunta">
+        <p>¿Cómo está el muro hoy?</p>
+        <div class="opciones">
+          <input type="radio" name="estado" id="e1" value="crudo"><label for="e1">Ladrillo expuesto o descascarado</label>
+          <input type="radio" name="estado" id="e2" value="bueno"><label for="e2">Tarrajeado y pintado</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="veredicto" id="veredicto" hidden>
+      <div class="veredicto-cab"><h3 id="vTitulo"></h3></div>
+      <div class="veredicto-cuerpo">
+        <span class="dato"><span class="k">Qué revisamos en la visita</span><span class="v fuerte" id="vArea"></span></span>
+        <span class="dato"><span class="k">Condición que debe cumplirse</span><span class="v" id="vLimite"></span></span>
+        <span class="dato" style="margin-bottom:0"><span class="k">Base legal</span><span class="v" id="vBase"></span></span>
+        <p class="aviso" id="vAviso"></p>
+        <p style="margin:1.5rem 0 0"><button class="boton" type="button" id="btnWsp">Enviar mi muro por WhatsApp</button></p>
+        <p class="nota-btn">Te respondemos el mismo día para coordinar la visita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda">
+  <div class="wrap">
+    <h2>Qué pasa después</h2>
+    <ol class="pasos">
+      <li><span class="n">1</span><h3>Vamos a ver tu muro</h3><p>Medimos, tomamos fotos y te decimos cuánto se puede pagar por esa pared según el flujo de la vía.</p></li>
+      <li><span class="n">2</span><h3>Firmamos y tramitamos</h3><p>El contrato es tuyo y del inmueble. El permiso municipal lo gestionamos y lo pagamos nosotros.</p></li>
+      <li><span class="n">3</span><h3>Reparamos, pintamos y te pagamos</h3><p>Tarrajeo, pintura y mantenimiento por nuestra cuenta. Tú recibes el alquiler mensual mientras el muro esté ocupado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="banda banda--oscura">
+  <div class="wrap">
+    <h2>Lo que dice la norma, en simple</h2>
+    <p class="dicho" style="margin-top:1rem">La publicidad exterior en Lima se rige por la Ordenanza N.° 2682-MML, vigente desde diciembre de 2024. Esto es lo que más te importa como dueño:</p>
+    <ul class="razones">
+      <li><h3>Sin permiso no se pinta</h3><p>Cada anuncio necesita autorización de la Municipalidad de San Juan de Lurigancho. Nosotros hacemos el trámite antes de instalar nada.</p></li>
+      <li><h3>El muro tiene que estar bien</h3><p>La norma no permite publicidad en muros deteriorados (art. 50.2.a). Por eso primero lo reparamos y pintamos, sin costo para ti.</p></li>
+      <li><h3>Azoteas, solo en zona comercial o industrial</h3><p>En predios de zonificación residencial no se autorizan anuncios en la azotea (art. 39.1). La pared lateral sí puede calificar.</p></li>
+      <li><h3>La autorización no vence</h3><p>Es de vigencia indeterminada (art. 19). Una vez autorizado, el muro puede seguir generando alquiler mientras cumpla las condiciones.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cruce">
+  <div class="wrap">
+    <p>¿No tienes un muro, sino un negocio que quiere que lo vean?</p>
+    <button class="boton boton--claro" type="button" data-ir="anunciante">Ver el lado anunciante</button>
+  </div>
+</section>
+</main>
+
+<!-- ==================== VISTA: ANUNCIANTE ==================== -->
+<main id="vista-anunciante" hidden>
+<section class="wrap hero" id="inicio-anunciante">
+  <h1 style="max-width:16ch">El muro que tu cliente ve todos los días camino al paradero.</h1>
+  <p class="bajada" style="margin-top:1.35rem">Pintamos tu marca en medianeras, azoteas y cercos de San Juan de Lurigancho. Nosotros conseguimos el muro, hacemos el trámite municipal y lo mantenemos: tú solo eliges dónde quieres estar.</p>
+  <p style="margin-top:1.6rem"><a class="boton" href="#brief">Armar mi campaña</a></p>
+</section>
+
+<section class="banda banda--oscura">
+  <div class="wrap">
+    <h2>Por qué un muro y no un panel</h2>
+    <ul class="razones">
+      <li>
+        <h3>Solo espacios autorizados</h3>
+        <p>No instalamos nada sin la autorización de la municipalidad. Tu marca no queda expuesta a un retiro por un anuncio informal.</p>
+      </li>
+      <li>
+        <h3>La autorización no vence</h3>
+        <p>Con la Ordenanza N.° 2682-MML la autorización es de vigencia indeterminada: el espacio no se cae a mitad de campaña por un permiso vencido.</p>
+      </li>
+      <li>
+        <h3>Formatos para cada presupuesto</h3>
+        <p>Desde un cerco a la altura del peatón hasta la pared lateral completa de un edificio frente a la avenida.</p>
+      </li>
+      <li>
+        <h3>Hiperlocal de verdad</h3>
+        <p>No vendemos alcance nacional ni auditoría de audiencia. Vendemos la cuadra, la avenida y el paradero donde ya camina la gente que te compra.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda banda--cal">
+  <div class="wrap">
+    <h2>Los cuatro formatos, a escala</h2>
+    <p class="dicho" style="margin:1rem 0 2rem">Toca cada uno para ver qué permite la norma. La persona dibujada mide 1.70 m.</p>
+
+    <svg class="calle" viewBox="0 0 640 330" role="group" aria-label="Comparación a escala de cuatro formatos de publicidad en muro">
+      <rect x="0" y="0" width="640" height="330" fill="var(--cielo)"/>
+
+      <!-- viaducto Línea 1 -->
+      <g opacity=".85">
+        <rect x="0" y="120" width="640" height="10" fill="var(--concreto)"/>
+        <rect x="300" y="130" width="14" height="30" fill="var(--concreto)"/>
+        <text x="8" y="112" fill="var(--tinta)" opacity=".75" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 90,'wght' 600;font-size:13px">viaducto Línea 1</text>
+      </g>
+
+      <!-- suelo -->
+      <rect x="0" y="285" width="640" height="45" fill="var(--concreto)"/>
+
+      <!-- A: medianera -->
+      <g class="lote" data-f="medianera" tabindex="0" role="button" aria-label="Medianera ciega">
+        <rect x="14" y="80" width="146" height="205" fill="var(--pintura)"/>
+        <text x="26" y="150" fill="#F2EDE2" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 66,'wght' 900;font-size:34px">TU</text>
+        <text x="26" y="186" fill="var(--brocha)" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 66,'wght' 900;font-size:34px">MARCA</text>
+        <rect x="14" y="80" width="146" height="205" class="marcoSel"/>
+      </g>
+
+      <!-- B: azotea -->
+      <g class="lote" data-f="azotea" tabindex="0" role="button" aria-label="Azotea">
+        <rect x="182" y="176" width="134" height="109" fill="var(--pared-mortero)"/>
+        <rect x="196" y="210" width="24" height="26" fill="var(--cielo)"/>
+        <rect x="240" y="210" width="24" height="26" fill="var(--cielo)"/>
+        <rect x="182" y="122" width="134" height="54" fill="var(--pintura)"/>
+        <text x="192" y="160" fill="var(--brocha)" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 66,'wght' 900;font-size:30px">MARCA</text>
+        <rect x="182" y="122" width="134" height="163" class="marcoSel"/>
+      </g>
+
+      <!-- C: cerco -->
+      <g class="lote" data-f="cerco" tabindex="0" role="button" aria-label="Cerco o terreno sin construir">
+        <rect x="338" y="240" width="130" height="45" fill="var(--pintura)"/>
+        <text x="348" y="272" fill="var(--brocha)" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 66,'wght' 900;font-size:26px">MARCA</text>
+        <rect x="338" y="240" width="130" height="45" class="marcoSel"/>
+      </g>
+
+      <!-- D: fachada primer piso -->
+      <g class="lote" data-f="fachada" tabindex="0" role="button" aria-label="Primer piso de fachada">
+        <rect x="492" y="163" width="134" height="122" fill="var(--pared-mortero)"/>
+        <rect x="506" y="180" width="26" height="28" fill="var(--cielo)"/>
+        <rect x="552" y="180" width="26" height="28" fill="var(--cielo)"/>
+        <rect x="506" y="240" width="90" height="45" fill="var(--pintura)"/>
+        <text x="514" y="272" fill="var(--brocha)" style="font-family:Archivo,Arial,sans-serif;font-variation-settings:'wdth' 66,'wght' 900;font-size:22px">MARCA</text>
+        <rect x="492" y="163" width="134" height="122" class="marcoSel"/>
+      </g>
+
+      <!-- persona 1.70 m -->
+      <g fill="var(--tinta)" opacity=".8">
+        <circle cx="478" cy="265" r="4.5"/>
+        <rect x="475.5" y="270" width="5" height="15"/>
+      </g>
+    </svg>
+
+    <div class="pieCalle" aria-live="polite">
+      <h3 id="fTitulo">Medianera ciega</h3>
+      <p id="fTexto">La pared lateral o posterior de un edificio, sin ventanas. Es el formato más grande que ofrecemos y el que más se ve desde la avenida.</p>
+      <span class="lim" id="fLimite">Sin ventanas ni ductos de luz · medidas según la visita técnica</span>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="brief">
+  <div class="wrap">
+    <h2>Arma tu campaña</h2>
+    <p class="dicho" style="margin:1rem 0 2.25rem">Estamos firmando los primeros muros del distrito. Dinos dónde quieres estar y salimos a conseguir esa pared primero.</p>
+
+    <form id="formAnun" autocomplete="off">
+      <fieldset class="pregunta">
+        <p>¿En qué corredor quieres estar? Puedes marcar varios.</p>
+        <div class="opciones">
+          <input type="checkbox" name="corredor" id="c1" value="Próceres de la Independencia (Caja de Agua a Los Postes)"><label for="c1">Próceres, de Caja de Agua a Los Postes</label>
+          <input type="checkbox" name="corredor" id="c2" value="Próceres y Fernando Wiesse (Canto Grande a Bayóvar)"><label for="c2">Próceres y Wiesse, de Canto Grande a Bayóvar</label>
+          <input type="checkbox" name="corredor" id="c3" value="Av. Gran Chimú (Zárate)"><label for="c3">Gran Chimú, en Zárate</label>
+          <input type="checkbox" name="corredor" id="c4" value="Av. Canto Grande"><label for="c4">Canto Grande</label>
+          <input type="checkbox" name="corredor" id="c5" value="Av. Las Flores de Primavera"><label for="c5">Las Flores de Primavera</label>
+          <input type="checkbox" name="corredor" id="c6" value="Av. José Carlos Mariátegui (Huáscar)"><label for="c6">José Carlos Mariátegui, en Huáscar</label>
+          <input type="checkbox" name="corredor" id="c7" value="Todavía no lo tengo claro"><label for="c7">Todavía no lo tengo claro</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pregunta">
+        <p>¿Qué formato te sirve?</p>
+        <div class="opciones">
+          <input type="radio" name="formato" id="f1" value="medianera"><label for="f1">Medianera completa</label>
+          <input type="radio" name="formato" id="f2" value="azotea"><label for="f2">Azotea frente al tren</label>
+          <input type="radio" name="formato" id="f3" value="cerco"><label for="f3">Cerco a pie de vereda</label>
+          <input type="radio" name="formato" id="f4" value="fachada"><label for="f4">Primer piso de fachada</label>
+          <input type="radio" name="formato" id="f5" value="recomienden"><label for="f5">Recomiéndenme ustedes</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pregunta">
+        <p>¿Por cuánto tiempo?</p>
+        <div class="opciones">
+          <input type="radio" name="tiempo" id="d1" value="1 a 3 meses"><label for="d1">1 a 3 meses</label>
+          <input type="radio" name="tiempo" id="d2" value="6 meses"><label for="d2">6 meses</label>
+          <input type="radio" name="tiempo" id="d3" value="12 meses"><label for="d3">12 meses</label>
+          <input type="radio" name="tiempo" id="d4" value="permanente"><label for="d4">Permanente</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pregunta">
+        <p>¿Quién anuncia?</p>
+        <div class="opciones">
+          <input type="radio" name="quien" id="q1" value="negocio del distrito"><label for="q1">Un negocio del distrito</label>
+          <input type="radio" name="quien" id="q2" value="marca regional o nacional"><label for="q2">Una marca regional o nacional</label>
+          <input type="radio" name="quien" id="q3" value="campaña puntual"><label for="q3">Una campaña puntual</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="veredicto" id="resumen" hidden>
+      <div class="veredicto-cab"><h3>Tu brief está listo</h3></div>
+      <div class="veredicto-cuerpo">
+        <span class="dato"><span class="k">Dónde</span><span class="v" id="rCorredor"></span></span>
+        <span class="dato"><span class="k">Formato</span><span class="v fuerte" id="rFormato"></span></span>
+        <span class="dato" style="margin-bottom:0"><span class="k">Plazo</span><span class="v" id="rTiempo"></span></span>
+        <p class="aviso">Todavía no publicamos tarifas: cada muro se cotiza por el flujo de su vía. La primera marca de cada corredor entra con condiciones de fundador, porque su brief es el que nos dice dónde conseguir la pared.</p>
+        <p style="margin:1.5rem 0 0"><button class="boton boton--claro" type="button" id="btnWspAnun">Enviar mi brief por WhatsApp</button></p>
+        <p class="nota-btn">Te respondemos el mismo día con lo que hay y lo que podemos conseguir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cruce">
+  <div class="wrap">
+    <p>¿Y si además tienes una pared que podría estar cobrando alquiler?</p>
+    <button class="boton" type="button" data-ir="dueno">Ver el lado del dueño de muro</button>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <span class="marca">fachada<span>.pe</span></span>
+    <p>Fachada.pe está levantando su primer inventario en San Juan de Lurigancho. Todavía no publicamos tarifas: cada muro se cotiza por el flujo de su vía.</p>
+    <p style="margin-top:.8rem">Las reglas que usan el calificador y el comparador salen de la Ordenanza N.° 2682-MML (diciembre de 2024), que regula la ubicación de elementos de publicidad exterior en la provincia de Lima. La autorización la otorga la Municipalidad Distrital de San Juan de Lurigancho. Ambas herramientas son orientativas: las medidas exactas de cada muro se confirman en la visita técnica y no reemplazan la resolución municipal.</p>
+    <p style="margin-top:.8rem">Un proyecto de POLITON · <a href="https://wa.me/51920659982">920 659 982</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var WHATSAPP = "51920659982";
+
+  /* ---------- cambio de vista ---------- */
+  var vistas = {
+    dueno: document.getElementById("vista-dueno"),
+    anunciante: document.getElementById("vista-anunciante")
+  };
+  var btnCambiar = document.getElementById("cambiarVista");
+  var actual = "dueno";
+
+  function ir(v, scroll){
+    actual = v;
+    vistas.dueno.hidden = (v !== "dueno");
+    vistas.anunciante.hidden = (v !== "anunciante");
+    btnCambiar.textContent = (v === "dueno") ? "Soy una marca" : "Tengo un muro";
+    document.title = (v === "dueno")
+      ? "Fachada.pe — Alquila tu pared en San Juan de Lurigancho"
+      : "Fachada.pe — Anuncia en un muro de San Juan de Lurigancho";
+    if (history.replaceState){
+      history.replaceState(null, "", v === "anunciante" ? "#anunciantes" : location.pathname + location.search);
+    }
+    if (scroll) window.scrollTo(0, 0);
+  }
+  btnCambiar.addEventListener("click", function(){
+    ir(actual === "dueno" ? "anunciante" : "dueno", true);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"), function(b){
+    b.addEventListener("click", function(){ ir(b.getAttribute("data-ir"), true); });
+  });
+  ir(location.hash === "#anunciantes" ? "anunciante" : "dueno", false);
+
+  /* ---------- muro interactivo ---------- */
+  var rango = document.getElementById("wipeRange");
+  var wipeRect = document.getElementById("wipeRect");
+  var brochaRect = document.getElementById("brocha");
+  var leyenda = document.getElementById("leyendaMuro");
+
+  function pintar(){
+    var pct = Number(rango.value) / 100;
+    var w = Math.round(480 * pct);
+    wipeRect.setAttribute("width", String(w));
+    brochaRect.setAttribute("x", String(Math.max(0, w - 6)));
+    if (pct < 0.35){
+      leyenda.innerHTML = "<b>Ladrillo expuesto.</b> Así como está, la norma no permite colocar publicidad: solo se autoriza si el muro se repara primero.";
+    } else if (pct < 0.85){
+      leyenda.innerHTML = "<b>A medio tarrajear.</b> Ese arreglo es la parte que nosotros pagamos, no tú.";
+    } else {
+      leyenda.innerHTML = "<b>Muro terminado.</b> Queda pintado, parejo y con una marca pagando alquiler por estar ahí.";
+    }
+  }
+  rango.addEventListener("input", pintar);
+  pintar();
+
+  /* ---------- calificador ---------- */
+  var ORD = "Ordenanza N.° 2682-MML";
+  function evaluar(r){
+    if (r.tipo === "medianera" && r.ventanas === "si"){
+      return {estado:"no", titulo:"Esa cara no la ofrecemos",
+        area:"Otra cara del inmueble o la azotea",
+        limite:"No colocamos anuncios que tapen ventanas o ductos de luz.",
+        base:"Criterio de Fachada.pe",
+        aviso:"Aun así conviene que hablemos: puede haber otra pared o un cerco que sí sirva."};
+    }
+    if (r.tipo === "azotea"){
+      if (r.zona === "residencial"){
+        return {estado:"no", titulo:"La azotea no califica",
+          area:"Una pared lateral ciega del mismo inmueble",
+          limite:"Solo se permiten anuncios en azoteas de predios con zonificación comercial o industrial.",
+          base: ORD + ", art. 39.1",
+          aviso:"Si tu casa tiene una pared lateral sin ventanas frente a una avenida, esa sí puede calificar."};
+      }
+      if (r.zona === "nose"){
+        return {estado:"limitado", titulo:"Depende de la zonificación",
+          area:"La zonificación del predio, el área y la estructura",
+          limite:"La azotea solo califica si el predio tiene zonificación comercial o industrial.",
+          base: ORD + ", art. 39.1",
+          aviso:"No te preocupes si no la conoces: con tu dirección la revisamos nosotros en el plano de zonificación."};
+      }
+      return {estado:"si", titulo:"Puede calificar",
+        area:"El área, la altura y la estructura del anuncio",
+        limite:"Tu predio tiene zonificación comercial o industrial, que es donde la norma permite anuncios en azotea.",
+        base: ORD + ", art. 39.1",
+        aviso:"Las azoteas frente al viaducto de la Línea 1 son de las más buscadas por los anunciantes."};
+    }
+    var nombres = {medianera:"La pared lateral ciega", cerco:"El cerco", fachada:"La fachada"};
+    return {estado:"si", titulo:"Puede calificar",
+      area:"El área, la ubicación exacta y la visibilidad desde la vía",
+      limite: nombres[r.tipo] + " debe cumplir las medidas y la ubicación que fija la norma; las confirmamos en la visita técnica.",
+      base: ORD,
+      aviso: r.tipo === "medianera" ? "Una pared lateral sin ventanas frente a una avenida es el formato que más buscan los anunciantes." : "Cuanto más tránsito tenga la vía, más se puede pagar por el espacio."};
+  }
+
+  var formDueno = document.getElementById("formDueno");
+  var caja = document.getElementById("veredicto");
+  var resultado = null, respuestas = null;
+
+  function mostrarVeredicto(){
+    var d = new FormData(formDueno);
+    var r = {tipo:d.get("tipo"), zona:d.get("zona"), ventanas:d.get("ventanas"), estado:d.get("estado")};
+    if (!(r.tipo && r.zona && r.ventanas && r.estado)) return;
+    respuestas = r; resultado = evaluar(r);
+
+    document.getElementById("vTitulo").textContent = resultado.titulo;
+    document.getElementById("vArea").textContent = resultado.area;
+    document.getElementById("vLimite").textContent = resultado.limite;
+    document.getElementById("vBase").textContent = resultado.base;
+
+    var aviso = resultado.aviso;
+    if (r.estado === "crudo"){
+      aviso = "Tu muro está deteriorado: la norma no permite publicidad en muros en ese estado (" + ORD + ", art. 50.2.a). Por eso primero lo reparamos y pintamos, sin costo para ti. " + aviso;
+    }
+    document.getElementById("vAviso").textContent = aviso;
+    caja.hidden = false;
+    caja.setAttribute("data-estado", resultado.estado);
+    requestAnimationFrame(function(){ caja.setAttribute("data-visible","1"); });
+    try { localStorage.setItem("fachada:dueno:v3", JSON.stringify(r)); } catch(e){}
+  }
+  formDueno.addEventListener("change", mostrarVeredicto);
+
+  try {
+    var g = JSON.parse(localStorage.getItem("fachada:dueno:v3") || "null");
+    if (g){
+      Object.keys(g).forEach(function(k){
+        var el = formDueno.querySelector('input[name="'+k+'"][value="'+g[k]+'"]');
+        if (el) el.checked = true;
+      });
+      mostrarVeredicto();
+    }
+  } catch(e){}
+
+  /* ---------- comparador de formatos ---------- */
+  var FORMATOS = {
+    medianera:{t:"Medianera ciega",
+      d:"La pared lateral o posterior de un edificio, sin ventanas. Es el formato más grande que ofrecemos y el que más se ve desde la avenida.",
+      l:"Sin ventanas ni ductos de luz · medidas según la visita técnica"},
+    azotea:{t:"Azotea",
+      d:"Estructura sobre el techo. Se lee desde lejos y, en el corredor de Próceres, queda a la altura de los pasajeros del viaducto de la Línea 1.",
+      l:"Solo en zonificación comercial o industrial · Ordenanza N.° 2682-MML, art. 39.1"},
+    cerco:{t:"Cerco o terreno sin construir",
+      d:"A pie de vereda, a la altura del peatón. Funciona para el negocio que quiere que lo encuentren caminando, no manejando.",
+      l:"A la altura del peatón · medidas según la visita técnica"},
+    fachada:{t:"Primer piso de fachada",
+      d:"Junto a la puerta del local. Es el formato más cercano al cliente que ya pasa por la cuadra.",
+      l:"Medidas según la Ordenanza N.° 2682-MML"}
+  };
+  var lotes = document.querySelectorAll(".lote");
+  var fT = document.getElementById("fTitulo"), fD = document.getElementById("fTexto"), fL = document.getElementById("fLimite");
+
+  function elegirFormato(clave, marcarForm){
+    var f = FORMATOS[clave];
+    fT.textContent = f.t; fD.textContent = f.d; fL.textContent = f.l;
+    Array.prototype.forEach.call(lotes, function(l){
+      l.setAttribute("data-sel", l.getAttribute("data-f") === clave ? "1" : "0");
+    });
+    if (marcarForm){
+      var el = document.querySelector('#formAnun input[name="formato"][value="'+clave+'"]');
+      if (el && !el.checked){ el.checked = true; mostrarResumen(); }
+    }
+  }
+  Array.prototype.forEach.call(lotes, function(l){
+    var clave = l.getAttribute("data-f");
+    l.addEventListener("click", function(){ elegirFormato(clave, true); });
+    l.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); elegirFormato(clave, true); }
+    });
+  });
+  elegirFormato("medianera", false);
+
+  /* ---------- brief del anunciante ---------- */
+  var NOM_F = {medianera:"medianera completa", azotea:"azotea frente al tren",
+    cerco:"cerco a pie de vereda", fachada:"primer piso de fachada", recomienden:"a recomendar por ustedes"};
+
+  var formAnun = document.getElementById("formAnun");
+  var resumen = document.getElementById("resumen");
+  var brief = null;
+
+  function mostrarResumen(){
+    var d = new FormData(formAnun);
+    var corredores = d.getAll("corredor");
+    var formato = d.get("formato"), tiempo = d.get("tiempo"), quien = d.get("quien");
+    if (!(corredores.length && formato && tiempo && quien)) return;
+
+    brief = {corredores:corredores, formato:formato, tiempo:tiempo, quien:quien};
+    document.getElementById("rCorredor").textContent = corredores.join(" · ");
+    document.getElementById("rFormato").textContent = NOM_F[formato].charAt(0).toUpperCase() + NOM_F[formato].slice(1);
+    document.getElementById("rTiempo").textContent = tiempo;
+    resumen.hidden = false;
+    requestAnimationFrame(function(){ resumen.setAttribute("data-visible","1"); });
+    try { localStorage.setItem("fachada:brief", JSON.stringify(brief)); } catch(e){}
+  }
+  formAnun.addEventListener("change", mostrarResumen);
+
+  try {
+    var b = JSON.parse(localStorage.getItem("fachada:brief") || "null");
+    if (b){
+      b.corredores.forEach(function(v){
+        var el = formAnun.querySelector('input[name="corredor"][value="'+v+'"]');
+        if (el) el.checked = true;
+      });
+      ["formato","tiempo","quien"].forEach(function(k){
+        var el = formAnun.querySelector('input[name="'+k+'"][value="'+b[k]+'"]');
+        if (el) el.checked = true;
+      });
+      mostrarResumen();
+      if (FORMATOS[b.formato]) elegirFormato(b.formato, false);
+    }
+  } catch(e){}
+
+  /* ---------- contacto ---------- */
+  var toast = document.getElementById("toast"), tid;
+  function avisar(txt){
+    toast.textContent = txt; toast.hidden = false;
+    clearTimeout(tid); tid = setTimeout(function(){ toast.hidden = true; }, 5200);
+  }
+  function contactar(mensaje){
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+    var w = window.open(url, "_blank", "noopener");
+    if (!w) avisar("Tu navegador bloqueó la ventana. Escríbenos al 920 659 982.");
+  }
+
+  var NOM_T = {medianera:"pared lateral ciega", azotea:"azotea",
+    cerco:"cerco o terreno sin construir", fachada:"fachada a la calle"};
+
+  document.getElementById("btnWsp").addEventListener("click", function(){
+    if (!resultado) return;
+    contactar("Hola Fachada.pe. Revisé mi muro en la página:\n\n"
+      + "• Tipo: " + NOM_T[respuestas.tipo] + "\n"
+      + "• Zonificación: " + ({residencial:"residencial", comercial:"comercial", industrial:"industrial", nose:"no la sé"})[respuestas.zona] + "\n"
+      + "• Ventanas en esa cara: " + (respuestas.ventanas === "si" ? "sí" : "no") + "\n"
+      + "• Estado: " + (respuestas.estado === "crudo" ? "ladrillo expuesto" : "tarrajeado y pintado") + "\n"
+      + "• Resultado: " + resultado.titulo + "\n\n"
+      + "Mi dirección es: ");
+  });
+
+  document.getElementById("btnWspAnun").addEventListener("click", function(){
+    if (!brief) return;
+    contactar("Hola Fachada.pe. Quiero anunciar en San Juan de Lurigancho:\n\n"
+      + "• Corredores: " + brief.corredores.join("; ") + "\n"
+      + "• Formato: " + NOM_F[brief.formato] + "\n"
+      + "• Plazo: " + brief.tiempo + "\n"
+      + "• Anuncia: " + brief.quien + "\n\n"
+      + "Mi negocio o marca es: ");
+  });
+
+})();
+</script>
+</body>
+</html>
