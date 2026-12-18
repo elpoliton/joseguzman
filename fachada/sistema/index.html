@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FachadaGest · Prototipo del sistema de Fachada.pe</title>
+<meta name="description" content="Prototipo navegable de FachadaGest, el sistema web de Fachada.pe para gestionar el inventario de muros publicitarios y los expedientes municipales. Datos de ejemplo.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://politon.pe/joseguzman/fachada/sistema/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fachada.pe">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://politon.pe/joseguzman/fachada/sistema/">
+<meta property="og:title" content="FachadaGest · Prototipo del sistema de Fachada.pe">
+<meta property="og:description" content="Recorre el prototipo: tablero, calificación de inmuebles según la Ordenanza N.° 2682-MML, control de plazos de expedientes y asignación de espacios. Datos de ejemplo.">
+<meta property="og:image" content="https://politon.pe/joseguzman/fachada/sistema/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tablero del prototipo FachadaGest con indicadores de inmuebles y expedientes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#004E7A">
+<style>
+:root{--azul:#004E7A;--azul2:#0B6A9E;--lad:#A83417;--tinta:#1B2530;--gris:#5B6670;--borde:#D6DEE4;--fondo:#F3F6F8;--ok:#2E7D57;--roj:#B3261E;--osc:#0E2433}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo)}
+body{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:var(--tinta);font-size:14px;line-height:1.45}
+button,input,select{font:inherit}
+.aviso-proto{background:#FFF4D6;color:#6B4C00;font-size:12.5px;padding:7px 16px;text-align:center;border-bottom:1px solid #EBD9A6}
+.aviso-proto a{color:#6B4C00}
+.app{display:flex;min-height:calc(100vh - 33px)}
+.side{width:236px;background:var(--osc);color:#C9D6DF;flex:none;padding:20px 0}
+.brand{font-size:20px;font-weight:700;color:#fff;padding:0 20px 18px;border-bottom:1px solid #22394A;letter-spacing:-.3px}
+.brand span{color:#F2B9A8}
+.nav{padding:12px 0;display:flex;flex-direction:column}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 20px;color:#C9D6DF;text-decoration:none;border-left:4px solid transparent}
+.nav a:hover{background:#12304A;color:#fff}
+.nav a.act{background:#163A52;color:#fff;border-left-color:#F2B9A8}
+.nav b{display:inline-block;width:28px;font-size:11px;color:#7FA3BB}
+.navh{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6E8899;padding:14px 20px 4px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{min-height:58px;background:#fff;border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 26px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0}
+.rol{color:var(--gris);font-size:13px}.rol b{color:var(--tinta)}
+.cont{padding:22px 26px 40px}
+.tag{font-size:10.5px;color:#fff;background:var(--lad);border-radius:3px;padding:2px 7px;margin-left:8px;vertical-align:middle;letter-spacing:.03em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:14px 16px}
+.kpi .n{font-size:30px;font-weight:700;margin:2px 0}.kpi .l{color:var(--gris);font-size:13px}
+.kpi.r .n{color:var(--roj)}.kpi.a .n{color:#B57F00}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:18px}
+.box h2{margin:0 0 12px;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 11px;font-size:13px}.bar .t{width:170px;flex:none}
+.bar .tr{flex:1;background:#EEF2F5;border-radius:4px;height:18px}.bar .f{height:18px;border-radius:4px;background:var(--azul2)}
+.bar .v{width:26px;text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--gris);font-weight:700;border-bottom:1px solid var(--borde);padding:8px 6px}
+td{border-bottom:1px solid #EDF1F4;padding:9px 6px;vertical-align:top}
+.tabla-scroll{overflow-x:auto}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pv{background:#E3F2EA;color:var(--ok)}.pa{background:#FFF1CC;color:#8A6100}.pr{background:#FBE3E0;color:var(--roj)}.pg{background:#E8EEF2;color:#3F5566}
+.nota{font-size:12px;color:var(--gris);margin:10px 0 0}
+.btn{display:inline-block;border:0;background:var(--azul);color:#fff;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:#003C5E}
+.btn2{display:inline-block;border:1px solid var(--azul);background:#fff;color:var(--azul);border-radius:6px;padding:9px 15px;font-weight:700;cursor:pointer}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 5px}
+.in{width:100%;border:1px solid #B9C5CE;border-radius:6px;padding:9px 11px;margin:0 0 13px;background:#fff;color:var(--tinta)}
+.in:focus,.btn:focus-visible,.btn2:focus-visible,.nav a:focus-visible{outline:3px solid #F2B9A8;outline-offset:2px}
+.res{border:2px solid var(--borde);border-radius:8px;padding:16px;background:#fff}
+.res .h{font-size:18px;font-weight:700;margin-bottom:6px}
+.res.si{border-color:var(--ok);background:#F0F8F3}.res.si .h{color:var(--ok)}
+.res.rep{border-color:#B57F00;background:#FFF8E6}.res.rep .h{color:#7A5400}
+.res.no{border-color:var(--roj);background:#FDF1EF}.res.no .h{color:var(--roj)}
+.res .base{font-size:12.5px;color:var(--gris);margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{padding:7px 14px;border-radius:20px;background:#fff;border:1px solid var(--borde);cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.msg{margin-top:12px;padding:12px 14px;border-radius:6px;font-size:13.5px}
+.msg.ok{background:#E3F2EA;color:#1F5C3F}.msg.err{background:#FBE3E0;color:#8E1E17}
+.dos{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.reportes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reportes .box p{color:var(--gris);font-size:13px;margin:0 0 12px}
+.map{height:150px;border:1px solid var(--borde);border-radius:6px;background:#E9EEE6;margin-bottom:13px;overflow:hidden}
+/* login */
+.login{display:flex;min-height:calc(100vh - 33px)}
+.lg-l{width:46%;background:var(--azul);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.lg-l .brand{border:0;padding:0;font-size:28px}
+.lg-l h1{font-size:30px;line-height:1.2;margin:0 0 14px}.lg-l p{font-size:16px;opacity:.88;margin:0}
+.lg-r{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:36px;width:100%;max-width:410px}
+.card h2{margin:0 0 4px;font-size:22px}.card .sub{color:var(--gris);margin:0 0 22px}
+.pantalla[hidden]{display:none}
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .side{width:auto;padding:10px 0}
+  .brand{padding:0 16px 8px;border:0}
+  .nav{flex-direction:row;overflow-x:auto;padding:0 8px}
+  .nav a{border-left:0;border-bottom:3px solid transparent;padding:8px 12px;white-space:nowrap}
+  .nav a.act{border-bottom-color:#F2B9A8}
+  .navh{display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.dos,.reportes,.form{grid-template-columns:1fr}
+  .cont{padding:16px}
+  .top{padding:10px 16px}
+  .login{flex-direction:column}.lg-l{width:auto;padding:28px 20px;gap:18px}
+  .bar .t{width:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aviso-proto">Prototipo con <b>datos de ejemplo</b> · Proyecto Productivo 1A · <a href="../">Volver a la web de Fachada.pe</a></div>
+
+<!-- ===== Inicio de sesión ===== -->
+<section class="pantalla login" id="p-ingresar" aria-label="Inicio de sesión">
+  <div class="lg-l">
+    <div class="brand">fachada<span>.pe</span> · Gest</div>
+    <div>
+      <h1>Inventario publicitario y expedientes municipales en un solo lugar</h1>
+      <p>Registra inmuebles, califícalos según la norma vigente, controla los plazos de autorización y asigna espacios a anunciantes.</p>
+    </div>
+    <p style="font-size:13px">San Juan de Lurigancho · Lima</p>
+  </div>
+  <div class="lg-r">
+    <form class="card" id="fLogin" novalidate>
+      <h2>Iniciar sesión</h2>
+      <p class="sub">Ingresa con tu cuenta de FachadaGest</p>
+      <label for="lCorreo">Correo electrónico</label>
+      <input class="in" id="lCorreo" type="email" value="demo@fachada.pe" autocomplete="off">
+      <label for="lClave">Contraseña</label>
+      <input class="in" id="lClave" type="password" value="demo1234" autocomplete="off">
+      <label for="lRol">Entrar como (solo en el prototipo)</label>
+      <select class="in" id="lRol">
+        <option value="Administrador">Administrador</option>
+        <option value="Gestor de campo">Gestor de campo</option>
+        <option value="Comercial">Comercial</option>
+      </select>
+      <button class="btn" type="submit" style="width:100%">Ingresar</button>
+      <p class="nota" id="lMsg">Tras 5 intentos fallidos, la cuenta se bloquea por 15 minutos (RF-01).</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Aplicación ===== -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">fachada<span>.pe</span> · Gest</div>
+    <nav class="nav" aria-label="Módulos">
+      <a href="#tablero" data-p="tablero"><b>⌂</b>Tablero</a>
+      <div class="navh">Módulos</div>
+      <a href="#inventario" data-p="inventario"><b>M2</b>Inventario</a>
+      <a href="#expedientes" data-p="expedientes"><b>M3</b>Expedientes</a>
+      <a href="#comercial" data-p="comercial"><b>M4</b>Comercial</a>
+      <a href="#reportes" data-p="reportes"><b>M5</b>Reportes</a>
+      <div class="navh">Administración</div>
+      <a href="#parametros" data-p="parametros"><b>M1</b>Usuarios y parámetros</a>
+      <a href="#ingresar" data-p="salir"><b>⏻</b>Cerrar sesión</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="top"><h1 id="tTitulo">Tablero general</h1><div class="rol">Rol: <b id="tRol">Administrador</b></div></div>
+    <div class="cont">
+
+      <!-- Tablero -->
+      <section class="pantalla" id="p-tablero">
+        <div class="kpis">
+          <div class="kpi"><div class="l">Inmuebles registrados</div><div class="n">42</div><div class="l">31 califican</div></div>
+          <div class="kpi"><div class="l">Expedientes en trámite</div><div class="n" id="kTram">6</div><div class="l">en la municipalidad</div></div>
+          <div class="kpi a"><div class="l">Plazos por vencer</div><div class="n" id="kVen">0</div><div class="l">12 a 14 días hábiles</div></div>
+          <div class="kpi r"><div class="l">Plazos vencidos</div><div class="n" id="kRoj">0</div><div class="l">aplica silencio positivo</div></div>
+        </div>
+        <div class="grid2">
+          <div class="box"><h2>Inmuebles que califican por corredor</h2>
+            <div class="bar"><span class="t">Próceres de la Independencia</span><div class="tr"><div class="f" style="width:86%"></div></div><span class="v">14</span></div>
+            <div class="bar"><span class="t">Fernando Wiesse</span><div class="tr"><div class="f" style="width:49%"></div></div><span class="v">8</span></div>
+            <div class="bar"><span class="t">Gran Chimú</span><div class="tr"><div class="f" style="width:31%"></div></div><span class="v">5</span></div>
+            <div class="bar"><span class="t">Canto Grande</span><div class="tr"><div class="f" style="width:18%"></div></div><span class="v">3</span></div>
+            <div class="bar"><span class="t">Las Flores de Primavera</span><div class="tr"><div class="f" style="width:6%"></div></div><span class="v">1</span></div>
+            <p class="nota">Sirve para decidir en qué corredor seguir captando (FP-09).</p>
+          </div>
+          <div class="box"><h2>Estado de los espacios autorizados</h2>
+            <table><thead><tr><th>Estado</th><th>Espacios</th></tr></thead><tbody>
+              <tr><td><span class="pill pv">Ocupado</span></td><td>6</td></tr>
+              <tr><td><span class="pill pg">Disponible</span></td><td>4</td></tr>
+              <tr><td><span class="pill pa">Pintura pendiente</span></td><td>2</td></tr>
+            </tbody></table>
+            <p class="nota">Briefs de anunciantes sin espacio asignado: <b>3</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventario -->
+      <section class="pantalla" id="p-inventario" hidden>
+        <div class="dos">
+          <form class="box" id="fInm" novalidate>
+            <h2>Registrar y calificar inmueble (FP-03 y FP-04)</h2>
+            <div class="form">
+              <div><label for="iDni">DNI del propietario</label><input class="in" id="iDni" inputmode="numeric" maxlength="8" value="40000012"></div>
+              <div><label for="iDir">Dirección</label><input class="in" id="iDir" value="Av. Próceres de la Independencia, cdra. de ejemplo"></div>
+              <div><label for="iTipo">Tipo de superficie</label>
+                <select class="in" id="iTipo"><option value="1">Azotea</option><option value="2">Medianera (pared lateral ciega)</option><option value="3">Cerco o terreno</option><option value="4">Fachada</option></select></div>
+              <div><label for="iZona">Zonificación del predio</label>
+                <select class="in" id="iZona"><option value="1">Residencial</option><option value="2" selected>Comercial</option><option value="3">Industrial</option></select></div>
+              <div><label for="iPisos">Número de pisos</label><input class="in" id="iPisos" type="number" min="0" value="3"></div>
+              <div><label for="iArea">Área solicitada (m²)</label><input class="in" id="iArea" type="number" min="0" step="0.5" value="12"></div>
+              <div><label for="iVanos">¿La cara tiene ventanas o vanos?</label>
+                <select class="in" id="iVanos"><option value="N">No</option><option value="S">Sí</option></select></div>
+              <div><label for="iDet">Estado del muro</label>
+                <select class="in" id="iDet"><option value="S">Deteriorado (sin tarrajeo)</option><option value="N">En buen estado</option></select></div>
+            </div>
+            <label>Ubicación (marcar en el mapa)</label>
+            <div class="map" aria-hidden="true"><svg width="100%" height="150" viewBox="0 0 600 150" preserveAspectRatio="xMinYMid slice"><path d="M0 85 L600 62" stroke="#fff" stroke-width="16"/><path d="M180 0 L205 150" stroke="#fff" stroke-width="9"/><path d="M420 0 L402 150" stroke="#fff" stroke-width="9"/><text x="14" y="112" font-size="12" fill="#6B7468" font-family="Arial">Av. Próceres de la Independencia</text><circle cx="300" cy="66" r="11" fill="#A83417"/><circle cx="300" cy="66" r="4" fill="#fff"/></svg></div>
+            <button class="btn" type="submit">Guardar inmueble</button>
+            <p class="msg" id="iMsg" hidden></p>
+          </form>
+          <div>
+            <div class="res" id="iRes" aria-live="polite"><div class="h" id="iResT"></div><div id="iResD"></div><div class="base" id="iResB"></div></div>
+            <div class="box" style="margin-top:16px"><h2>Cómo califica el sistema</h2>
+              <p class="nota" style="margin:0">El resultado cambia al instante con cada dato. Usa la tabla de parámetros de M1 (FP-02): si la ordenanza cambia, se actualizan los parámetros y no el programa. Es la lógica del subproceso «Calificar inmueble» del capítulo III.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expedientes -->
+      <section class="pantalla" id="p-expedientes" hidden>
+        <div class="tabs" role="tablist" aria-label="Filtrar expedientes">
+          <button type="button" class="on" data-f="tramite">En trámite</button>
+          <button type="button" data-f="autorizado">Autorizados</button>
+          <button type="button" data-f="todos">Todos</button>
+        </div>
+        <div class="box tabla-scroll">
+          <table><thead><tr><th>Expediente</th><th>Inmueble</th><th>Tipo</th><th>Presentado</th><th>Días hábiles</th><th>Plazo (15 días)</th><th>Responsable</th></tr></thead>
+          <tbody id="eFilas"></tbody></table>
+          <p class="nota" id="eNota"></p>
+        </div>
+      </section>
+
+      <!-- Comercial -->
+      <section class="pantalla" id="p-comercial" hidden>
+        <div class="dos">
+          <form class="box" id="fAsig" novalidate>
+            <h2>Asignar un espacio a un anunciante (FP-08)</h2>
+            <label for="aEsp">Espacio</label>
+            <select class="in" id="aEsp"></select>
+            <label for="aAnun">Anunciante</label>
+            <select class="in" id="aAnun"><option>Ferretería de ejemplo S.A.C.</option><option>Instituto de ejemplo</option><option>Clínica dental de ejemplo</option></select>
+            <div class="form">
+              <div><label for="aIni">Fecha de inicio</label><input class="in" id="aIni" type="date" value="2027-01-04"></div>
+              <div><label for="aFin">Fecha de fin</label><input class="in" id="aFin" type="date" value="2027-03-31"></div>
+            </div>
+            <button class="btn" type="submit">Asignar espacio</button>
+            <p class="msg" id="aMsg" hidden></p>
+          </form>
+          <div class="box tabla-scroll"><h2>Contratos vigentes</h2>
+            <table><thead><tr><th>Espacio</th><th>Anunciante</th><th>Desde</th><th>Hasta</th></tr></thead><tbody id="aFilas"></tbody></table>
+            <p class="nota">Prueba: elige ESP-03 con fechas de febrero de 2027 y verás el aviso de cruce; elige ESP-05 y verás que no tiene autorización.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reportes -->
+      <section class="pantalla" id="p-reportes" hidden>
+        <div class="reportes">
+          <div class="box"><h2>Inventario por corredor</h2><p>Inmuebles registrados, calificados y ocupados por avenida.</p><button class="btn2" type="button" data-rep>PDF</button> <button class="btn2" type="button" data-rep>Excel</button></div>
+          <div class="box"><h2>Expedientes y plazos</h2><p>Trámites del periodo con sus días hábiles y su estado.</p><button class="btn2" type="button" data-rep>PDF</button> <button class="btn2" type="button" data-rep>Excel</button></div>
+          <div class="box"><h2>Contratos y alquileres</h2><p>Espacios ocupados, anunciantes y pagos a propietarios.</p><button class="btn2" type="button" data-rep>PDF</button> <button class="btn2" type="button" data-rep>Excel</button></div>
+        </div>
+        <p class="msg ok" id="rMsg" hidden></p>
+      </section>
+
+      <!-- Parámetros -->
+      <section class="pantalla" id="p-parametros" hidden>
+        <div class="box tabla-scroll"><h2>Parámetros normativos (FP-02) <span class="tag">VALORES DE EJEMPLO</span></h2>
+          <table><thead><tr><th>Tipo</th><th>Zonificación permitida</th><th>Pisos</th><th>Área máxima (m²)</th><th>Base</th></tr></thead>
+          <tbody>
+            <tr><td>Azotea</td><td>Comercial, industrial</td><td>1 a 2</td><td>10</td><td>Ord. N.° 2682-MML, art. 39.1</td></tr>
+            <tr><td>Azotea</td><td>Comercial, industrial</td><td>3 a más</td><td>20</td><td>Ord. N.° 2682-MML, art. 39.1</td></tr>
+            <tr><td>Medianera</td><td>Todas</td><td>1 a más</td><td>40</td><td>Ord. N.° 2682-MML</td></tr>
+            <tr><td>Cerco o terreno</td><td>Todas</td><td>0 a más</td><td>15</td><td>Ord. N.° 2682-MML</td></tr>
+            <tr><td>Fachada</td><td>Comercial, industrial</td><td>1 a más</td><td>8</td><td>Ord. N.° 2682-MML</td></tr>
+          </tbody></table>
+          <p class="nota">Las zonificaciones de azotea y la prohibición de muros deteriorados (art. 50.2.a) vienen de la ordenanza. Las áreas son <b>valores de ejemplo</b> para el prototipo: el administrador las reemplaza por las de la norma vigente.</p>
+        </div>
+        <div class="box tabla-scroll" style="margin-top:16px"><h2>Usuarios (FP-01)</h2>
+          <table><thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th></tr></thead><tbody>
+            <tr><td>Administrador de ejemplo</td><td>Administrador</td><td><span class="pill pv">Activo</span></td></tr>
+            <tr><td>Gestor 1</td><td>Gestor de campo</td><td><span class="pill pv">Activo</span></td></tr>
+            <tr><td>Gestor 2</td><td>Gestor de campo</td><td><span class="pill pv">Activo</span></td></tr>
+            <tr><td>Comercial 1</td><td>Comercial</td><td><span class="pill pg">Inactivo</span></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TITULOS = {tablero:"Tablero general", inventario:"Inventario › Registrar y calificar inmueble",
+    expedientes:"Expedientes municipales", comercial:"Comercial › Asignación de espacios",
+    reportes:"Reportes", parametros:"Usuarios y parámetros normativos"};
+  var rol = "Administrador";
+  try { rol = sessionStorage.getItem("fg-rol") || rol; } catch(e){}
+
+  function mostrar(p){
+    var app = document.getElementById("app"), login = document.getElementById("p-ingresar");
+    if (!p || p === "ingresar" || !TITULOS[p]){
+      app.hidden = true; login.hidden = false; return;
+    }
+    login.hidden = true; app.hidden = false;
+    Object.keys(TITULOS).forEach(function(k){ document.getElementById("p-"+k).hidden = (k !== p); });
+    document.querySelectorAll(".nav a").forEach(function(a){ a.classList.toggle("act", a.dataset.p === p); });
+    document.getElementById("tTitulo").textContent = TITULOS[p];
+    document.getElementById("tRol").textContent = rol;
+    document.title = TITULOS[p] + " · FachadaGest (prototipo)";
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", function(){ mostrar(location.hash.slice(1)); });
+
+  document.getElementById("fLogin").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = document.getElementById("lCorreo").value.trim(), k = document.getElementById("lClave").value;
+    var m = document.getElementById("lMsg");
+    if (!c || !k){ m.textContent = "Completa el correo y la contraseña."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){ m.textContent = "El correo no tiene un formato válido."; return; }
+    rol = document.getElementById("lRol").value;
+    try { sessionStorage.setItem("fg-rol", rol); } catch(err){}
+    location.hash = "tablero";
+  });
+
+  /* ---------- Calificación (FP-04) ---------- */
+  var PARAM = [ // tipo, zonas permitidas, pisoMin, pisoMax, areaMax (valores de ejemplo)
+    [1,[2,3],1,2,10],[1,[2,3],3,99,20],[2,[1,2,3],1,99,40],[3,[1,2,3],0,99,15],[4,[2,3],1,99,8]];
+  function areaMaxima(tipo, pisos){
+    for (var k = 0; k < PARAM.length; k++){
+      if (PARAM[k][0] === tipo && pisos >= PARAM[k][2] && pisos <= PARAM[k][3]) return PARAM[k][4];
+    }
+    return 0;
+  }
+  function zonaPermitida(tipo, zona){
+    for (var k = 0; k < PARAM.length; k++){ if (PARAM[k][0] === tipo) return PARAM[k][1].indexOf(zona) >= 0; }
+    return false;
+  }
+  function calificar(){
+    var tipo = +iTipo.value, zona = +iZona.value, pisos = +iPisos.value, area = +iArea.value;
+    var vanos = iVanos.value, det = iDet.value, caja = document.getElementById("iRes");
+    var t, d, b, cls;
+    if (!(pisos >= 0) || !(area > 0) || (tipo === 1 && pisos < 1)){
+      t = "Datos no válidos"; d = "Revisa el número de pisos y el área (una azotea necesita al menos un piso)."; b = "Validación de RF-05"; cls = "no";
+    } else if (tipo === 1 && zona === 1){
+      t = "No califica"; d = "Azotea en zonificación residencial."; b = "Ordenanza N.° 2682-MML, art. 39.1"; cls = "no";
+    } else if (!zonaPermitida(tipo, zona)){
+      t = "No califica"; d = "Zonificación no permitida para este tipo de superficie según los parámetros."; b = "Parámetros normativos (FP-02)"; cls = "no";
+    } else {
+      var max = areaMaxima(tipo, pisos);
+      if (max === 0){ t = "No califica"; d = "No hay un parámetro vigente para este tipo y número de pisos."; b = "Parámetros normativos (FP-02)"; cls = "no"; }
+      else if (area > max){ t = "No califica"; d = "El área solicitada (" + area + " m²) supera el máximo configurado (" + max + " m²)."; b = "Parámetros normativos (FP-02)"; cls = "no"; }
+      else if (vanos === "S"){ t = "No califica"; d = "La cara tiene ventanas o vanos."; b = "Criterio de la empresa"; cls = "no"; }
+      else if (det === "S"){ t = "Califica con reparación previa"; d = "Cumple la zonificación y el área (máximo configurado: " + max + " m²). Antes de instalar, el muro debe repararse."; b = "Ordenanza N.° 2682-MML, art. 50.2.a"; cls = "rep"; }
+      else { t = "Califica"; d = "Cumple la zonificación y el área (máximo configurado: " + max + " m²)."; b = "Ordenanza N.° 2682-MML y parámetros vigentes"; cls = "si"; }
+    }
+    caja.className = "res " + cls;
+    document.getElementById("iResT").textContent = t;
+    document.getElementById("iResD").textContent = d;
+    document.getElementById("iResB").textContent = "Base: " + b;
+    return cls !== "no";
+  }
+  var iTipo = document.getElementById("iTipo"), iZona = document.getElementById("iZona"), iPisos = document.getElementById("iPisos"),
+      iArea = document.getElementById("iArea"), iVanos = document.getElementById("iVanos"), iDet = document.getElementById("iDet");
+  ["iTipo","iZona","iPisos","iArea","iVanos","iDet"].forEach(function(id){
+    var el = document.getElementById(id); el.addEventListener("input", calificar); el.addEventListener("change", calificar);
+  });
+  calificar();
+  var nInm = 43;
+  document.getElementById("fInm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var m = document.getElementById("iMsg"), dni = document.getElementById("iDni").value.trim();
+    m.hidden = false;
+    if (!/^\d{8}$/.test(dni)){ m.className = "msg err"; m.textContent = "El DNI debe tener 8 dígitos (RF-04)."; return; }
+    var ok = calificar();
+    m.className = "msg ok";
+    m.textContent = "Inmueble guardado con el código INM-" + String(nInm++).padStart(4,"0") + (ok ? ". Ya puedes crear su expediente municipal." : ". Queda registrado como «no califica».");
+  });
+
+  /* ---------- Expedientes (FP-05 y FP-06) ---------- */
+  var HOY = new Date(2026, 11, 18); // fecha de consulta del prototipo
+  var EXP = [
+    ["EXP-0019","INM-0007","Medianera","2026-11-27","Gestor 1","tramite"],
+    ["EXP-0021","INM-0012","Azotea","2026-12-01","Gestor 2","tramite"],
+    ["EXP-0022","INM-0015","Cerco","2026-12-02","Gestor 1","tramite"],
+    ["EXP-0024","INM-0018","Medianera","2026-12-09","Gestor 2","tramite"],
+    ["EXP-0025","INM-0020","Azotea","2026-12-11","Gestor 1","tramite"],
+    ["EXP-0026","INM-0023","Fachada","2026-12-17","Gestor 2","tramite"],
+    ["EXP-0011","INM-0003","Medianera","2026-10-05","Gestor 1","autorizado"],
+    ["EXP-0014","INM-0005","Cerco","2026-10-20","Gestor 2","autorizado"]
+  ];
+  function fecha(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function diasHabiles(desde){ // desde el día siguiente hasta hoy, de lunes a viernes
+    var n = 0, d = new Date(desde); d.setDate(d.getDate()+1);
+    while (d <= HOY){ var w = d.getDay(); if (w !== 0 && w !== 6) n++; d.setDate(d.getDate()+1); }
+    return n;
+  }
+  function semaforo(n){
+    if (n >= 15) return '<span class="pill pr">Vencido · silencio positivo</span>';
+    if (n >= 12) return '<span class="pill pa">Por vencer · ' + (15-n) + ' días</span>';
+    return '<span class="pill pv">En plazo</span>';
+  }
+  function pintarExp(f){
+    var html = "", roj = 0, amb = 0, tram = 0;
+    EXP.forEach(function(e){
+      var n = diasHabiles(fecha(e[3]));
+      if (e[5] === "tramite"){ tram++; if (n >= 15) roj++; else if (n >= 12) amb++; }
+      if (f !== "todos" && e[5] !== f) return;
+      var p = e[3].split("-");
+      html += "<tr><td>"+e[0]+"</td><td>"+e[1]+"</td><td>"+e[2]+"</td><td>"+p[2]+"/"+p[1]+"/"+p[0]+"</td><td>"+
+        (e[5]==="tramite" ? n : "—")+"</td><td>"+(e[5]==="tramite" ? semaforo(n) : '<span class="pill pg">Autorizado</span>')+"</td><td>"+e[4]+"</td></tr>";
+    });
+    document.getElementById("eFilas").innerHTML = html;
+    document.getElementById("kTram").textContent = tram;
+    document.getElementById("kVen").textContent = amb;
+    document.getElementById("kRoj").textContent = roj;
+  }
+  document.getElementById("eNota").textContent = "Fecha de consulta del prototipo: 18/12/2026. Los días hábiles se cuentan desde el día siguiente a la presentación, sin sábados ni domingos (los feriados se registran en los parámetros). Al llegar a 12 días hábiles se avisa al responsable (RF-10 y RF-11).";
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      pintarExp(b.dataset.f);
+    });
+  });
+  pintarExp("tramite");
+
+  /* ---------- Comercial (FP-08) ---------- */
+  var ESP = [["ESP-01","Medianera · Próceres",true],["ESP-02","Azotea · Próceres",true],["ESP-03","Medianera · Wiesse",true],["ESP-04","Cerco · Gran Chimú",true],["ESP-05","Azotea · Canto Grande (en trámite)",false]];
+  var CON = [["ESP-01","Botica de ejemplo","2026-12-01","2027-05-31"],["ESP-03","Gimnasio de ejemplo","2027-01-15","2027-04-15"]];
+  var sel = document.getElementById("aEsp");
+  ESP.forEach(function(e){ var o = document.createElement("option"); o.value = e[0]; o.textContent = e[0] + " · " + e[1]; sel.appendChild(o); });
+  sel.value = "ESP-03";
+  function dmy(s){ var p = s.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+  function pintarCon(){
+    document.getElementById("aFilas").innerHTML = CON.map(function(c){ return "<tr><td>"+c[0]+"</td><td>"+c[1]+"</td><td>"+dmy(c[2])+"</td><td>"+dmy(c[3])+"</td></tr>"; }).join("");
+  }
+  pintarCon();
+  document.getElementById("fAsig").addEventListener("submit", function(e){
+    e.preventDefault();
+    var m = document.getElementById("aMsg"), esp = sel.value, ini = document.getElementById("aIni").value, fin = document.getElementById("aFin").value;
+    var anun = document.getElementById("aAnun").value;
+    m.hidden = false; m.className = "msg err";
+    if (!ini || !fin || fin <= ini){ m.textContent = "La fecha de fin debe ser posterior a la de inicio."; return; }
+    var info = ESP.filter(function(x){ return x[0] === esp; })[0];
+    if (!info[2]){ m.textContent = "No se puede asignar: el espacio no tiene autorización vigente."; return; }
+    var cruce = null;
+    for (var j = 0; j < CON.length && !cruce; j++){
+      if (CON[j][0] === esp && ini <= CON[j][3] && fin >= CON[j][2]) cruce = CON[j];
+    }
+    if (cruce){ m.textContent = "Espacio ocupado: se cruza con el contrato de " + cruce[1] + " (" + dmy(cruce[2]) + " al " + dmy(cruce[3]) + ")."; return; }
+    CON.push([esp, anun, ini, fin]); pintarCon();
+    m.className = "msg ok"; m.textContent = "Asignación registrada: " + esp + " para " + anun.replace(/\.$/, "") + ". El espacio pasa a «ocupado».";
+  });
+
+  /* ---------- Reportes ---------- */
+  document.querySelectorAll("[data-rep]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = document.getElementById("rMsg"); m.hidden = false;
+      m.textContent = "En el prototipo no se generan archivos: en el sistema real este botón descarga el reporte en " + b.textContent + " (RF-16).";
+    });
+  });
+
+  document.querySelector('.nav a[data-p="salir"]').addEventListener("click", function(){ try { sessionStorage.removeItem("fg-rol"); } catch(e){} });
+  mostrar(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
