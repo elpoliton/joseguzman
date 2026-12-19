@@ -1,0 +1,68 @@
+/* japon.css — /japon/ oportunidades en Japón (usa base.css y site.css) */
+.jp-page { padding: 34px 0 70px; }
+.jp-top { max-width: 840px; }
+.jp-top .kick { color: var(--mag); font-weight: 700; letter-spacing: 1.6px; font-size: 13px; text-transform: uppercase; }
+.jp-top h1 { margin: 10px 0 10px; color: var(--navy); font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; }
+.jp-top p.sub { margin: 0 0 14px; color: var(--muted); font-size: 18px; line-height: 1.55; }
+.jp-meta { font-size: 14px; color: var(--muted); }
+
+.jp-idx { display: flex; gap: 6px; flex-wrap: wrap; margin: 24px 0 4px; position: sticky; top: 64px; z-index: 5; background: rgba(244,246,250,.97); padding: 10px 0; }
+.jp-idx a { text-decoration: none; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 13.5px; font-weight: 700; }
+.jp-idx a:hover { border-color: var(--navy); }
+@media (max-width: 720px) { .jp-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: 0; } .jp-idx a { white-space: nowrap; } .jp-idx::-webkit-scrollbar { display: none; } }
+
+.jp-sec { padding: 28px 0 6px; scroll-margin-top: 112px; border-top: 1px solid var(--line); }
+.jp-sec:first-of-type { border-top: 0; }
+.jp-h { margin: 0 0 6px; color: var(--navy); font-size: 25px; line-height: 1.25; }
+.jp-intro { margin: 0 0 16px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 760px; }
+
+/* Paso a paso */
+.jp-prog { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 14px; color: var(--muted); font-weight: 700; }
+.jp-bar { flex: 1; max-width: 320px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.jp-bar i { display: block; height: 100%; width: 0; background: var(--mag); transition: width .25s; }
+.jp-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 840px; }
+.jp-paso { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.jp-num { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+.jp-paso b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 3px; }
+.jp-paso p { margin: 0; font-size: 14.8px; line-height: 1.5; color: var(--ink); }
+.jp-paso .jp-de { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.jp-paso a.jp-ir { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; }
+.jp-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+.jp-chk input { width: 18px; height: 18px; accent-color: var(--mag); }
+.jp-paso.hecho { background: var(--soft); }
+.jp-paso.hecho b { text-decoration: line-through; color: var(--muted); }
+.jp-paso.hecho .jp-num { background: var(--mag); color: #fff; }
+@media (max-width: 560px) { .jp-paso { grid-template-columns: 30px 1fr; } .jp-chk { grid-column: 2; } }
+
+/* Calendario */
+.jp-cal { list-style: none; margin: 0; padding: 0 0 0 4px; max-width: 760px; }
+.jp-cal li { position: relative; padding: 0 0 18px 28px; border-left: 2px solid var(--line); }
+.jp-cal li:last-child { border-left-color: transparent; }
+.jp-cal li::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--gold); }
+.jp-cal li.pasado::before { background: var(--line); box-shadow: 0 0 0 1px var(--line); }
+.jp-cal .f { display: block; font-size: 13px; font-weight: 900; color: var(--mag); text-transform: uppercase; letter-spacing: .6px; }
+.jp-cal li.pasado .f { color: var(--muted); }
+.jp-cal .t { font-size: 15.5px; color: var(--ink); line-height: 1.45; }
+.jp-cal .o { font-size: 13px; color: var(--muted); }
+
+/* Oportunidades */
+.jp-filtros { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.jp-filtros button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+.jp-filtros button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.jp-ops { display: grid; gap: 16px; }
+.jp-op { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.jp-op-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; }
+.jp-tipo { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+.jp-est { font-size: 12.5px; font-weight: 900; padding: 3px 10px; border-radius: 99px; background: #e5f5ec; color: #17633a; }
+.jp-est.cerrado { background: var(--soft); color: var(--muted); }
+.jp-op h3 { margin: 0 0 2px; color: var(--navy); font-size: 21px; }
+.jp-lugar { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.jp-op p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; }
+.jp-op ul { margin: 0 0 12px; padding-left: 20px; }
+.jp-op li { font-size: 15px; line-height: 1.5; margin-bottom: 5px; }
+.jp-enl { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.jp-fuente { font-size: 13px; color: var(--muted); margin: 6px 0 0 !important; }
+
+@media (max-width: 640px) { .jp-h { font-size: 21px; } .jp-op { padding: 16px; } }
+@media print { .jp-idx, .noprint, .jp-filtros, .jp-chk { display: none !important; } }
+.jp-h2 { margin: 18px 0 8px; color: var(--navy); font-size: 18px; }
