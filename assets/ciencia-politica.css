@@ -1,0 +1,115 @@
+/* ciencia-politica.css — /ciencia-politica/ camino a la docencia universitaria (usa base.css y site.css) */
+.cp-page { padding: 34px 0 70px; }
+.cp-top { max-width: 860px; }
+.cp-top .kick { color: var(--mag); font-weight: 700; letter-spacing: 1.6px; font-size: 13px; text-transform: uppercase; }
+.cp-top h1 { margin: 10px 0 10px; color: var(--navy); font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; }
+.cp-top p.sub { margin: 0 0 14px; color: var(--muted); font-size: 18.5px; line-height: 1.55; max-width: 780px; }
+.cp-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14.5px; color: var(--muted); margin: 0 0 6px; }
+
+.cp-idx { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0 6px; position: sticky; top: 64px; z-index: 5; background: rgba(244,246,250,.97); padding: 10px 0; }
+.cp-idx a { display: inline-flex; align-items: center; text-decoration: none; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 13.5px; font-weight: 700; }
+.cp-idx a:hover { border-color: var(--navy); }
+@media (max-width: 720px) { .cp-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: 0; } .cp-idx a { white-space: nowrap; } .cp-idx::-webkit-scrollbar { display: none; } }
+
+.cp-sec { padding: 28px 0 4px; scroll-margin-top: 112px; border-top: 1px solid var(--line); }
+.cp-sec:first-of-type { border-top: 0; padding-top: 18px; }
+.cp-h { margin: 0 0 10px; color: var(--navy); font-size: 25px; line-height: 1.25; }
+.cp-h2 { margin: 22px 0 8px; color: var(--navy); font-size: 18px; }
+.cp-sec p, .cp-sec li { font-size: 16px; line-height: 1.62; color: var(--ink); }
+.cp-sec ul, .cp-sec ol { padding-left: 22px; margin: 0 0 14px; }
+.cp-sec li { margin-bottom: 6px; }
+.cp-src { font-size: 13.5px !important; color: var(--muted) !important; margin: 4px 0 0; }
+.cp-src a { color: var(--navy); }
+
+/* Escalera de la carrera */
+.cp-esc { list-style: none; padding: 0 !important; margin: 16px 0 18px !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: esc; }
+.cp-esc li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; margin: 0 !important; }
+.cp-esc li::before { counter-increment: esc; content: counter(esc); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 900; font-size: 13px; margin-bottom: 8px; }
+.cp-esc li b { display: block; color: var(--navy); font-size: 15px; line-height: 1.25; margin-bottom: 4px; }
+.cp-esc li span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.cp-esc li.yo { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold2); }
+.cp-esc li.yo::after { content: 'Mi siguiente paso'; position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 900; color: #6b5200; background: var(--gold2); border-radius: 99px; padding: 2px 8px; }
+
+/* Tablas */
+.cp-tab { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; margin: 10px 0 18px; }
+.cp-tab table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.cp-tab th { background: var(--navy); color: #fff; text-align: left; padding: 9px 12px; font-size: 13px; vertical-align: bottom; }
+.cp-tab td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.cp-tab tr:nth-child(even) td { background: var(--soft); }
+.cp-tab td:first-child { font-weight: 700; color: var(--navy); }
+.cp-tab td.n, .cp-tab th.n { text-align: right; white-space: nowrap; }
+.cp-tab tfoot td { font-weight: 900; color: var(--navy); background: var(--gold2) !important; }
+@media (max-width: 720px) {
+  .cp-tab.cards { border: 0; background: none; }
+  .cp-tab.cards table, .cp-tab.cards tbody, .cp-tab.cards tr, .cp-tab.cards td { display: block; width: 100%; }
+  .cp-tab.cards thead { display: none; }
+  .cp-tab.cards tr { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; padding: 6px 0; }
+  .cp-tab.cards tr:nth-child(even) td { background: none; }
+  .cp-tab.cards td { border: 0; padding: 4px 14px; }
+  .cp-tab.cards td[data-h]::before { content: attr(data-h); display: block; font-size: 11.5px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+  .cp-tab.cards td:first-child { font-size: 16px; padding-top: 8px; }
+}
+
+/* Tarjetas */
+.cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0 18px; }
+.cp-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.cp-card b.t { display: block; color: var(--navy); font-size: 15.5px; margin-bottom: 6px; }
+.cp-card p, .cp-card li { font-size: 14.5px !important; line-height: 1.55 !important; margin: 0 0 6px; }
+.cp-card ul { padding-left: 18px !important; margin: 0 !important; }
+.cp-card .big { display: block; font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1.1; margin: 2px 0 4px; }
+
+.cp-call { border-radius: 14px; padding: 14px 18px; margin: 10px 0 18px; border-left: 5px solid var(--gold); background: #fffaf0; }
+.cp-call b.t { display: block; color: var(--navy); margin-bottom: 4px; font-size: 15px; }
+.cp-call p { margin: 0 0 6px; font-size: 15px !important; line-height: 1.55; }
+.cp-call p:last-child { margin-bottom: 0; }
+.cp-call.info { border-left-color: var(--navy); background: var(--soft); }
+.cp-call.warn { border-left-color: #b3262d; background: #fdf0ef; }
+
+.cp-badge { display: inline-block; font-size: 12px; font-weight: 900; padding: 2px 9px; border-radius: 99px; background: var(--gold2); color: #6b5200; margin: 0 4px 2px 0; vertical-align: 1px; }
+.cp-badge.ok { background: #e3f4e8; color: #1d6b37; }
+.cp-badge.no { background: #fdecea; color: #a12a2a; }
+.cp-badge.pend { background: #eaf0fb; color: #23407a; }
+
+/* Pasos numerados */
+.cp-sec ol.cp-pasos { counter-reset: ps; list-style: none; padding-left: 0; }
+.cp-sec ol.cp-pasos li { position: relative; padding: 2px 0 2px 42px; margin-bottom: 12px; }
+.cp-sec ol.cp-pasos li::before { counter-increment: ps; content: counter(ps); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+.cp-sec ol.cp-pasos li b { display: block; color: var(--navy); }
+
+/* Lista de requisitos para marcar */
+.cp-check { list-style: none; padding: 0 !important; margin: 10px 0 8px !important; }
+.cp-check li { margin: 0 0 8px !important; }
+.cp-check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 15px; line-height: 1.5; }
+.cp-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--navy); flex: none; }
+.cp-check label:has(input:checked) { background: #f1f8f3; border-color: #b8dcc3; }
+.cp-check label:has(input:checked) span { color: #1d6b37; }
+.cp-prog { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: var(--navy); margin: 4px 0 2px; }
+.cp-bar { flex: 1; max-width: 320px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.cp-bar i { display: block; height: 100%; width: 0; background: var(--navy); transition: width .25s; }
+
+/* Plan de estudios */
+.cp-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 14px; }
+.cp-filtros input[type=search] { flex: 1 1 240px; min-width: 0; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; font: inherit; font-size: 15px; background: #fff; }
+.cp-filtros button { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 12px; border-radius: 99px; cursor: pointer; }
+.cp-filtros button[aria-pressed=true] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.cp-plan-res { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.cp-ciclo { margin: 0 0 16px; }
+.cp-ciclo h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+.cp-ciclo h3 small { font-size: 13px; color: var(--muted); font-weight: 700; }
+.cp-cursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.cp-curso { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 10px; padding: 9px 12px; font-size: 14px; line-height: 1.4; }
+.cp-curso.E { border-left-color: var(--gold); }
+.cp-curso.AL { border-left-color: #8a94a8; }
+.cp-curso b { display: block; color: var(--ink); font-size: 14.5px; }
+.cp-curso small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+/* Documentos */
+.cp-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 10px 0 8px; }
+.cp-doc { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink); }
+.cp-doc:hover { border-color: var(--navy); }
+.cp-doc .ic { flex: none; width: 38px; height: 46px; border-radius: 6px; background: #b3262d; color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+.cp-doc b { display: block; color: var(--navy); font-size: 14.5px; line-height: 1.3; margin-bottom: 3px; }
+.cp-doc span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 640px) { .cp-h { font-size: 21px; } .cp-sec p, .cp-sec li { font-size: 15.5px; } }
+@media print { .cp-idx, .noprint, .cp-filtros { display: none !important; } }

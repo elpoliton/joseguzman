@@ -9,6 +9,7 @@ siempre lee la versión al día. No necesita poppler ni LibreOffice: lee los cat
   · assets/curso-datos.js    (curso de contabilidad: materiales)
   · assets/ponencias.js      (PDF de respaldo de cada ponencia)
   · assets/aml-datos.js      (Asamblea Metropolitana de Lima: documentos, informes y archivos de sesiones)
+  · ciencia-politica/documentos/ (Ciencia Política: normas del camino a la docencia universitaria)
   · congresoup26/documentos/ (Congreso Modelo UP 2026: preparación, hoja de bolsillo, enmiendas e intervenciones)
 Espacios: Derecho, Maestría, Sistemas de Información, Contabilidad, Ponencias y Asamblea Metropolitana.
 Formato de cada documento: id (estable, sale de la ruta), espacio, curso, tipo, sesion, titulo, autor, paginas, url (relativa a la web),
@@ -114,6 +115,17 @@ for rel, tit in [('congresoup26/documentos/preparacion-congreso-modelo-up-2026-v
                  ('congresoup26/documentos/enmiendas-d02-v1.pdf', 'Enmiendas al caso D-02 (v1)'),
                  ('congresoup26/documentos/intervenciones-v1.pdf', 'Intervenciones para leer (v1)')]:
     add('Congreso Modelo UP', 'Congreso Modelo UP 2026', 'documento', tit, rel)
+
+# Ciencia Política (/ciencia-politica/): normas del camino a la docencia universitaria
+for rel, tit in [('ciencia-politica/documentos/ley-32680-jefe-de-practica-ayudante-asistente.pdf', 'Ley N.° 32680 (jefe de práctica, ayudante y asistente de cátedra)'),
+                 ('ciencia-politica/documentos/directiva-ayudantia-de-catedra-2026-ii.pdf', 'Directiva de ayudantía de cátedra 2026-II (FDCP)'),
+                 ('ciencia-politica/documentos/reglamento-jefatura-de-practica-fdcp.pdf', 'Reglamento de jefatura de práctica de la FDCP'),
+                 ('ciencia-politica/documentos/guia-procesos-docentes-dacjp-fdcp.pdf', 'Procesos docentes y carrera académica (DACJP)'),
+                 ('ciencia-politica/documentos/reglamento-admision-carrera-docente-unmsm.pdf', 'Reglamento de admisión a la carrera docente (UNMSM)'),
+                 ('ciencia-politica/documentos/bases-admision-carrera-docente-2026.pdf', 'Bases del concurso de nombramiento docente 2026'),
+                 ('ciencia-politica/documentos/reglamento-actividad-academica-docente.pdf', 'Reglamento General para la Actividad Académica Docente'),
+                 ('ciencia-politica/documentos/plan-de-estudios-ciencia-politica-2024.pdf', 'Plan de estudios 2024 de Ciencia Política')]:
+    add('Ciencia Política', 'Camino a la docencia universitaria', 'documento', tit, rel)
 
 out = {'web': BASE, 'generado': datetime.date.today().isoformat(), 'total': len(docs), 'documentos': docs}
 with open(os.path.join(R, 'documentos.json'), 'w', encoding='utf-8') as f:

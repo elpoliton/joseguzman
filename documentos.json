@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-19",
- "total": 413,
+ "total": 421,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -5371,6 +5371,110 @@
    "url": "congresoup26/documentos/intervenciones-v1.pdf",
    "huella": "aca73325270f",
    "bytes": 35435
+  },
+  {
+   "id": "2ec504c5d764",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Ley N.° 32680 (jefe de práctica, ayudante y asistente de cátedra)",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/ley-32680-jefe-de-practica-ayudante-asistente.pdf",
+   "huella": "eec79cd3d921",
+   "bytes": 623934
+  },
+  {
+   "id": "c27a615f3b25",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Directiva de ayudantía de cátedra 2026-II (FDCP)",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/directiva-ayudantia-de-catedra-2026-ii.pdf",
+   "huella": "393fea4232ce",
+   "bytes": 454494
+  },
+  {
+   "id": "841b44fb9224",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Reglamento de jefatura de práctica de la FDCP",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/reglamento-jefatura-de-practica-fdcp.pdf",
+   "huella": "0add800d3880",
+   "bytes": 504616
+  },
+  {
+   "id": "383da22a8462",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Procesos docentes y carrera académica (DACJP)",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/guia-procesos-docentes-dacjp-fdcp.pdf",
+   "huella": "8030e828db30",
+   "bytes": 979713
+  },
+  {
+   "id": "230e6f4edcf8",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Reglamento de admisión a la carrera docente (UNMSM)",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/reglamento-admision-carrera-docente-unmsm.pdf",
+   "huella": "09c13be224d3",
+   "bytes": 587171
+  },
+  {
+   "id": "f14042819306",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Bases del concurso de nombramiento docente 2026",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/bases-admision-carrera-docente-2026.pdf",
+   "huella": "f399a4c39bf8",
+   "bytes": 880317
+  },
+  {
+   "id": "cd4892773ff0",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Reglamento General para la Actividad Académica Docente",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/reglamento-actividad-academica-docente.pdf",
+   "huella": "981219fcbef6",
+   "bytes": 268946
+  },
+  {
+   "id": "313542c322e8",
+   "espacio": "Ciencia Política",
+   "curso": "Camino a la docencia universitaria",
+   "tipo": "documento",
+   "sesion": null,
+   "titulo": "Plan de estudios 2024 de Ciencia Política",
+   "autor": null,
+   "paginas": null,
+   "url": "ciencia-politica/documentos/plan-de-estudios-ciencia-politica-2024.pdf",
+   "huella": "e075103ed342",
+   "bytes": 871188
   }
  ]
 }
