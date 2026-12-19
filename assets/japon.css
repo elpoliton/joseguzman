@@ -49,8 +49,8 @@
 .jp-filtros { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .jp-filtros button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
 .jp-filtros button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
-.jp-ops { display: grid; gap: 16px; }
-.jp-op { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.jp-ops { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.jp-op { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
 .jp-op-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; }
 .jp-tipo { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
 .jp-est { font-size: 12.5px; font-weight: 900; padding: 3px 10px; border-radius: 99px; background: #e5f5ec; color: #17633a; }
@@ -66,3 +66,41 @@
 @media (max-width: 640px) { .jp-h { font-size: 21px; } .jp-op { padding: 16px; } }
 @media print { .jp-idx, .noprint, .jp-filtros, .jp-chk { display: none !important; } }
 .jp-h2 { margin: 18px 0 8px; color: var(--navy); font-size: 18px; }
+
+/* Documentos */
+.jp-grupo { margin: 18px 0 8px; color: var(--navy); font-size: 17px; }
+.jp-docs { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; max-width: 840px; }
+.jp-doc { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.jp-doc label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; cursor: pointer; }
+.jp-doc input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--mag); flex: none; }
+.jp-doc b { color: var(--navy); font-size: 15.5px; }
+.jp-doc small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.jp-tag { font-style: normal; font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 99px; background: var(--gold2); color: #6b5200; margin-left: 4px; white-space: nowrap; }
+.jp-doc.hecho { background: var(--soft); }
+.jp-doc.hecho b { text-decoration: line-through; color: var(--muted); }
+.jp-notas { max-width: 840px; margin: 18px 0 4px; border-left: 5px solid var(--gold); background: #fffaf0; border-radius: 12px; padding: 14px 18px; }
+.jp-notas b { display: block; color: var(--navy); margin-bottom: 4px; }
+.jp-notas ul { margin: 0; padding-left: 20px; }
+.jp-notas li { font-size: 14.8px; line-height: 1.5; margin-bottom: 5px; }
+
+/* Calendario: alternativas */
+.jp-cal li.alt::before { background: #fff; box-shadow: 0 0 0 1px var(--muted); }
+.jp-cal li.alt .f { color: var(--muted); }
+
+/* Secciones de detalle de cada oportunidad */
+.jp-det { border-top: 1px solid var(--line); margin-top: 6px; }
+.jp-det summary { cursor: pointer; padding: 13px 2px; font-weight: 900; color: var(--navy); font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.jp-det summary::-webkit-details-marker { display: none; }
+.jp-det summary::after { content: '+'; font-size: 22px; color: var(--mag); line-height: 1; }
+.jp-det[open] summary::after { content: '–'; }
+.jp-det-b { padding: 0 2px 14px; }
+.jp-det-b h4 { margin: 16px 0 6px; color: var(--navy); font-size: 15.5px; }
+.jp-det-b p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+.jp-det-b p.jp-nota { font-size: 13.8px; color: var(--muted); background: var(--soft); border-radius: 10px; padding: 9px 12px; }
+.jp-tab { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 8px 0 12px; }
+.jp-tab table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.jp-tab th { background: var(--navy); color: #fff; text-align: left; padding: 8px 11px; font-size: 12.5px; white-space: nowrap; }
+.jp-tab td { padding: 8px 11px; border-top: 1px solid var(--line); vertical-align: top; }
+.jp-tab tr:nth-child(even) td { background: var(--soft); }
+.jp-tab tr.dest td { background: #fff4d6; font-weight: 700; color: var(--navy); }
+.jp-tab td:first-child { font-weight: 700; color: var(--navy); }
