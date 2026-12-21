@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Para Angelica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tierno, juguetón, íntimo — una carta de amor con stickers
-   IDEA: un álbum de stickers / carta que se abre paso a paso hasta la gran pregunta
-   PICTURE: un gatito abrazando un mango, con corazones; stickers de gatos que se pueden arrastrar
-   COLOUR and TYPE: amarillo mango dominante, rosa intenso de apoyo, verde hoja como acento; Fredoka + Gochi Hand + Nunito
-   LAYOUT: bandas a todo lo ancho: portada, carta, momentos, razones, juego, pregunta final */
+/* VOICE: tierno, juguetón, íntimo — un álbum de stickers hecho para ella
+   IDEA: un álbum de stickers que se recorre hasta la gran pregunta
+   PICTURE: un monito abrazando un mango, corazones y stickers que se pueden arrastrar
+   COLOUR and TYPE: amarillo mango dominante, rosa intenso de apoyo, verde hoja de acento; Fredoka + Gochi Hand + Nunito
+   LAYOUT: bandas a todo lo ancho: portada, carta, momentos, video, voluntariado, razones, vales, juego, pregunta */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff8ea,#1f0d1a);
   --ink:light-dark(#3a1b1b,#ffeede);
@@ -20,7 +21,7 @@
   --mango:light-dark(#ffc83d,#3b1530);
   --mango2:#ffb21f;
   --rose:light-dark(#e23d6d,#ff6f97);
-  --leaf:#3f9b4a;
+  --leaf:light-dark(#2f8a3e,#7fd18b);
   --card:light-dark(#ffffff,#2d1426);
   --line:light-dark(#f1dcc0,#4a2340);
 }
@@ -34,7 +35,7 @@ h2{font-size:clamp(30px,5vw,46px);color:var(--rose)}
 .hand{font-family:'Gochi Hand',cursive}
 .lead{color:var(--soft);max-width:60ch;margin:10px 0 28px}
 button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 26px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
-button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .btn{background:var(--rose);color:#fff;box-shadow:0 6px 0 light-dark(#a8264d,#b8325a)}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 light-dark(#a8264d,#b8325a)}
 .ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
@@ -49,6 +50,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .hero .sub{font-size:clamp(18px,2.4vw,22px);max-width:34ch;margin:12px auto 22px}
 .scene{width:min(460px,86vw);height:auto;display:block;margin:8px auto 0}
 .count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}
+.count:empty{display:none}
 .count div{background:var(--card);border-radius:18px;padding:10px 14px;min-width:78px;box-shadow:0 4px 0 light-dark(#e9a91f,#2a0f22)}
 .count b{display:block;font:700 clamp(26px,4vw,34px)/1 Fredoka,sans-serif;color:var(--rose);font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:var(--soft)}
@@ -70,16 +72,38 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 
 /* Momentos */
 .moments{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 26px;scrollbar-width:thin}
-.pol{flex:0 0 min(270px,78vw);scroll-snap-align:center;background:var(--card);padding:14px 14px 20px;border-radius:6px;box-shadow:0 10px 24px -12px rgba(80,30,30,.45);rotate:var(--r)}
-.pol .ph{aspect-ratio:1;border-radius:4px;background:linear-gradient(160deg,#ffd76a,#ff9f45 60%,#ff6f8f);display:grid;place-items:center;position:relative;overflow:hidden}
+.pol{flex:0 0 min(270px,78vw);scroll-snap-align:center;background:var(--card);padding:14px 14px 20px;border-radius:6px;box-shadow:0 10px 24px -12px rgba(80,30,30,.45);rotate:var(--r);position:relative}
+.pol .ph{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(160deg,#ffd76a,#ff9f45 60%,#ff6f8f);display:grid;place-items:center;position:relative;overflow:hidden;width:100%;padding:0;min-height:0}
 .pol .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .pol .ph svg{width:58%}
-.pol .d{font-size:14px;color:var(--soft);margin-top:12px}
-.pol h3{font-size:21px;margin:2px 0 4px}
+.pol .tape{position:absolute;top:-10px;left:50%;translate:-50% 0;width:78px;height:24px;background:light-dark(rgba(255,214,102,.8),rgba(255,178,31,.6));rotate:-4deg;border-radius:2px}
+.pol .stk{position:absolute;width:52px;right:-14px;top:-12px;rotate:12deg;z-index:2}
+.pol h3{font-size:21px;margin:12px 0 4px}
 .pol p{margin:0;font-size:15px;color:var(--soft)}
-.pol label{display:block;margin-top:10px;font-size:13px;color:var(--rose);cursor:pointer}
-.pol input{position:absolute;opacity:0;width:1px}
 .nav{display:flex;gap:10px}
+.unlock{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;margin-bottom:22px}
+.unlock input{font:16px Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 200px}
+.unlock[hidden]{display:none}
+.lb{position:fixed;inset:0;background:rgba(20,5,12,.86);display:none;place-items:center;z-index:60;padding:16px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:86vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:14px;right:14px}
+
+/* Video */
+.vid{background:light-dark(#ffeef2,#2a1023)}
+.vbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.phone{width:min(320px,80vw);margin:0 auto;aspect-ratio:9/16;border-radius:32px;background:#1d0c16;padding:10px;box-shadow:0 24px 50px -20px rgba(80,20,40,.55);position:relative}
+.phone video,.phone .ph0{width:100%;height:100%;border-radius:24px;object-fit:cover;background:#2a1220;display:grid;place-items:center;color:#f6d7e2;text-align:center;font-size:15px;padding:0}
+@media(max-width:700px){.vbox{grid-template-columns:minmax(0,1fr)}}
+
+/* Voluntariado */
+.vol{background:light-dark(#e9f7ea,#14261a)}
+.vol h2{color:var(--leaf)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.vcard{background:var(--card);border-radius:20px;padding:22px;border:2px solid light-dark(#cfe9d2,#2f4a35);position:relative}
+.vcard svg{width:70px;position:absolute;top:-22px;right:14px}
+.vcard h3{font-size:22px;margin-bottom:6px;color:var(--leaf);padding-right:70px}
+.vcard p{margin:0;color:var(--soft)}
 
 /* Razones */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:18px}
@@ -92,6 +116,14 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .flip .f small{font:600 15px Nunito,sans-serif;color:var(--soft);margin-top:8px}
 .flip .b{background:var(--rose);color:#fff;transform:rotateY(180deg);font:400 22px/1.35 'Gochi Hand',cursive}
 
+/* Vales */
+.vales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px}
+.vale{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px dashed light-dark(#f0b8c8,#6a2f58);border-radius:18px;padding:14px 16px;min-height:96px;color:var(--ink);font:600 17px/1.3 Nunito,sans-serif;position:relative}
+.vale svg{width:54px;flex:none}
+.vale small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:3px}
+.vale.ok{background:light-dark(#fff0f4,#3a1530);border-style:solid;border-color:var(--rose)}
+.vale.ok::after{content:'¡Lo quiero!';position:absolute;top:-10px;right:12px;background:var(--rose);color:#fff;font:600 13px Fredoka,sans-serif;padding:3px 10px;border-radius:99px;rotate:6deg}
+
 /* Juego */
 .game{background:var(--mango)}
 .field{position:relative;height:min(440px,70vh);background:light-dark(#fff3c9,#2a0f22);border-radius:26px;overflow:hidden;border:3px dashed light-dark(#e6a91c,#6a2f58);touch-action:manipulation}
@@ -101,7 +133,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 @keyframes pop{from{scale:0}}
 .bar{height:16px;background:var(--card);border-radius:99px;overflow:hidden;margin:16px 0 6px;border:2px solid var(--line)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango2),var(--rose));transition:width .4s}
-.bubble{position:absolute;left:50%;bottom:150px;translate:-50% 0;background:var(--card);padding:6px 14px;border-radius:14px;font-family:'Gochi Hand',cursive;font-size:22px;opacity:0;transition:opacity .2s}
+.bubble{position:absolute;left:50%;bottom:150px;translate:-50% 0;background:var(--card);padding:6px 14px;border-radius:14px;font-family:'Gochi Hand',cursive;font-size:22px;opacity:0;transition:opacity .2s;white-space:nowrap}
 .bubble.show{opacity:1}
 
 /* Pregunta */
@@ -118,6 +150,8 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .yes{display:none;max-width:620px;margin:0 auto}
 .yes.show{display:block;animation:pop .6s ease-out}
 .yes p{font-size:clamp(20px,2.6vw,24px)}
+.yes .foto{width:min(320px,80vw);margin:6px auto 14px;background:var(--card);padding:12px 12px 16px;border-radius:6px;rotate:-2deg;box-shadow:0 12px 28px -12px rgba(80,30,30,.5)}
+.yes .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;display:block;border-radius:4px}
 footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px}
 
 @media(max-width:600px){.drag.hide-m{display:none}.field .cat{width:120px}.bubble{bottom:122px}}
@@ -144,26 +178,41 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
     <path d="M50 88C20 64 6 46 14 28C22 11 42 13 50 30C58 13 78 11 86 28C94 46 80 64 50 88Z" fill="url(#htG)"/>
     <path d="M26 30C28 24 33 22 37 23" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
   </symbol>
-  <symbol id="catface" viewBox="0 0 100 100">
-    <path d="M18 44L24 8L48 28Z" fill="var(--fur,#f4a259)"/><path d="M82 44L76 8L52 28Z" fill="var(--fur,#f4a259)"/>
-    <path d="M25 34L28 17L40 28Z" fill="#ffb3c1"/><path d="M75 34L72 17L60 28Z" fill="#ffb3c1"/>
-    <ellipse cx="50" cy="56" rx="38" ry="32" fill="var(--fur,#f4a259)"/>
-    <path d="M40 26Q50 34 60 26" stroke="var(--stripe,#d9803d)" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="36" cy="54" rx="5" ry="6" fill="#2b1a12"/><ellipse cx="64" cy="54" rx="5" ry="6" fill="#2b1a12"/>
-    <circle cx="38" cy="51" r="1.8" fill="#fff"/><circle cx="66" cy="51" r="1.8" fill="#fff"/>
-    <circle cx="26" cy="66" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="74" cy="66" r="6" fill="#ff8fa3" opacity=".7"/>
-    <path d="M46 63L54 63L50 68Z" fill="#ff6f8f"/>
-    <path d="M50 68Q46 74 41 71M50 68Q54 74 59 71" stroke="#2b1a12" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M14 60L30 62M14 68L30 66M86 60L70 62M86 68L70 66" stroke="#2b1a12" stroke-width="1.4" opacity=".5"/>
+  <symbol id="mono" viewBox="0 0 100 100">
+    <circle cx="14" cy="52" r="13" fill="var(--fur,#8d5a3b)"/><circle cx="86" cy="52" r="13" fill="var(--fur,#8d5a3b)"/>
+    <circle cx="14" cy="52" r="7" fill="var(--face,#f3d3b0)"/><circle cx="86" cy="52" r="7" fill="var(--face,#f3d3b0)"/>
+    <circle cx="50" cy="52" r="36" fill="var(--fur,#8d5a3b)"/>
+    <path d="M42 19Q47 6 52 17Q55 9 60 18Q53 14 50 22Q47 15 42 19Z" fill="var(--fur,#8d5a3b)"/>
+    <path d="M50 36C41 24 21 30 24 49C26 64 36 82 50 84C64 82 74 64 76 49C79 30 59 24 50 36Z" fill="var(--face,#f3d3b0)"/>
+    <ellipse cx="40" cy="48" rx="5" ry="6" fill="#2b1a12"/><ellipse cx="60" cy="48" rx="5" ry="6" fill="#2b1a12"/>
+    <circle cx="42" cy="45.5" r="1.9" fill="#fff"/><circle cx="62" cy="45.5" r="1.9" fill="#fff"/>
+    <circle cx="30" cy="62" r="5.5" fill="#ff8fa3" opacity=".65"/><circle cx="70" cy="62" r="5.5" fill="#ff8fa3" opacity=".65"/>
+    <ellipse cx="46.5" cy="60" rx="1.8" ry="1.2" fill="#5a2f1c"/><ellipse cx="53.5" cy="60" rx="1.8" ry="1.2" fill="#5a2f1c"/>
+    <path d="M40 66Q50 77 60 66" stroke="#5a2f1c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
   </symbol>
-  <symbol id="catmango" viewBox="0 0 200 210">
-    <path d="M150 170C190 160 192 110 168 104" stroke="var(--fur,#f4a259)" stroke-width="16" fill="none" stroke-linecap="round"/>
-    <ellipse cx="100" cy="158" rx="62" ry="48" fill="var(--fur,#f4a259)"/>
-    <ellipse cx="100" cy="168" rx="36" ry="30" fill="#fff1e0" opacity=".8"/>
-    <use href="#catface" x="30" y="0" width="140" height="140"/>
-    <use href="#mango" x="66" y="120" width="70" height="70"/>
-    <ellipse cx="78" cy="164" rx="14" ry="10" fill="var(--fur,#f4a259)"/><ellipse cx="122" cy="164" rx="14" ry="10" fill="var(--fur,#f4a259)"/>
-    <ellipse cx="74" cy="202" rx="18" ry="8" fill="var(--fur,#f4a259)"/><ellipse cx="126" cy="202" rx="18" ry="8" fill="var(--fur,#f4a259)"/>
+  <symbol id="monomango" viewBox="0 0 200 210">
+    <path d="M150 178C196 176 196 120 170 116C156 114 154 134 168 134" stroke="var(--fur,#8d5a3b)" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="160" rx="56" ry="46" fill="var(--fur,#8d5a3b)"/>
+    <ellipse cx="100" cy="168" rx="34" ry="30" fill="var(--face,#f3d3b0)"/>
+    <use href="#mono" x="28" y="0" width="144" height="144"/>
+    <use href="#mango" x="66" y="122" width="70" height="70"/>
+    <ellipse cx="76" cy="164" rx="15" ry="10" fill="var(--fur,#8d5a3b)"/><ellipse cx="124" cy="164" rx="15" ry="10" fill="var(--fur,#8d5a3b)"/>
+    <ellipse cx="74" cy="202" rx="18" ry="8" fill="var(--fur,#8d5a3b)"/><ellipse cx="126" cy="202" rx="18" ry="8" fill="var(--fur,#8d5a3b)"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 100 100">
+    <path d="M50 8L61 36L92 38L68 58L76 89L50 72L24 89L32 58L8 38L39 36Z" fill="#ffd23f"/>
+    <path d="M38 40L50 24" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+  <symbol id="flor" viewBox="0 0 100 100">
+    <g fill="#ffc21a"><ellipse cx="50" cy="20" rx="11" ry="18"/><ellipse cx="50" cy="80" rx="11" ry="18"/><ellipse cx="20" cy="50" rx="18" ry="11"/><ellipse cx="80" cy="50" rx="18" ry="11"/>
+    <ellipse cx="29" cy="29" rx="11" ry="18" transform="rotate(-45 29 29)"/><ellipse cx="71" cy="71" rx="11" ry="18" transform="rotate(-45 71 71)"/><ellipse cx="71" cy="29" rx="11" ry="18" transform="rotate(45 71 29)"/><ellipse cx="29" cy="71" rx="11" ry="18" transform="rotate(45 29 71)"/></g>
+    <circle cx="50" cy="50" r="17" fill="#7a4a22"/><circle cx="45" cy="45" r="4" fill="#9c6a3a"/>
+  </symbol>
+  <symbol id="manos" viewBox="0 0 100 100">
+    <path d="M50 30C38 14 14 20 18 40C21 54 38 66 50 76C62 66 79 54 82 40C86 20 62 14 50 30Z" fill="#4caf50"/>
+    <path d="M30 42C30 34 36 30 42 32" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+    <path d="M10 70Q28 58 44 70L50 74L56 70Q72 58 90 70L82 92H18Z" fill="#f3c29b"/>
+    <path d="M18 92L10 70M82 92L90 70" stroke="#d99a6c" stroke-width="3"/>
   </symbol>
 </svg>
 
@@ -172,21 +221,22 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
   <div class="wrap">
     <p class="pre hand">Hola, mi niña bonita</p>
     <h1>Angelica</h1>
-    <p class="sub">Preparé este pequeño rincón solo para ti. Recórrelo despacito, hay sorpresas en cada parte.</p>
-    <svg class="scene bob" viewBox="0 0 400 300" role="img" aria-label="Un gatito abrazando un mango rodeado de corazones">
+    <p class="sub">Preparé este álbum de stickers solo para ti. Recórrelo despacito, hay sorpresas en cada parte.</p>
+    <svg class="scene bob" viewBox="0 0 400 300" role="img" aria-label="Un monito abrazando un mango rodeado de corazones y stickers">
       <ellipse cx="200" cy="286" rx="130" ry="12" fill="#000" opacity=".12"/>
       <use href="#heart" x="58" y="36" width="54" height="54" opacity=".9"/>
-      <use href="#heart" x="300" y="20" width="40" height="40" opacity=".8"/>
+      <use href="#star" x="300" y="22" width="44" height="44" class="sticker"/>
       <use href="#heart" x="318" y="120" width="30" height="30" opacity=".7"/>
       <use href="#mango" x="30" y="200" width="70" height="70" transform="rotate(-14 65 235)"/>
-      <use href="#catmango" x="100" y="70" width="200" height="210" class="sticker"/>
-      <use href="#catface" x="300" y="210" width="76" height="76" style="--fur:#9e9e9e;--stripe:#757575" class="sticker"/>
+      <use href="#monomango" x="100" y="70" width="200" height="210" class="sticker"/>
+      <use href="#mono" x="300" y="210" width="76" height="76" style="--fur:#6b4226;--face:#efc9a0" class="sticker"/>
     </svg>
     <div class="count" id="count" aria-live="polite"></div>
     <button class="btn" id="go">Empezar</button>
   </div>
-  <svg class="drag sticker hide-m" style="left:4%;top:10%;rotate:-12deg" viewBox="0 0 100 100" aria-label="Sticker de gatito"><use href="#catface" style="--fur:#2b2b2b;--stripe:#111"/></svg>
+  <svg class="drag sticker hide-m" style="left:4%;top:10%;rotate:-12deg" viewBox="0 0 100 100" aria-label="Sticker de monito"><use href="#mono" style="--fur:#a8714a;--face:#f7dcc0"/></svg>
   <svg class="drag sticker" style="right:5%;top:14%;rotate:10deg" viewBox="0 0 100 100" aria-label="Sticker de mango"><use href="#mango"/></svg>
+  <svg class="drag sticker hide-m" style="left:8%;bottom:18%;rotate:8deg" viewBox="0 0 100 100" aria-label="Sticker de girasol"><use href="#flor"/></svg>
 </header>
 
 <!-- CARTA -->
@@ -201,25 +251,64 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
       <div class="sign" id="sign"></div>
     </div>
   </div>
-  <svg class="drag sticker" style="left:3%;bottom:6%;rotate:8deg" viewBox="0 0 100 100" aria-label="Sticker de gatito"><use href="#catface" style="--fur:#f7f2ea;--stripe:#e0cdb8"/></svg>
+  <svg class="drag sticker" style="left:3%;bottom:6%;rotate:8deg" viewBox="0 0 100 100" aria-label="Sticker de monito"><use href="#mono"/></svg>
+  <svg class="drag sticker hide-m" style="right:4%;top:12%;rotate:-10deg" viewBox="0 0 100 100" aria-label="Sticker de estrella"><use href="#star"/></svg>
 </section>
 
 <!-- MOMENTOS -->
 <section class="band" id="momentos" style="background:light-dark(#ffeef2,#2a1023)">
   <div class="wrap">
     <h2>Nuestros momentos</h2>
-    <p class="lead">Cada uno de estos días me fue acercando a ti.</p>
-    <div class="moments" id="moments"></div>
-    <div class="nav"><button class="ghost" id="prev" aria-label="Anterior">Anterior</button><button class="ghost" id="next" aria-label="Siguiente">Siguiente</button></div>
+    <p class="lead">Cada foto contigo es mi sticker favorito. Toca una para verla en grande.</p>
+    <form class="unlock" id="unlock" hidden>
+      <span style="flex:1 1 100%">Las fotos están guardadas con una palabra secreta. Escríbela para verlas:</span>
+      <input id="pass" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra secreta">
+      <button class="btn" type="submit">Ver fotos</button>
+      <span id="passMsg" role="status" style="flex:1 1 100%;color:var(--rose)"></span>
+    </form>
+    <div class="moments" id="moments" tabindex="0"></div>
+    <div class="nav"><button class="ghost" id="prev">Anterior</button><button class="ghost" id="next">Siguiente</button></div>
   </div>
+</section>
+
+<!-- VIDEO -->
+<section class="band vid" id="video">
+  <div class="wrap vbox">
+    <div>
+      <h2>Tú y el mar</h2>
+      <p class="lead">Podría ver este video mil veces. Dale play y sube el volumen.</p>
+      <svg viewBox="0 0 100 100" style="width:84px;rotate:-8deg" class="sticker"><use href="#mono" style="--fur:#a8714a;--face:#f7dcc0"/></svg>
+      <svg viewBox="0 0 100 100" style="width:64px;rotate:10deg" class="sticker"><use href="#heart"/></svg>
+    </div>
+    <div class="phone" id="phone"><div class="ph0">El video aparece con la palabra secreta</div></div>
+  </div>
+</section>
+
+<!-- VOLUNTARIADO -->
+<section class="band vol" id="voluntariado">
+  <div class="wrap">
+    <h2>Tu corazón que ayuda</h2>
+    <p class="lead" id="volLead"></p>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+  <svg class="drag sticker hide-m" style="right:4%;bottom:8%;rotate:12deg" viewBox="0 0 100 100" aria-label="Sticker de manos con corazón"><use href="#manos"/></svg>
 </section>
 
 <!-- RAZONES -->
 <section class="band" id="razones">
   <div class="wrap">
     <h2>Cosas que me encantan de ti</h2>
-    <p class="lead">Toca cada gatito para descubrirlas.</p>
+    <p class="lead">Toca cada monito para descubrirlas.</p>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- VALES -->
+<section class="band" id="vales" style="background:light-dark(#fff3dc,#28101f)">
+  <div class="wrap">
+    <h2>Vales para ti</h2>
+    <p class="lead">Elige los que quieras. Yo cumplo.</p>
+    <div class="vales" id="valesList"></div>
   </div>
 </section>
 
@@ -227,10 +316,10 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
 <section class="band game" id="juego">
   <div class="wrap">
     <h2 style="color:light-dark(#3a1b1b,#ffc83d)">Antes de la pregunta…</h2>
-    <p class="lead" style="color:var(--ink)">Este gatito tiene hambre y solo come mango (igualito que tú). Dale <b id="goal"></b> mangos tocándolos para abrir la última sorpresa.</p>
+    <p class="lead" style="color:var(--ink)">Este monito tiene hambre y solo quiere mango (igualito que tú). Dale <b id="goal"></b> mangos tocándolos para abrir la última sorpresa.</p>
     <div class="field" id="field">
       <div class="bubble" id="bubble">¡ñam!</div>
-      <svg class="cat sticker" id="hungry" viewBox="0 0 100 100" aria-label="Gatito con hambre"><use href="#catface" style="--fur:#f4a259"/></svg>
+      <svg class="cat sticker" id="hungry" viewBox="0 0 100 100" aria-label="Monito con hambre"><use href="#mono"/></svg>
     </div>
     <div class="bar"><i id="bar"></i></div>
     <span id="score" style="font-weight:700"></span>
@@ -241,7 +330,7 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
 <section class="band ask" id="pregunta">
   <div class="wrap">
     <div id="q" class="locked">
-      <svg viewBox="0 0 200 210" style="width:160px" class="sticker bob"><use href="#catmango" style="--fur:#f4a259"/></svg>
+      <svg viewBox="0 0 200 210" style="width:160px" class="sticker bob"><use href="#monomango"/></svg>
       <h2>¿Quieres ser mi enamorada?</h2>
       <div class="btns" id="btns">
         <button class="btn" id="si">Sí</button>
@@ -249,66 +338,93 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
       </div>
     </div>
     <div class="yes" id="yes">
-      <svg viewBox="0 0 100 100" style="width:120px" class="sticker"><use href="#heart"/></svg>
+      <div class="foto" id="yesFoto" hidden></div>
+      <svg viewBox="0 0 100 100" style="width:110px" class="sticker" id="yesHeart"><use href="#heart"/></svg>
       <h2 style="margin:12px 0">¡Me haces el más feliz!</h2>
       <p id="yesMsg"></p>
       <p class="hand" style="font-size:28px;color:var(--rose)" id="yesDate"></p>
-      <button class="ghost" id="again">Más gatitos y mangos</button>
+      <button class="ghost" id="again">Más monitos y mangos</button>
     </div>
   </div>
 </section>
 
 <footer id="foot"></footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="Foto en grande"><button class="ghost" id="lbX">Cerrar</button><img id="lbImg" alt=""></div>
 <div class="party" id="party" aria-hidden="true"></div>
 
 <script>
 {
 /* ============================================================
-   PERSONALIZA AQUÍ  (José Manuel: cambia estos textos)
+   PERSONALIZA AQUÍ  (José: cambia estos textos si quieres)
    ============================================================ */
 const CONFIG = {
   ella: 'Angelica',
   yo: 'José Manuel',
-  fecha: '2026-12-20T19:00:00-05:00', // día y hora en que le harás la pregunta (hora de Lima)
+  fecha: '', // opcional: fecha y hora en que le harás la pregunta, p. ej. '2026-12-24T19:00:00-05:00' (activa la cuenta regresiva)
   carta: `Angelica:
 
-Desde que llegaste a mi vida, mis días tienen otro color. Me encanta cómo te ríes, cómo hablas de tus gatitos con tanto cariño y cómo hasta un mango te pone feliz.
+Desde que llegaste a mi vida, mis días tienen otro color. Me encanta cómo te ríes, cómo te emocionas con tus monitos y tus stickers, y cómo hasta un mango te pone feliz.
 
-Contigo todo se siente fácil, bonito y sincero. Por eso preparé esto: porque quiero que sepas lo especial que eres para mí, y porque hay una pregunta que llevo tiempo guardando en el corazón…`,
-  // Puedes añadir una foto a cada momento con el botón "Poner foto" (solo se ve en tu navegador)
+Admiro ese corazón tuyo que siempre está dispuesto a ayudar a los demás. Contigo todo se siente fácil, bonito y sincero.
+
+Por eso preparé esto: porque quiero que sepas lo especial que eres para mí, y porque hay una pregunta que llevo tiempo guardando en el corazón…`,
+  // Fotos (van cifradas: solo se ven con la palabra secreta)
   momentos: [
-    {fecha:'El comienzo', titulo:'La primera vez que hablamos', texto:'No sabía que esa conversación iba a cambiarlo todo.'},
-    {fecha:'Nuestra primera salida', titulo:'Cuando no quería que acabara el día', texto:'Las horas se pasaron volando a tu lado.'},
-    {fecha:'Un día cualquiera', titulo:'Cuando supe que me gustabas', texto:'Te miré reír y lo supe.'},
-    {fecha:'Siempre', titulo:'Cada mensaje tuyo', texto:'Me sacan una sonrisa aunque el día esté gris.'},
-    {fecha:'20 de diciembre', titulo:'Hoy', texto:'El día en que te pregunto algo muy importante.'}
+    {f:1, pos:'50% 42%', titulo:'Una noche junto al mar', texto:'Tú, yo y la ciudad brillando de fondo.', s:'heart'},
+    {f:2, pos:'50% 18%', titulo:'Ese abrazo', texto:'El que no quería soltar (y el monito de testigo).', s:'mono'},
+    {f:3, pos:'50% 30%', titulo:'Tu carita más linda', texto:'Con coco en mano y esa mirada.', s:'star'},
+    {f:4, pos:'50% 40%', titulo:'Mi copiloto favorita', texto:'Cualquier viaje es mejor si vas tú.', s:'mango'},
+    {f:5, pos:'50% 42%', titulo:'Tú y el mar', texto:'No sé quién es más bonito.', s:'flor'},
+    {f:6, pos:'50% 30%', titulo:'Así de bonita', texto:'Sin intentarlo siquiera.', s:'heart'},
+    {f:7, pos:'50% 50%', titulo:'El monito y su pollito', texto:'Tus peluches también son parte de esta historia.', s:'mono'}
   ],
+  video: 8,
+  fotoFinal: 1,
+  voluntariado: {
+    intro: 'Una de las cosas que más admiro de ti es tu amor por el voluntariado: das tu tiempo y tu cariño a quien lo necesita, sin esperar nada a cambio.',
+    tarjetas: [
+      {t:'Das sin esperar nada', d:'Te he visto entregarte a los demás con una alegría que contagia.', s:'manos'},
+      {t:'Haces el mundo más bonito', d:'Donde llegas, dejas algo mejor de lo que encontraste.', s:'flor'},
+      {t:'Quiero estar a tu lado', d:'En tu próximo voluntariado, cuenta conmigo: yo llevo los mangos.', s:'mono'}
+    ]
+  },
   razones: [
     'Tu sonrisa, que me desarma por completo.',
-    'Lo tierna que te pones cuando ves un gatito.',
+    'Lo tierna que te pones con tus monitos.',
     'Que un mango te alegre el día entero.',
+    'Tu corazón enorme cuando ayudas a otros.',
     'Lo bonito que me haces sentir.',
-    'Tu forma de cuidar a los que quieres.',
     'Que contigo puedo ser yo mismo.',
     'Tu risa, mi sonido favorito.',
     'Que cada día contigo es mejor que el anterior.'
   ],
-  mensajeSi: 'Prometo cuidarte, hacerte reír, compartir contigo todos los mangos del mundo y llenarte de cariño (y de fotos de gatitos) todos los días.'
+  vales: [
+    {t:'Vale por un voluntariado juntos', d:'Tú eliges la causa, yo te acompaño.', s:'manos'},
+    {t:'Vale por mangos ilimitados', d:'Helados, en jugo o en trozos. Tú mandas.', s:'mango'},
+    {t:'Vale por un monito nuevo', d:'Para que tu colección siga creciendo.', s:'mono'},
+    {t:'Vale por un álbum de stickers', d:'Lo llenamos juntos con nuestras salidas.', s:'star'},
+    {t:'Vale por una cita sorpresa', d:'Yo planeo todo, tú solo te dejas querer.', s:'heart'},
+    {t:'Vale por un abrazo largo', d:'Canjeable todos los días, sin fecha de vencimiento.', s:'flor'}
+  ],
+  mensajeSi: 'Prometo cuidarte, hacerte reír, acompañarte en cada voluntariado, compartir contigo todos los mangos del mundo y llenarte de monitos y stickers todos los días.'
 };
 /* ============================================================ */
+const CRYPTO = {salt:'8winbqZ9GGsJHn1keSbGwg==', iter:200000, dir:'f/'};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const furs = [['#f4a259','#d9803d'],['#9e9e9e','#757575'],['#2b2b2b','#111'],['#f7f2ea','#e0cdb8'],['#e8b98a','#c98f5b'],['#ffd1a8','#f0a96b']];
+const furs = [['#8d5a3b','#f3d3b0'],['#6b4226','#efc9a0'],['#a8714a','#f7dcc0'],['#5c3a24','#e9c29a']];
+const stk = (s, i=0) => s === 'mono' ? `<use href="#mono" style="--fur:${furs[i%4][0]};--face:${furs[i%4][1]}"/>` : `<use href="#${s}"/>`;
+const svg = (s, i, cls='sticker') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${stk(s,i)}</svg>`;
 
-/* Corazones y mangos flotando en la portada */
-const hero = $('.hero');
+/* Corazones, mangos y estrellas flotando en la portada */
+const hero = $('.hero'), kinds = ['heart','mango','heart','star'];
 for (let i = 0; i < 14; i++) {
   const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
   s.setAttribute('viewBox','0 0 100 100'); s.setAttribute('class','float');
-  s.innerHTML = `<use href="#${i % 3 ? 'heart' : 'mango'}"/>`;
+  s.innerHTML = `<use href="#${kinds[i%4]}"/>`;
   s.style.left = (Math.random()*96) + '%';
   s.style.width = (16 + Math.random()*22) + 'px';
   s.style.animationDuration = (9 + Math.random()*10) + 's';
@@ -316,15 +432,16 @@ for (let i = 0; i < 14; i++) {
   hero.prepend(s);
 }
 
-/* Cuenta regresiva */
-const target = new Date(CONFIG.fecha).getTime();
+/* Cuenta regresiva (solo si hay una fecha futura) */
+const target = CONFIG.fecha ? new Date(CONFIG.fecha).getTime() : 0;
 const tick = () => {
   const d = target - Date.now();
-  if (d <= 0) { $('#count').innerHTML = '<div><b>¡Hoy es el día!</b><span>20 de diciembre</span></div>'; return; }
+  if (!target || d <= 0) { $('#count').innerHTML = ''; return false; }
   const u = [[Math.floor(d/864e5),'días'],[Math.floor(d/36e5)%24,'horas'],[Math.floor(d/6e4)%60,'minutos'],[Math.floor(d/1e3)%60,'segundos']];
   $('#count').innerHTML = u.map(([n,l]) => `<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  return true;
 };
-tick(); const timer = setInterval(tick, 1000);
+if (tick()) setInterval(tick, 1000);
 $('#go').onclick = () => $('#carta').scrollIntoView({behavior:'smooth'});
 
 /* Carta con efecto máquina de escribir */
@@ -333,68 +450,129 @@ $('#open').onclick = () => {
   $('#sign').textContent = 'Con todo mi cariño, ' + CONFIG.yo;
   const full = CONFIG.carta; let i = 0;
   if (reduce) { t.textContent = full; $('#letter').classList.add('done'); return; }
-  const type = () => { t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(type, full[i-1] === '\n' ? 220 : 32); else $('#letter').classList.add('done'); };
+  const type = () => { t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(type, full[i-1] === '\n' ? 200 : 28); else $('#letter').classList.add('done'); };
   type();
 };
 
 /* Momentos (polaroids) */
-$('#moments').innerHTML = CONFIG.momentos.map((m,i) => {
-  const [f,s] = furs[i % furs.length];
-  return `<article class="pol" style="--r:${i%2?1.5:-1.5}deg">
-    <div class="ph" id="ph${i}"><svg viewBox="0 0 100 100" class="sticker"><use href="#${i%2?'catface':'heart'}" style="--fur:${f};--stripe:${s}"/></svg></div>
-    <div class="d">${esc(m.fecha)}</div><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>
-    <label>Poner foto<input type="file" accept="image/*" data-i="${i}"></label>
-  </article>`;
-}).join('');
-$('#moments').addEventListener('change', e => {
-  const inp = e.target; if (!inp.files || !inp.files[0]) return;
-  const img = new Image(); img.alt = 'Foto del momento'; img.src = URL.createObjectURL(inp.files[0]);
-  const ph = $('#ph' + inp.dataset.i); ph.querySelector('img')?.remove(); ph.append(img);
-});
+$('#moments').innerHTML = CONFIG.momentos.map((m,i) => `<article class="pol" style="--r:${i%2?1.5:-1.5}deg">
+    <span class="tape"></span>
+    <button class="ph" id="ph${m.f}" data-f="${m.f}" aria-label="Ver foto: ${esc(m.titulo)}">${svg(i%2?'mono':'heart', i)}</button>
+    ${svg(m.s, i+1, 'sticker stk')}
+    <h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>
+  </article>`).join('');
 const step = dir => { const m = $('#moments'); m.scrollBy({left: dir * (m.querySelector('.pol').offsetWidth + 22), behavior:'smooth'}); };
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-$('#moments').tabIndex = 0;
 $('#moments').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+$('#moments').addEventListener('click', e => {
+  const b = e.target.closest('.ph'); const img = b && b.querySelector('img'); if (!img) return;
+  $('#lbImg').src = img.src; $('#lbImg').alt = img.alt; $('#lb').classList.add('on'); $('#lbX').focus();
+});
+const closeLb = () => $('#lb').classList.remove('on');
+$('#lbX').onclick = closeLb; $('#lb').onclick = e => { if (e.target.id === 'lb') closeLb(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* Fotos y video cifrados: se abren con la palabra secreta */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let urls = {};
+const deriveKey = async pass => {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(CRYPTO.salt), iterations:CRYPTO.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+};
+const openFile = async (key, n, type) => {
+  const r = await fetch(CRYPTO.dir + n + '.bin'); if (!r.ok) throw new Error('falta ' + n);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:buf.slice(0,12)}, key, buf.slice(12));
+  return URL.createObjectURL(new Blob([plain], {type}));
+};
+const unlock = async pass => {
+  const key = await deriveKey(pass.trim());
+  const first = CONFIG.momentos[0];
+  urls[first.f] = await openFile(key, first.f, 'image/jpeg'); // si la palabra es incorrecta, falla aquí
+  try { sessionStorage.setItem('ange-pass', pass.trim()); } catch (e) {}
+  $('#unlock').hidden = true;
+  for (const m of CONFIG.momentos) {
+    try {
+      if (!urls[m.f]) urls[m.f] = await openFile(key, m.f, 'image/jpeg');
+      const ph = $('#ph' + m.f), img = new Image();
+      img.src = urls[m.f]; img.alt = m.titulo; img.style.objectPosition = m.pos;
+      ph.innerHTML = ''; ph.append(img); ph.style.cursor = 'zoom-in';
+    } catch (e) {}
+  }
+  const yf = $('#yesFoto');
+  if (urls[CONFIG.fotoFinal]) { const im = new Image(); im.src = urls[CONFIG.fotoFinal]; im.alt = 'Nosotros'; yf.replaceChildren(im); yf.hidden = false; $('#yesHeart').style.display = 'none'; }
+  try {
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    v.src = await openFile(key, CONFIG.video, 'video/mp4');
+    $('#phone').replaceChildren(v);
+  } catch (e) { $('#phone .ph0').textContent = 'No se pudo cargar el video'; }
+};
+const tryPass = async pass => {
+  try { await unlock(pass); return true; }
+  catch (e) { $('#unlock').hidden = false; return false; }
+};
+$('#unlock').addEventListener('submit', async e => {
+  e.preventDefault(); $('#passMsg').textContent = 'Abriendo…';
+  const ok = await tryPass($('#pass').value);
+  $('#passMsg').textContent = ok ? '' : 'Esa no es la palabra. Inténtalo otra vez.';
+});
+let saved = decodeURIComponent(location.hash.slice(1));
+if (!saved) { try { saved = sessionStorage.getItem('ange-pass') || ''; } catch (e) {} }
+if (saved && window.crypto && crypto.subtle) { tryPass(saved).then(ok => { if (ok) history.replaceState(null, '', location.pathname); }); }
+else $('#unlock').hidden = false;
+
+/* Voluntariado */
+$('#volLead').textContent = CONFIG.voluntariado.intro;
+$('#vgrid').innerHTML = CONFIG.voluntariado.tarjetas.map((c,i) => `<div class="vcard">${svg(c.s,i)}<h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`).join('');
 
 /* Razones (tarjetas que giran) */
-$('#grid').innerHTML = CONFIG.razones.map((r,i) => {
-  const [f,s] = furs[i % furs.length];
-  return `<button class="flip" aria-label="Descubrir una razón"><div class="in">
-    <div class="f"><svg viewBox="0 0 100 100" class="sticker"><use href="#catface" style="--fur:${f};--stripe:${s}"/></svg><small>Toca aquí</small></div>
-    <div class="b">${esc(r)}</div></div></button>`;
-}).join('');
+$('#grid').innerHTML = CONFIG.razones.map((r,i) => `<button class="flip" aria-label="Descubrir una razón"><div class="in">
+    <div class="f">${svg('mono',i)}<small>Toca aquí</small></div>
+    <div class="b">${esc(r)}</div></div></button>`).join('');
 $('#grid').addEventListener('click', e => { const b = e.target.closest('.flip'); if (b) b.classList.toggle('on'); });
 
-/* Juego: alimentar al gatito con mangos */
+/* Vales */
+let elegidos = []; try { elegidos = JSON.parse(localStorage.getItem('ange-vales') || '[]'); } catch (e) {}
+$('#valesList').innerHTML = CONFIG.vales.map((v,i) => `<button class="vale${elegidos.includes(i)?' ok':''}" data-i="${i}" aria-pressed="${elegidos.includes(i)}">${svg(v.s,i)}<span>${esc(v.t)}<small>${esc(v.d)}</small></span></button>`).join('');
+$('#valesList').addEventListener('click', e => {
+  const b = e.target.closest('.vale'); if (!b) return; const i = +b.dataset.i;
+  elegidos = elegidos.includes(i) ? elegidos.filter(x => x !== i) : elegidos.concat(i);
+  b.classList.toggle('ok'); b.setAttribute('aria-pressed', elegidos.includes(i));
+  try { localStorage.setItem('ange-vales', JSON.stringify(elegidos)); } catch (err) {}
+});
+
+/* Juego: alimentar al monito con mangos */
 const GOAL = 7; let fed = 0, spawnT = null;
 $('#goal').textContent = GOAL;
 const field = $('#field');
-const upd = () => { $('#bar').style.width = (fed/GOAL*100) + '%'; $('#score').textContent = fed >= GOAL ? '¡Gatito feliz! Ya puedes bajar.' : `${fed} de ${GOAL} mangos`; };
+const upd = () => { $('#bar').style.width = (fed/GOAL*100) + '%'; $('#score').textContent = fed >= GOAL ? '¡Monito feliz! Ya puedes bajar.' : `${fed} de ${GOAL} mangos`; };
 upd();
+const openQ = () => { $('#q').classList.remove('locked'); setTimeout(() => $('#pregunta').scrollIntoView({behavior:'smooth'}), 900); };
 const spawn = () => {
   if (fed >= GOAL || field.querySelectorAll('.mg').length > 3) return;
   const b = document.createElement('button'); b.className = 'mg'; b.setAttribute('aria-label','Mango');
   b.innerHTML = '<svg viewBox="0 0 100 100" class="sticker"><use href="#mango"/></svg>';
   const W = field.clientWidth, H = field.clientHeight;
   b.style.left = (10 + Math.random()*(W-82)) + 'px';
-  b.style.top = (10 + Math.random()*(H-240)) + 'px';
+  b.style.top = (10 + Math.random()*Math.max(20, H-240)) + 'px';
   b.onclick = () => {
     const cat = $('#hungry').getBoundingClientRect(), r = b.getBoundingClientRect();
     b.disabled = true; b.style.transition = 'transform .45s ease-in, opacity .45s';
-    b.style.transform = `translate(${cat.left+cat.width/2-r.left-31}px,${cat.top+cat.height*.55-r.top-31}px) scale(.3)`; b.style.opacity = '0';
+    b.style.transform = `translate(${cat.left+cat.width/2-r.left-31}px,${cat.top+cat.height*.6-r.top-31}px) scale(.3)`; b.style.opacity = '0';
     setTimeout(() => b.remove(), 460);
     fed++; upd();
-    const bub = $('#bubble'); bub.textContent = ['¡ñam!','¡qué rico!','miau ♥','¡más!'][fed%4]; bub.classList.add('show');
+    const bub = $('#bubble'); bub.textContent = ['¡ñam!','¡qué rico!','uh uh ah ah ♥','¡más mango!'][fed%4]; bub.classList.add('show');
     setTimeout(() => bub.classList.remove('show'), 700);
-    if (fed >= GOAL) { clearInterval(spawnT); field.querySelectorAll('.mg').forEach(m => m.remove()); unlock(); }
+    if (fed >= GOAL) { clearInterval(spawnT); field.querySelectorAll('.mg').forEach(m => m.remove()); openQ(); }
   };
   field.append(b);
 };
-new IntersectionObserver((en, ob) => { if (en[0].isIntersecting && !spawnT) { spawn(); spawnT = setInterval(spawn, 1100); ob.disconnect(); } }, {threshold:.4}).observe(field);
-const unlock = () => { $('#q').classList.remove('locked'); setTimeout(() => $('#pregunta').scrollIntoView({behavior:'smooth'}), 900); };
+const io = new IntersectionObserver(en => { if (en[0].isIntersecting && !spawnT) { spawn(); spawnT = setInterval(spawn, 1100); io.disconnect(); } }, {threshold:.4});
+io.observe(field);
 
 /* Botón "No" que se escapa y "Sí" que crece */
-let tries = 0; const noTxt = ['No','¿Segura?','Piénsalo bien','El gatito se pone triste','Mira que te doy mangos','Ya no hay opción'];
+let tries = 0; const noTxt = ['No','¿Segura?','Piénsalo bien','El monito se pone triste','Mira que te doy mangos','Ya no hay opción'];
 const flee = e => {
   if (e) e.preventDefault();
   tries++; const no = $('#no'), box = $('#btns').getBoundingClientRect();
@@ -421,11 +599,10 @@ const melody = () => {
 };
 const party = () => {
   if (reduce) return;
-  const p = $('#party');
+  const p = $('#party'), set = ['mono','mango','heart','star','flor','heart'];
   for (let i = 0; i < 70; i++) {
     const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 100 100');
-    const k = i % 4, [f,st] = furs[i % furs.length];
-    s.innerHTML = k === 0 ? `<use href="#catface" style="--fur:${f};--stripe:${st}"/>` : `<use href="#${k===1?'mango':'heart'}"/>`;
+    s.setAttribute('class','sticker'); s.innerHTML = stk(set[i % set.length], i);
     const w = 26 + Math.random()*40;
     s.style.cssText = `left:${Math.random()*100}vw;width:${w}px;animation-duration:${3+Math.random()*3.5}s;animation-delay:${Math.random()*1.6}s;--rot:${(Math.random()-.5)*720}deg`;
     p.append(s);
@@ -435,7 +612,8 @@ const party = () => {
 $('#si').onclick = () => {
   $('#q').hidden = true; $('#yes').classList.add('show');
   $('#yesMsg').textContent = CONFIG.mensajeSi;
-  $('#yesDate').textContent = '20 de diciembre de 2026, el inicio de nosotros';
+  const hoy = new Date().toLocaleDateString('es-PE', {day:'numeric', month:'long', year:'numeric'});
+  $('#yesDate').textContent = 'Hoy, ' + hoy + ': el inicio de nosotros';
   melody(); party();
 };
 $('#again').onclick = () => { melody(); party(); };
