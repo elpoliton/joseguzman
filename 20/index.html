@@ -261,8 +261,8 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
     <h2>Nuestros momentos</h2>
     <p class="lead">Cada foto contigo es mi sticker favorito. Toca una para verla en grande.</p>
     <form class="unlock" id="unlock" hidden>
-      <span style="flex:1 1 100%">Las fotos están guardadas con una palabra secreta. Escríbela para verlas:</span>
-      <input id="pass" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra secreta">
+      <span style="flex:1 1 100%">Las fotos están guardadas con una clave. Escríbela para verlas:</span>
+      <input id="pass" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Clave">
       <button class="btn" type="submit">Ver fotos</button>
       <span id="passMsg" role="status" style="flex:1 1 100%;color:var(--rose)"></span>
     </form>
@@ -280,7 +280,7 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--soft);font-size:15px
       <svg viewBox="0 0 100 100" style="width:84px;rotate:-8deg" class="sticker"><use href="#mono" style="--fur:#a8714a;--face:#f7dcc0"/></svg>
       <svg viewBox="0 0 100 100" style="width:64px;rotate:10deg" class="sticker"><use href="#heart"/></svg>
     </div>
-    <div class="phone" id="phone"><div class="ph0">El video aparece con la palabra secreta</div></div>
+    <div class="phone" id="phone"><div class="ph0">El video aparece con la clave</div></div>
   </div>
 </section>
 
@@ -410,7 +410,7 @@ Por eso preparé esto: porque quiero que sepas lo especial que eres para mí, y 
   mensajeSi: 'Prometo cuidarte, hacerte reír, acompañarte en cada voluntariado, compartir contigo todos los mangos del mundo y llenarte de monitos y stickers todos los días.'
 };
 /* ============================================================ */
-const CRYPTO = {salt:'8winbqZ9GGsJHn1keSbGwg==', iter:200000, dir:'f/'};
+const CRYPTO = {salt:'dwCurWh4ZTjWfRPCEH/H6A==', iter:200000, dir:'f/'};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -515,7 +515,7 @@ const tryPass = async pass => {
 $('#unlock').addEventListener('submit', async e => {
   e.preventDefault(); $('#passMsg').textContent = 'Abriendo…';
   const ok = await tryPass($('#pass').value);
-  $('#passMsg').textContent = ok ? '' : 'Esa no es la palabra. Inténtalo otra vez.';
+  $('#passMsg').textContent = ok ? '' : 'Esa no es la clave. Inténtalo otra vez.';
 });
 let saved = decodeURIComponent(location.hash.slice(1));
 if (!saved) { try { saved = sessionStorage.getItem('ange-pass') || ''; } catch (e) {} }
