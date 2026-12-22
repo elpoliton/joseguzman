@@ -1,5 +1,5 @@
 /* partido.css — /partido/ propuesta de partido-plataforma (usa base.css y site.css) */
-.pt-page { padding: 34px 0 70px; }
+.pt-page { padding-top: 34px; padding-bottom: 70px; }
 .pt-top { max-width: 840px; }
 .pt-top .kick { color: var(--mag); font-weight: 700; letter-spacing: 1.6px; font-size: 13px; text-transform: uppercase; }
 .pt-top h1 { margin: 10px 0 10px; color: var(--navy); font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; }
@@ -11,7 +11,7 @@
 .pt-idx { display: flex; gap: 6px; flex-wrap: wrap; margin: 26px 0 6px; position: sticky; top: 64px; z-index: 5; background: rgba(244,246,250,.97); padding: 10px 0; }
 .pt-idx a { display: inline-flex; align-items: center; text-decoration: none; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 13.5px; font-weight: 700; }
 .pt-idx a:hover { border-color: var(--navy); }
-@media (max-width: 720px) { .pt-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: 0; } .pt-idx a { white-space: nowrap; } .pt-idx::-webkit-scrollbar { display: none; } }
+@media (max-width: 720px) { .pt-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .pt-idx a { white-space: nowrap; } .pt-idx::-webkit-scrollbar { display: none; } }
 
 .pt-sec { padding: 28px 0 4px; scroll-margin-top: 112px; border-top: 1px solid var(--line); }
 .pt-sec:first-of-type { border-top: 0; padding-top: 18px; }
@@ -46,8 +46,40 @@
 
 .pt-badge { display: inline-block; font-size: 12px; font-weight: 900; padding: 2px 9px; border-radius: 99px; background: var(--gold2); color: #6b5200; margin: 2px 6px 2px 0; }
 
-.pt-fuentes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.pt-fuentes li a { font-size: 14.5px; }
 
 @media (max-width: 640px) { .pt-h { font-size: 21px; } .pt-sec > p, .pt-sec li { font-size: 15.5px; } }
 @media print { .pt-idx, .noprint { display: none !important; } }
+
+.pt-aviso p { margin: 0; }
+.pt-call > div { min-width: 0; }
+.pt-call p b, .pt-call.info p b { display: inline; margin: 0; font-size: inherit; }
+.pt-refs a { color: var(--navy); overflow-wrap: anywhere; }
+
+/* Temas y posturas (/partido/temas/) */
+.pt-temas { padding: 22px 0 28px; scroll-margin-top: 150px; }
+.pt-temas > p { font-size: 16px; line-height: 1.6; max-width: 720px; margin: 0 0 14px; }
+.tm-card { display: block; max-width: 640px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; text-decoration: none; color: var(--ink); }
+.tm-card:hover, .tm-card:focus-visible { border-color: var(--navy); }
+.tm-card b { display: block; color: var(--navy); font-size: 20px; line-height: 1.3; margin: 6px 0; }
+.tm-card span { font-size: 15.5px; line-height: 1.5; }
+.tm-card .tm-tag, .tm-tag { font-size: 13px; font-weight: 700; color: var(--mag); }
+.tm-ruta { font-size: 14.5px; margin: 0 0 14px; }
+.tm-ruta a { color: var(--navy); }
+.tm-postura { background: var(--navy); color: #fff; border-radius: 16px; padding: 24px 26px; margin: 20px 0 8px; max-width: 840px; }
+.tm-postura h2 { margin: 0 0 8px; font-size: 16px; color: var(--gold2); }
+.tm-postura p { margin: 0; font-size: 19px; line-height: 1.55; color: #fff; }
+.tm-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 26px; margin: 14px 0 10px; }
+.tm-cifras div { border-top: 3px solid var(--gold); padding: 10px 0 14px; }
+.tm-cifras b { display: block; font-size: 30px; line-height: 1.15; color: var(--navy); }
+.tm-cifras span { font-size: 15px; line-height: 1.5; }
+.tm-page .pt-sec > p, .tm-page .pt-sec > ul, .tm-page .pt-sec > ol { max-width: 760px; }
+.tm-page .pt-sec { scroll-margin-top: 130px; }
+.tm-med { max-width: 840px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tm-med b { display: block; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+.tm-med p { margin: 0 0 4px; font-size: 16px; line-height: 1.6; }
+.tm-med .quien { font-size: 14.5px; color: var(--muted); }
+a.r { font-size: 12.5px; font-weight: 700; color: var(--navy); text-decoration: none; vertical-align: 2px; padding: 0 2px; }
+a.r:hover { text-decoration: underline; }
+.pt-refs li:target { background: var(--gold2); }
+.pt-refs li { scroll-margin-top: 150px; }
+@media (min-width: 721px) { main:not(.tm-page) > .pt-idx { position: static; } }
