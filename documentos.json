@@ -1,7 +1,7 @@
 {
  "web": "https://politon.pe/joseguzman/",
  "generado": "2026-12-23",
- "total": 421,
+ "total": 423,
  "documentos": [
   {
    "id": "61dc68147438",
@@ -3644,6 +3644,32 @@
    "bytes": 505640
   },
   {
+   "id": "8f091925d58f",
+   "espacio": "Maestría",
+   "curso": "Partidos Políticos y Sistemas de Partidos",
+   "tipo": "diapositivas",
+   "sesion": "S14",
+   "titulo": "Sistema de financiamiento partidista en el Perú y captura corporativa de la política",
+   "autor": null,
+   "paginas": 29,
+   "url": "maestria/partidos-politicos/materiales/clase-14-financiamiento-partidista-peru.pdf",
+   "huella": "172524e8cdaa",
+   "bytes": 581607
+  },
+  {
+   "id": "002206ea2c8c",
+   "espacio": "Maestría",
+   "curso": "Partidos Políticos y Sistemas de Partidos",
+   "tipo": "diapositivas",
+   "sesion": "S15",
+   "titulo": "Sistemas electorales y sistemas de partidos (Nohlen)",
+   "autor": null,
+   "paginas": 34,
+   "url": "maestria/partidos-politicos/materiales/clase-15-sistemas-electorales-y-partidos.pdf",
+   "huella": "c63b4b35b812",
+   "bytes": 681761
+  },
+  {
    "id": "a40c1fde10df",
    "espacio": "Maestría",
    "curso": "Partidos Políticos y Sistemas de Partidos",
@@ -3700,7 +3726,7 @@
    "espacio": "Maestría",
    "curso": "Partidos Políticos y Sistemas de Partidos",
    "tipo": "lectura",
-   "sesion": "7",
+   "sesion": "7,14,16",
    "titulo": "La captura corporativa del Estado",
    "autor": "Francisco Durand",
    "paginas": 72,
