@@ -89,23 +89,37 @@ function useLocal(){lsLoad();store=local;myUid='local';setStatus('Solo en este c
 $('#status').addEventListener('click',()=>{if(store===local)$('#bkOut').click()});
 let F=null,base=null;
 const TEAM=c=>F.db.collection('equipos').doc(String(c).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30));
+/* Cierra la sesión y limpia el equipo. Si falta subir algo: el botón avisa y no sale; el candado (forzar) sale, pero sin borrar lo pendiente. */
+let saliendo=false;
+async function cerrarSesion(forzar){
+  if(saliendo)return;saliendo=true;
+  let subido=false;
+  try{if(!F)F=await RipleyNube.cargar();toast('Cerrando sesión…');
+    await Promise.race([F.db.waitForPendingWrites(),new Promise((_,no)=>setTimeout(()=>no(new Error('espera')),8000))]);subido=true}catch(e){}
+  if(!subido&&!forzar){saliendo=false;toast('Aún hay datos sin subir. Conéctate a internet y vuelve a intentarlo.');return}
+  try{await RipleyNube.salir()}catch(e){saliendo=false;toast('No se pudo cerrar la sesión. Vuelve a intentarlo.');return}
+  try{localStorage.removeItem('ripley-candado');localStorage.removeItem('ripley-chat-v1');localStorage.removeItem('jg-ripley-ia');localStorage.removeItem('ripley-ver-dni')}catch(e){}
+  if(subido){try{await F.db.terminate();await F.db.clearPersistence()}catch(e){}}
+  location.reload()}
 async function init(){
   const lm=t=>{$('#lMsg').textContent=t};const tryIn=async(t,f)=>{lm(t);try{await f()}catch(e){lm(RipleyNube.mensajeError(e))}};
   $('#gIn').onclick=()=>tryIn('Abriendo Google…',()=>RipleyNube.entrar('google'));
   $('#mIn').onclick=()=>tryIn('Abriendo Microsoft…',()=>RipleyNube.entrar('microsoft'));
   const eDat=()=>({m:$('#eMail').value.trim(),p:$('#ePass').value});
-  const eOk=(m,p,needP=true)=>{if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){lm('Escribe un correo válido.');$('#eMail').focus();return false}if(needP&&p.length<6){lm('La contraseña debe tener al menos 6 caracteres.');$('#ePass').focus();return false}return true};
+  const eOk=(m,p,needP=true,min=6)=>{if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){lm('Escribe un correo válido.');$('#eMail').focus();return false}if(needP&&p.length<min){lm('La contraseña debe tener al menos '+min+' caracteres.');$('#ePass').focus();return false}return true};
   $('#eForm').onsubmit=e=>{e.preventDefault();const{m,p}=eDat();if(eOk(m,p))tryIn('Entrando…',()=>RipleyNube.entrarCorreo(m,p))};
-  $('#eNew').onclick=()=>{const{m,p}=eDat();if(eOk(m,p))tryIn('Creando tu cuenta…',()=>RipleyNube.crearCuenta(m,p))};
+  $('#eNew').onclick=()=>{const{m,p}=eDat();if(eOk(m,p,true,10))tryIn('Creando tu cuenta…',()=>RipleyNube.crearCuenta(m,p))};
   $('#eOlv').onclick=()=>{const{m}=eDat();if(eOk(m,'',false))tryIn('Enviando…',async()=>{await RipleyNube.recuperar(m);lm('Te envié un correo a '+m+' para cambiar tu contraseña. Revisa también la carpeta de spam.')})};
-  $('#gLocal').onclick=()=>{escribirLS('jg-ripley-modo','local');useLocal()};
+  $('#gLocal').onclick=()=>{escribirLS('jg-ripley-modo','local');Candado.quitar();useLocal()};
   if(leerLS('jg-ripley-modo','')==='local'){useLocal();return}
+  Candado.alAbrir(()=>cerrarSesion(true));
   if(!window.RipleyNube){$('#lMsg').textContent='No se pudo cargar la conexión. Revisa el internet.';return}
   if(!RipleyNube.configurado()){$('#lMsg').textContent=RipleyNube.mensajeError({code:'sin-config'});['gIn','mIn','eIn','eNew','eOlv'].forEach(i=>{$('#'+i).disabled=true});return}
   try{F=await RipleyNube.cargar();try{await F.db.enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){$('#lMsg').textContent='Sin conexión con la base de datos. Puedes usar la app solo en este celular.';return}
   let started=false;
   F.auth.onAuthStateChanged(u=>{
-    if(!u){$('#login').hidden=false;$('#lMsg').textContent='';return}
+    if(store===local)return;
+    if(!u){Candado.quitar();$('#login').hidden=false;$('#lMsg').textContent='';return}Candado.exigir(u.uid);
     $('#login').hidden=true;$('#uName').textContent=u.displayName||u.email||'';if(started)return;started=true;startCloud(u)});
 }
 function startCloud(u){
@@ -699,13 +713,14 @@ function ajustes(){
   <div class="field"><label class="fl" for="wS">Nombre de la web donde registras los seguros</label><input type="text" id="wS" maxlength="40" autocomplete="off" placeholder="Por definir"></div>
   <div class="field"><span class="fl">DNI de clientes</span><div class="seg" id="dM"><button data-v="completo">Guardar completo (se ve oculto)</button><button data-v="ult4">Solo 4 últimos</button></div>
   <p class="note">Completo: en pantalla sale ••••1234 y lo ves entero con «Ver» por 15 segundos. Los reportes lo ocultan, salvo que marques «Mostrar celulares y DNI completos».</p></div>
-  <h3 class="rh">Lectura de fotos con IA</h3>
+  ${store!==local?'<h3 class="rh">Seguridad</h3><div class="row" style="margin-bottom:16px"><button class="ghost" id="pinC">Cambiar PIN</button><button class="ghost" id="pinB">Bloquear ahora</button></div>':''}<h3 class="rh">Lectura de fotos con IA</h3>
   <div class="field"><label class="fl" for="iK">Llave de la API de Anthropic</label><input type="password" id="iK" autocomplete="off" placeholder="sk-ant-…">
   <p class="note">Se guarda solo en este celular, nunca en la nube. Se crea en console.anthropic.com → API keys (ponle un límite de gasto).</p></div>
   <div class="field"><label class="fl" for="iM">Modelo</label><select id="iM"><option value="claude-haiku-5-5">Haiku 5.5 · rápido y barato (recomendado)</option><option value="claude-sonnet-5-5">Sonnet 5.5 · más preciso</option></select></div>
   <div class="row"><button class="ghost" data-close>Cancelar</button><button class="primary" id="okCfg">Guardar</button></div>`);
   $('#mN').value=cfg.meta;$('#vD').value=cfg.vendedor||'';$('#wS').value=cfg.webSeguros||'';$('#eC').value=cfg.equipoCod||'';
   $('#bM').value=brkMin();$('#aL').value=cfg.alias||'';$('#eQ').checked=!!cfg.equipo;$('#eS').checked=!!cfg.sup;$('#iK').value=iaCfg.llave||'';$('#iM').value=iaCfg.modelo||'claude-haiku-5-5';
+  if($('#pinC')){$('#pinC').onclick=()=>{closeDlg();Candado.cambiar()};$('#pinB').onclick=()=>{closeDlg();Candado.bloquear()}}
   let modo=cfg.dniModo;const paintM=()=>$$('#dM button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===modo));paintM();
   $('#dM').onclick=e=>{const b=e.target.closest('button');if(b){modo=b.dataset.v;paintM()}};
   $('#okCfg').onclick=async()=>{const cod=$('#eC').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,30);
@@ -1167,7 +1182,7 @@ async function importData(o,msgSel){const V=Array.isArray(o.ventas)?o.ventas:[],
       for(const [k,d] of Object.entries(Dd))if(/^\d{4}-\d{2}-\d{2}$/.test(k))await store.saveDia(k,d);
       if(o.cfg&&typeof o.cfg==='object'){const c={...cfg};['meta','vendedor','webSeguros','brk','alias','links','dniModo'].forEach(k=>{if(o.cfg[k]!=null&&!(k==='vendedor'&&cfg.vendedor))c[k]=o.cfg[k]});await store.saveCfg(c)}
       syncEquipo(true);msg('Listo: importé '+n+' registros.');return true}catch(x){msg('Se detuvo la importación en '+n+' de '+tot+'. Puedes volver a intentarlo.');return false}}}
-$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');escribirLS('jg-ripley-subir','1');location.reload();return}try{await RipleyNube.salir()}catch(e){}location.reload()};
+$('#bkOut').onclick=async()=>{if(store===local){escribirLS('jg-ripley-modo','');escribirLS('jg-ripley-subir','1');location.reload();return}cerrarSesion(false)};
 $('#goAj').onclick=ajustes;
 $('#masMenu').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 $$('.back').forEach(b=>b.onclick=()=>go('res'));

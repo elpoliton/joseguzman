@@ -199,3 +199,11 @@ body.compact .hero{padding-bottom:14px}
 #login .mail input{min-height:48px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#1c0f29;font-size:16px}
 #login .mail .g{margin-top:8px}#login .erow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #login .erow button{color:#fff;text-decoration:underline;min-height:44px;font-size:14px}
+/* Candado con PIN */
+#candado{position:fixed;inset:0;z-index:40;background:var(--hero);background-color:#2a0d45;color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+#candado[hidden],#cdR[hidden]{display:none}
+#candado .box{max-width:360px;width:100%;display:grid;gap:8px}
+#candado h1{font:700 28px Sora,sans-serif;margin:0;text-align:center}#candado p{margin:0 0 6px;opacity:.9;text-align:center}
+#candado label{font-size:15px}#candado input{width:100%;min-height:54px;border-radius:12px;border:0;padding:0 14px;background:#fff;color:#1c0f29;font-size:24px;letter-spacing:.3em;text-align:center}
+#candado .g{min-height:52px;border-radius:14px;background:#fff;color:#2a0d45;font-weight:700;font-size:17px;margin-top:8px}
+#candado .l{color:#fff;text-decoration:underline;min-height:44px}#cdM{min-height:24px;font-weight:600}
