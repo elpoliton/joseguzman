@@ -31,6 +31,7 @@ window.PAGINAS = [
     items: [
       { nombre: 'POLITON E.I.R.L.', url: 'https://politon.pe/', desc: 'Consultoría política y soluciones digitales para partidos.' },
       { nombre: 'Declaración financiera ONPE', url: 'https://politon.pe/declaracion-financiera-onpe', desc: 'Servicio de declaración financiera de campaña.' },
+      { nombre: 'Vacancia del decano de Derecho · UNMSM', url: 'https://politon.pe/vacancia-decano-derecho-san-marcos/', desc: 'Análisis con video: causales, defensa, votos y qué sigue.' },
       { nombre: 'Marginalia', url: 'https://politon.pe/marginalia/', desc: 'Taller de lectura y anotación de documentos PDF.' },
       { nombre: 'Mesa de Control Académico', url: 'https://politon.pe/organizador/', desc: 'Organizador académico con cuenta de Google.', privada: true }
     ]

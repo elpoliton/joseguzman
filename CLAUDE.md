@@ -90,6 +90,7 @@ Marginalia es otra web de José (otro chat y otra vía de subida; **no** está e
 La regla de `salas-ponencias` tiene que estar **en el nivel de `documents`**, no dentro de otro `match`.
 
 ## Registro de cambios
+- 22/12/2026: «Mis páginas» suma `politon.pe/vacancia-decano-derecho-san-marcos/` (vive en el repo `politon`).
 - 22/12/2026: Maestría › Partidos Políticos al día con el aula FDCP: clases 14 (financiamiento partidista y captura corporativa, 01/12) y 15 (sistemas electorales y de partidos, Nohlen, 08/12) en PDF, y sesión 16 (segundo control de lectura sobre Durand, 15/12). Se subieron por la rama temporal `tmp-partidos-dic` (borrarla desde GitHub). Chomsky sigue sin publicarse (derechos de autor).
 - 22/12/2026: Contador Ripley con **PIN** (`ripley/candado.js`), cierre de sesión que limpia el equipo, contraseña de 10 caracteres para cuentas nuevas y cabeceras de privacidad (`ripley/.htaccess`). El modo sin cuenta no usa PIN. El dominio pasa siempre a https sin www y bloquea `.ftp-deploy-sync-state.json` (`.htaccess` de la raíz, repo `elpoliton/politon`).
 - 22/12/2026: la publicación pasa a FTP cifrado (FTPS, `security: strict`) y las herramientas de `publicar.yml` quedan fijadas a una versión exacta. `FTP_SERVIDOR` ya no se usa. La portada de politon.pe y sus secciones (incluidas /marginalia y /organizador) tienen repo propio: `elpoliton/politon`.
