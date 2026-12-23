@@ -198,6 +198,9 @@ CURSOS.append(dict(
         S(11, 'La organización partidista en el Perú', fecha='10/11/2026', unidad=3, diap='clase-11-organizacion-partidista-peru.pdf', evidencia='Control de lectura'),
         S(12, 'Neoconservadurismo, posfascismo y partidos en el siglo XXI', fecha='17/11/2026', unidad=3, diap='clase-12-neoconservadurismo-posfascismo.pdf'),
         S(13, 'Sistemas de partidos (Sartori) y funcionamiento de los partidos', fecha='24/11/2026', unidad=3, diap=['clase-13-sistemas-de-partidos-sartori.pdf', 'clase-13-funcionamiento-partidos.pdf']),
+        S(14, 'Sistema de financiamiento partidista en el Perú y captura corporativa de la política', fecha='01/12/2026', unidad=3, diap='clase-14-financiamiento-partidista-peru.pdf', lec=['durand']),
+        S(15, 'Sistemas electorales y sistemas de partidos (Nohlen)', fecha='08/12/2026', unidad=3, diap='clase-15-sistemas-electorales-y-partidos.pdf'),
+        S(16, 'Segundo control de lectura: La captura corporativa del Estado', fecha='15/12/2026', unidad=3, lec=['durand'], evidencia='Control de lectura'),
     ],
     lecturas=[
         ('rousseau', 'El contrato social', 'Jean-Jacques Rousseau', 'lectura-rousseau-contrato-social.pdf'),
