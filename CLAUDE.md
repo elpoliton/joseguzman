@@ -9,7 +9,8 @@
   1. convierte los PowerPoint que haya en `entrada/`;
   2. regenera `sitemap.xml`;
   3. sube por FTP solo lo que cambió.
-  - No sube `tools/`, `entrada/`, `.github/`, `README.md` ni `CLAUDE.md`. La cuenta FTP solo llega a la carpeta politon.pe/joseguzman: desde aquí **no** se puede tocar la raíz de politon.pe ni otras carpetas como /marginalia u /organizador.
+  - No sube `tools/`, `entrada/`, `.github/`, `README.md` ni `CLAUDE.md`. La cuenta FTP solo llega a la carpeta politon.pe/joseguzman: desde aquí **no** se puede tocar la raíz de politon.pe ni otras carpetas como /marginalia u /organizador. Esas viven en el repo privado `elpoliton/politon` (y /participacion en `elpoliton/participacion`).
+  - La conexión es por FTP cifrado (FTPS) con certificado verificado, contra `paul.ihost1001.com` (el nombre real del servidor).
 - **Comprobar la publicación:** `gh run list --limit 1` hasta ver `completed` + `success`. Si falla: `gh run view <id> --log-failed`.
 - **Varios chats editan este repo.** Haz `git pull --rebase` justo antes de cada commit y push. No reescribas archivos de otra sección sin leerlos antes.
 - **Commits:** mensaje en español que diga qué cambió. Termina con las líneas de atribución (Co-Authored-By y Claude-Session) que indique el sistema de ese chat.
@@ -89,6 +90,7 @@ Marginalia es otra web de José (otro chat y otra vía de subida; **no** está e
 La regla de `salas-ponencias` tiene que estar **en el nivel de `documents`**, no dentro de otro `match`.
 
 ## Registro de cambios
+- 22/12/2026: la publicación pasa a FTP cifrado (FTPS, `security: strict`) y las herramientas de `publicar.yml` quedan fijadas a una versión exacta. `FTP_SERVIDOR` ya no se usa. La portada de politon.pe y sus secciones (incluidas /marginalia y /organizador) tienen repo propio: `elpoliton/politon`.
 - 22/12/2026: nuevo espacio **Temas y posturas** (`/partido/temas/`) con la ficha del **dengue** v1 (cifras al 14/12/2026, nueve propuestas, 17 referencias). La página `/partido/` se rehízo con el texto íntegro del PDF v2: la versión del 13/12 lo resumía mal (montos del kit, tabla de puntos, respaldos exigidos, art. 34-A y nombres) y sus fuentes apuntaban a portadas de medios. Se corrigió el margen en celular.
 - 21/12/2026: `/20/` pasa a una clave corta de 2 dígitos (pedido expreso de José, tras advertirle que es protección débil); fotos y video recifrados con nueva sal.
 - 21/12/2026: **Para Angelica** pasa a v2: monitos en lugar de gatos, más stickers (estrella, girasol, manos), secciones de video, voluntariado y vales; 7 fotos y 1 video de José y Angelica cifrados en `20/f/` (sin EXIF; video a 720 px). La cuenta regresiva solo aparece si `CONFIG.fecha` es futura.
