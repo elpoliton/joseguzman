@@ -33,6 +33,7 @@ window.PAGINAS = [
       { nombre: 'Declaración financiera ONPE', url: 'https://politon.pe/declaracion-financiera-onpe', desc: 'Servicio de declaración financiera de campaña.' },
       { nombre: 'Vacancia del decano de Derecho · UNMSM', url: 'https://politon.pe/vacancia-decano-derecho-san-marcos/', desc: 'Análisis con video: causales, defensa, votos y qué sigue.' },
       { nombre: 'Marginalia', url: 'https://politon.pe/marginalia/', desc: 'Taller de lectura y anotación de documentos PDF.' },
+      { nombre: 'Bájalo', url: 'https://politon.pe/bajalo/', desc: 'Descargar videos de YouTube, Facebook, Instagram y TikTok, completos o solo una parte.', privada: true },
       { nombre: 'Mesa de Control Académico', url: 'https://politon.pe/organizador/', desc: 'Organizador académico con cuenta de Google.', privada: true }
     ]
   },

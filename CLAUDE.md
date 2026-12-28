@@ -90,6 +90,7 @@ Marginalia es otra web de José (otro chat y otra vía de subida; **no** está e
 La regla de `salas-ponencias` tiene que estar **en el nivel de `documents`**, no dentro de otro `match`.
 
 ## Registro de cambios
+- 28/12/2026: «Mis páginas» suma `politon.pe/bajalo/` (vive en el repo `politon`).
 - 27/12/2026: Temas y posturas suma **REINFO** v1 (`/partido/temas/reinfo/`): Ley N.° 32757, por qué falló el registro, ocho propuestas, objeciones y 12 referencias. Revisarla cuando salga el reglamento (hacia mediados de febrero de 2027).
 - 22/12/2026: «Mis páginas» suma `politon.pe/vacancia-decano-derecho-san-marcos/` (vive en el repo `politon`).
 - 22/12/2026: Maestría › Partidos Políticos al día con el aula FDCP: clases 14 (financiamiento partidista y captura corporativa, 01/12) y 15 (sistemas electorales y de partidos, Nohlen, 08/12) en PDF, y sesión 16 (segundo control de lectura sobre Durand, 15/12). Se subieron por la rama temporal `tmp-partidos-dic` (borrarla desde GitHub). Chomsky sigue sin publicarse (derechos de autor).
