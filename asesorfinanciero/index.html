@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesor financiero: compara préstamos, tarjetas y seguros en el Perú | Jose Manuel Guzmán Valverde</title>
+<meta name="description" content="Simula cuánto pagarías por un préstamo o una compra con tarjeta en BCP, BBVA, Interbank, Scotiabank, Falabella, Ripley y más bancos, con datos públicos de la SBS.">
+<meta name="author" content="Jose Manuel Guzmán Valverde">
+<link rel="canonical" href="https://politon.pe/joseguzman/asesorfinanciero/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="¿Cuánto pagarías por un préstamo en cada banco?">
+<meta property="og:description" content="Simulador gratuito de préstamos, tarjetas, seguros y ahorro en el Perú, con datos públicos de la SBS.">
+<meta property="og:url" content="https://politon.pe/joseguzman/asesorfinanciero/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1E3D">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/asesor.css">
+</head>
+<body data-root="../">
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="../"><i class="mono">JG</i><span>Jose Manuel Guzmán Valverde</span></a>
+  <nav><a class="opt" href="../#sobre-mi">Sobre mí</a><a href="../estudios/">Estudios</a><a href="../ponencias/">Ponencias</a><a href="../actividades/">Actividades</a><a href="../aml/">AML</a></nav>
+</div></header>
+
+<main class="wrap"><div class="af">
+  <div class="kick">Asesor financiero</div>
+  <h1>¿Cuánto pagarías en cada banco?</h1>
+  <p class="sub">Escribe cuánto necesitas y en cuántos meses lo devolverías. Verás la cuota y el total en los bancos del Perú, con datos públicos de la SBS.</p>
+  <p class="af-meta">Datos al <span id="afCorte"></span>. No pedimos datos personales y no guardamos lo que escribes.</p>
+  <p class="af-viejo" id="afViejo" hidden>Estos datos tienen más de 60 días. Confirma las tasas en los enlaces de la SBS antes de decidir.</p>
+
+  <div class="af-tabs" role="tablist" aria-label="Productos">
+    <button role="tab" id="t-prestamos" data-t="prestamos" aria-controls="p-prestamos">Préstamos</button>
+    <button role="tab" id="t-tarjetas" data-t="tarjetas" aria-controls="p-tarjetas">Tarjetas</button>
+    <button role="tab" id="t-seguros" data-t="seguros" aria-controls="p-seguros">Seguros</button>
+    <button role="tab" id="t-ahorro" data-t="ahorro" aria-controls="p-ahorro">Ahorro</button>
+    <button role="tab" id="t-credito" data-t="credito" aria-controls="p-credito">Auto y casa</button>
+  </div>
+
+  <div class="af-ctl" id="afControl">
+    <div><label for="afM">Monto</label><div class="af-in">S/ <input id="afM" type="number" inputmode="decimal" min="500" max="100000" value="1000"></div>
+      <div class="af-chips"><button data-g="m" data-v="500">500</button><button data-g="m" data-v="1000">1,000</button><button data-g="m" data-v="3000">3,000</button><button data-g="m" data-v="5000">5,000</button><button data-g="m" data-v="10000">10,000</button></div></div>
+    <div><label for="afN">Meses para pagar</label><div class="af-in"><input id="afN" type="number" inputmode="numeric" min="2" max="60" value="12"> meses</div>
+      <div class="af-chips"><button data-g="n" data-v="6">6</button><button data-g="n" data-v="12">12</button><button data-g="n" data-v="18">18</button><button data-g="n" data-v="24">24</button><button data-g="n" data-v="36">36</button></div></div>
+  </div>
+
+  <section class="af-panel" role="tabpanel" id="p-prestamos" aria-labelledby="t-prestamos">
+    <span class="af-lab">¿Con qué tasa comparamos?</span>
+    <div class="af-chips"><button data-g="caso" data-v="min">La más baja</button><button data-g="caso" data-v="prom">El promedio cobrado</button><button data-g="caso" data-v="max">La más alta</button></div>
+    <p class="af-nota" id="afCasoTxt"></p>
+    <p class="af-tit" id="afTitular" aria-live="polite"></p>
+    <p class="af-nota" id="afSub"></p>
+    <div class="af-ley"><span><i class="cap"></i>Lo que te prestan</span><span><i class="cos"></i>Lo que pagas de más</span></div>
+    <div id="afPrestamos"></div>
+    <p class="af-nota" id="afFuera"></p>
+    <p class="af-nota">Toca un banco para ver su tasa, su seguro y su rango según el perfil del cliente.</p>
+    <p><button class="btn line" id="afComp" type="button">Compartir esta simulación</button></p>
+
+    <div class="af-caja">
+      <h2>¿Ya te ofrecieron un préstamo?</h2>
+      <p>Escribe la cuota mensual que te dieron, por el mismo monto y los mismos meses de arriba.</p>
+      <label class="af-lab" for="afCuota">Cuota mensual</label>
+      <div class="af-in claro">S/ <input id="afCuota" type="number" inputmode="decimal" min="0" placeholder="0.00"></div>
+      <div id="afOferta" aria-live="polite"></div>
+    </div>
+    <p class="af-fte">Fuentes: <span data-f="promedio p500 p1000 p5000"></span></p>
+  </section>
+
+  <section class="af-panel" role="tabpanel" id="p-tarjetas" aria-labelledby="t-tarjetas" hidden>
+    <div class="af-chips"><button data-g="tipoT" data-v="sin">Sin membresía</button><button data-g="tipoT" data-v="clasica">Clásica</button><button data-g="tipoT" data-v="oro">Oro</button></div>
+    <label class="af-chk"><input type="checkbox" id="afExo"> Me exoneran la membresía</label>
+    <p class="af-tit" id="afTarTit" aria-live="polite"></p>
+    <p class="af-nota">Con la tasa que cada tarjeta cobró en promedio por compras en cuotas en el último trimestre reportado. Incluye el seguro y una membresía por año. No considera cuotas sin intereses ni retiros de efectivo.</p>
+    <div class="af-ley"><span><i class="cap"></i>Tu compra</span><span><i class="cos"></i>Lo que pagas de más</span></div>
+    <div id="afTarjetas"></div>
+    <p class="af-nota">Si pagas todo tu consumo en una sola cuota y a tiempo, no pagas intereses. Pregunta también con cuánto consumo se exonera la membresía.</p>
+    <p class="af-fte">Fuentes: <span data-f="tsin tcla toro"></span></p>
+  </section>
+
+  <section class="af-panel" role="tabpanel" id="p-seguros" aria-labelledby="t-seguros" hidden>
+    <h2>Seguro de desgravamen</h2>
+    <p class="af-nota">Paga tu deuda si falleces o quedas con invalidez total y permanente. <span id="afDesgTit"></span></p>
+    <div id="afDesg"></div>
+    <h2>Protección de tarjetas</h2>
+    <p class="af-nota">Cubre robos y fraudes con tus tarjetas. Los montos son lo máximo que paga cada seguro; hay límites de eventos por año y exclusiones.</p>
+    <div id="afProt"></div>
+    <h2>SOAT</h2>
+    <p class="af-nota">Es obligatorio para circular. Precio referencial de un año según el vehículo.</p>
+    <div class="af-chips"><button data-g="soat" data-v="auto">Auto particular</button><button data-g="soat" data-v="moto">Moto</button><button data-g="soat" data-v="taxi">Taxi (station wagon)</button></div>
+    <div id="afSoat"></div>
+    <p class="af-fte">Fuentes: <span data-f="p1000 p5000 prot soatA soatM soatT"></span></p>
+  </section>
+
+  <section class="af-panel" role="tabpanel" id="p-ahorro" aria-labelledby="t-ahorro" hidden>
+    <h2>Depósito a plazo de un año</h2>
+    <p class="af-nota">Cuánto ganarías si dejas tu dinero 360 días sin tocarlo.</p>
+    <label class="af-lab" for="afAhoM">Monto que guardarías</label>
+    <div class="af-in claro">S/ <input id="afAhoM" type="number" inputmode="decimal" min="1000" value="1000"></div>
+    <div id="afAhorro"></div>
+    <p class="af-nota">Varias tasas son de campaña y pueden exigir abrir el depósito por la app o en agencia. Confirma que sigan vigentes.</p>
+    <p class="af-fte">Fuentes: <span data-f="plazo1 plazo2"></span></p>
+  </section>
+
+  <section class="af-panel" role="tabpanel" id="p-credito" aria-labelledby="t-credito" hidden>
+    <div class="af-chips"><button data-g="cred" data-v="auto">Auto</button><button data-g="cred" data-v="casa">Casa</button></div>
+    <div class="af-dos">
+      <div><label class="af-lab" for="afCreM">Monto del crédito</label><div class="af-in claro">S/ <input id="afCreM" type="number" inputmode="decimal" min="1000" value="50000"></div></div>
+      <div><label class="af-lab" for="afCreA">Años para pagar</label><div class="af-in claro"><input id="afCreA" type="number" inputmode="numeric" min="1" max="30" value="5"> años</div></div>
+    </div>
+    <p class="af-tit" id="afCreTit" aria-live="polite"></p>
+    <p class="af-nota">Calculado con la tasa promedio de cada banco. Faltan el desgravamen, el seguro del auto o la casa, la tasación y los gastos notariales, que suben la cuota.</p>
+    <div class="af-ley"><span><i class="cap"></i>Lo que te prestan</span><span><i class="cos"></i>Intereses</span></div>
+    <div id="afCredito"></div>
+    <p class="af-fte">Fuente: <span data-f="promedio"></span></p>
+  </section>
+
+  <section class="af-pie">
+    <h2>Antes de firmar</h2>
+    <ol class="af-lista">
+      <li><b>Compara la TCEA, no solo la TEA.</b> La TEA mide los intereses. La TCEA suma también seguros y comisiones.</li>
+      <li><b>Pide la hoja resumen y el cronograma.</b> Ahí figuran la tasa, los cargos y cada cuota.</li>
+      <li><b>Pregunta por el seguro.</b> Puede ser opcional, o puedes presentar uno contratado por tu cuenta.</li>
+      <li><b>Paga antes si puedes.</b> Tienes derecho a adelantar cuotas o cancelar la deuda sin penalidad y con menos intereses.</li>
+      <li><b>Desconfía si te piden un depósito para darte el préstamo.</b> Verifica que la empresa esté autorizada por la SBS.</li>
+    </ol>
+    <h2>Cómo se calcula</h2>
+    <p class="af-nota">Cuotas iguales cada 30 días, sin período de gracia. La cuota de un préstamo incluye intereses y el desgravamen que cada banco reporta como parte del crédito. No incluye el envío físico del estado de cuenta (hasta S/ 12 al mes; pide el virtual), el ITF ni cargos por atraso. La cuota de tarjeta suma el seguro sobre el saldo, con su tope mensual, y la membresía. En préstamos de S/ 1,000 a 12 meses, la TCEA calculada difiere como máximo en 3 puntos de la que cada banco declara a la SBS.</p>
+    <p class="af-nota">Es una simulación referencial para informarte: no es una oferta, una aprobación ni una recomendación de contratar. La tasa final la define cada banco al evaluarte.</p>
+  </section>
+</div></main>
+
+<footer class="foot noprint"><div class="wrap">
+  <span>© 2026 Jose Manuel Guzmán Valverde</span>
+  <span class="pie-links"><span>Más:</span><a href="../cv/">Hoja de vida (CV)</a><a href="../contabilidad/">Contabilidad</a></span>
+</div></footer>
+<script src="../assets/asesor-datos.js"></script>
+<script src="../assets/asesor.js"></script>
+</body>
+</html>

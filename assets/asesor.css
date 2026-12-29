@@ -1,0 +1,66 @@
+/* asesor.css — /asesorfinanciero/ (usa base.css y site.css) */
+.af { padding: 34px 0 70px; }
+.af [hidden] { display: none !important; }
+.af .kick { color: var(--mag); font-weight: 700; letter-spacing: 1.6px; font-size: 13px; text-transform: uppercase; }
+.af h1 { margin: 10px 0; color: var(--navy); font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; text-wrap: balance; }
+.af .sub { margin: 0 0 10px; color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 760px; }
+.af h2 { margin: 34px 0 6px; color: var(--navy); font-size: 24px; line-height: 1.25; }
+.af h2:first-child { margin-top: 0; }
+.af-meta, .af-nota, .af-fte { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 8px 0; max-width: 820px; }
+.af-fte a, .af-det a { color: var(--navy); font-weight: 700; }
+.af-viejo { background: var(--gold2); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.af-tabs { display: flex; gap: 4px; margin: 24px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.af-tabs::-webkit-scrollbar { display: none; }
+.af-tabs button { border: 0; background: none; padding: 12px 16px; font: inherit; font-weight: 700; font-size: 16px; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+.af-tabs button[aria-selected=true] { color: var(--navy); border-bottom-color: var(--mag); }
+.af button:focus-visible, .af input:focus-visible, .af summary:focus-visible, .af a:focus-visible { outline: 3px solid var(--mag); outline-offset: 2px; }
+.af-panel { padding-top: 22px; }
+.af-ctl { background: var(--navy); color: #fff; border-radius: 16px; padding: 22px 24px; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+.af-ctl label, .af-lab { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.af-in { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px; padding: 0 14px; color: var(--navy); font-weight: 900; font-size: 24px; }
+.af-in input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font: inherit; color: inherit; padding: 10px 0; outline-offset: 4px; }
+.af-in.claro { border: 2px solid var(--line); max-width: 260px; }
+.af-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.af-chips button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 13px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+.af-ctl .af-chips button { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.af-chips button[aria-pressed=true] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.af-ctl .af-chips button[aria-pressed=true] { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.af-tit { font-size: clamp(21px, 3vw, 28px); line-height: 1.3; color: var(--navy); margin: 18px 0 6px; text-wrap: balance; }
+.af-tit b { font-weight: 900; }
+.af-ley { display: flex; gap: 18px; font-size: 14px; color: var(--muted); margin: 14px 0 8px; flex-wrap: wrap; }
+.af-ley i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.af-ley .cap, .af-barra .cap { background: #A9B6D0; }
+.af-ley .cos, .af-barra .cos { background: var(--mag); }
+.af-fila { border-bottom: 1px solid var(--line); }
+.af-fila summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px 190px 1fr 104px 80px 88px; gap: 12px; align-items: center; padding: 12px 6px; }
+.af-fila summary::-webkit-details-marker { display: none; }
+.af-fila summary:hover { background: var(--soft); }
+.af-pos { color: var(--muted); font-weight: 700; font-size: 14px; text-align: right; }
+.af-ban b { display: block; color: var(--navy); line-height: 1.25; }
+.af-ban small, .af-num small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; line-height: 1.35; }
+.af-barra { display: flex; height: 16px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.af-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 15.5px; white-space: nowrap; }
+.af-num.fuerte { font-weight: 900; color: var(--navy); font-size: 17px; }
+.af-det { padding: 4px 6px 16px 46px; font-size: 15px; }
+.af-det p { margin: 8px 0; max-width: 720px; }
+.af-det dl { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 4px 0; }
+.af-det dt { color: var(--muted); font-size: 13px; } .af-det dd { margin: 0; font-weight: 700; color: var(--navy); }
+.af-caja { background: var(--soft); border-radius: 16px; padding: 22px 24px; margin-top: 30px; }
+.af-caja p { margin: 8px 0; max-width: 760px; } .af-grande { font-size: 20px; font-weight: 900; color: var(--navy); }
+.af .btn { font-family: inherit; }
+.af-tw { overflow-x: auto; margin: 12px 0; }
+.af table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.af th, .af td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.af thead th { color: var(--muted); font-size: 13px; vertical-align: bottom; } .af tbody th { color: var(--navy); }
+.af-venc { color: #A3260F; font-weight: 700; }
+.af-dos { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin: 14px 0; }
+.af-chk { display: flex; gap: 9px; align-items: center; margin: 14px 0; cursor: pointer; } .af-chk input { width: 20px; height: 20px; accent-color: var(--mag); }
+.af-lista { padding-left: 22px; max-width: 820px; } .af-lista li { margin: 9px 0; }
+.af-pie { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 8px; }
+@media (max-width: 820px) {
+  .af-ctl { grid-template-columns: 1fr; padding: 18px; }
+  .af-fila summary { grid-template-columns: 22px 1fr 1fr 1fr; gap: 6px 10px; padding: 14px 0; }
+  .af-ban { grid-column: 2 / 5; } .af-ban b, .af-ban small { display: inline; } .af-ban small { margin-left: 8px; font-size: 13.5px; }
+  .af-barra { grid-column: 2 / 5; grid-row: 2; height: 12px; } .af-num { text-align: left; } .af-fila summary .af-num:nth-of-type(4) { grid-column: 2; }
+  .af-det { padding-left: 32px; } .af-tabs button { padding: 12px; }
+}
